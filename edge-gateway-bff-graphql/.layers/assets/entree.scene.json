@@ -416,7 +416,7 @@
     1
    ],
    "title": "passerelle d'entrée",
-   "sub": "sans code métier",
+   "sub": "règles communes",
    "detail": "La **passerelle d'entrée** (*edge gateway*) : la seule porte ouverte sur l'extérieur, commune à toutes les applications."
   },
   {
@@ -496,7 +496,7 @@
    ],
    "title": "passerelle d'entrée",
    "sub": "Kong, APISIX, Traefik étendu, cloud",
-   "detail": "Un **outil de passerelle** : on le configure, on n'y écrit pas de métier."
+   "detail": "Un **outil de passerelle** : on le configure, on n'y écrit pas de code."
   },
   {
    "id": "d-tls",
@@ -876,7 +876,7 @@
    "label": "Les besoins",
    "title": "Ce que l'entrée doit faire",
    "body": [
-    "Trois applications clientes, quatre services : que faut-il entre les deux ?"
+    "Trois applications clientes, quatre services : que faut-il placer à l'entrée ?"
    ],
    "show": [
     "a-pas",
@@ -994,7 +994,7 @@
        "value": 5
       }
      ],
-     "say": "Les partenaires ont en plus une **clé** et un **quota** : c'est aussi une règle sans métier."
+     "say": "Les partenaires ont en plus une **clé** et un **quota** : c'est aussi une règle commune."
     },
     {
      "do": "wait",
@@ -1441,8 +1441,8 @@
   },
   {
    "id": "deux-couches",
-   "label": "Deux couches",
-   "title": "Deux couches, deux métiers",
+   "label": "Deux rôles",
+   "title": "Deux programmes, deux rôles",
    "body": [
     "D'abord la passerelle, la même pour tous ; puis le BFF de chaque application."
    ],
@@ -1520,7 +1520,7 @@
     },
     {
      "label": "BFF",
-     "value": "métier"
+     "value": "code de l'appli"
     }
    ],
    "script": [
@@ -1632,7 +1632,7 @@
        "label": null
       }
      ],
-     "say": "La passerelle applique des **règles**, le BFF écrit du **métier**."
+     "say": "La passerelle applique des **règles**, le BFF contient le **code propre à l'application**."
     },
     {
      "do": "wait",
@@ -1771,7 +1771,7 @@
    ],
    "hud": [
     {
-     "label": "agrégation",
+     "label": "BFF",
      "value": "GraphQL"
     }
    ],
@@ -1856,11 +1856,11 @@
      "do": "scene",
      "hud": [
       {
-       "label": "agrégation",
+       "label": "BFF",
        "value": "GraphQL + REST"
       }
      ],
-     "say": "GraphQL ou REST, c'est **la manière d'écrire** la couche d'agrégation, pas une autre architecture."
+     "say": "GraphQL ou REST, c'est **la manière d'écrire** le BFF, pas une autre architecture."
     },
     {
      "do": "wait",
@@ -1873,7 +1873,7 @@
    "label": "Fédération",
    "title": "La fédération GraphQL",
    "body": [
-    "Quand le schéma grossit, on le répartit entre les services."
+    "Quand le schéma grossit, chaque service en publie sa part."
    ],
    "show": [
     "g-pas",
@@ -2092,7 +2092,7 @@
        "label": "de trop"
       }
      ],
-     "say": "Pas de partenaires ni de quotas : une passerelle complète n'apporte rien qu'un reverse proxy ne fasse déjà."
+     "say": "Pas de partenaires ni de quotas : une passerelle d'API n'apporte rien qu'un reverse proxy ne fasse déjà."
     },
     {
      "do": "wait",

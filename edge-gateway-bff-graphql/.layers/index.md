@@ -27,14 +27,14 @@ Dans une architecture micro-services, des **applications clientes** (une appli m
 
 ## Ce que l'entrée doit faire
 
-Notre contexte simplifié : une appli de VTC organisée en micro-services. **Trois applications clientes** (l'appli des passagers, celle des chauffeurs et les programmes de partenaires, comme un comparateur de prix) appellent **quatre services** (courses, tarifs, chauffeurs, paiement). Que faut-il entre les deux ? Regardez ce que chaque application attend de l'entrée.
+Notre contexte simplifié : une appli de VTC organisée en micro-services. **Trois applications clientes** (l'appli des passagers, celle des chauffeurs et les programmes de partenaires, comme un comparateur de prix) appellent **quatre services** (courses, tarifs, chauffeurs, paiement). Que faut-il placer **à l'entrée**, entre les applications et les services ? Regardez ce que chaque application attend.
 
 ```scene
 lesson: assets/entree.scene.json
 step: besoins
 ```
 
-Certains besoins sont **communs à toutes les applications** : chiffrer avec TLS, savoir qui appelle, journaliser, et pour les partenaires, vérifier une **clé** et compter un **quota**. Ce sont des règles, sans rien du métier. D'autres sont **propres à une application** : l'écran d'une course veut la course, son prix et son chauffeur, assemblés en une réponse. L'appli chauffeur veut autre chose, et les partenaires encore autre chose.
+Certains besoins sont **communs à toutes les applications** : chiffrer avec TLS, savoir qui appelle, journaliser, et pour les partenaires, vérifier une **clé** et compter un **quota**. Ce sont des règles, les mêmes pour tous. D'autres sont **propres à une application** : l'écran d'une course, dans l'appli des passagers, veut la course, son prix et son chauffeur, assemblés en une réponse. L'appli des chauffeurs veut d'autres données, et les partenaires encore d'autres.
 
 ## Les solutions possibles
 
@@ -45,7 +45,7 @@ lesson: assets/entree.scene.json
 step: solutions
 ```
 
-Aucune de ces trois solutions ne fait bien à la fois les règles communes (clés, quotas, TLS) et l'assemblage propre à chaque application :
+Ce tableau compare les trois solutions sur les deux sortes de besoins :
 
 | Solution | Besoins communs (clés, quotas, TLS) | Besoins propres à une application (assembler) |
 |---|---|---|
@@ -53,16 +53,18 @@ Aucune de ces trois solutions ne fait bien à la fois les règles communes (clé
 | Une passerelle seule | écrits **une fois** | toujours faits par l'application |
 | Un BFF seul | répétés dans chaque BFF | faits **pour chaque application** |
 
-## Deux couches, deux métiers
+Aucune ne fait bien les deux.
 
-Dans notre système, chaque requête passe par deux programmes. D'abord la **passerelle**, la même pour toutes les applications : elle vérifie qui appelle, sa clé, son quota. Puis le **BFF** de l'application : il demande aux services ce qu'il faut et renvoie **une seule réponse**.
+## Deux programmes, deux rôles
+
+Dans notre système, une requête passe par deux programmes. D'abord la **passerelle**, la même pour toutes les applications : elle vérifie qui appelle, sa clé, son quota, et refuse ce qui n'est pas en règle. Puis, si elle est acceptée, le **BFF** de l'application : il demande aux services ce qu'il faut et renvoie **une seule réponse**.
 
 ```scene
 lesson: assets/entree.scene.json
 step: deux-couches
 ```
 
-La **passerelle d'entrée** (*edge gateway*) est la seule porte ouverte sur l'extérieur. Elle applique les **règles communes** et refuse ce qui ne passe pas, avant que la requête atteigne un BFF ou un service. Derrière la passerelle, chaque application a son **BFF**, écrit par l'équipe de cette application : il appelle les services et **assemble** une réponse taillée pour son écran. Pour les partenaires, ce BFF est l'**API partenaires** qu'on leur ouvre. La passerelle applique des règles, le BFF écrit du **métier**.
+La **passerelle d'entrée** (*edge gateway*) est la seule porte ouverte sur l'extérieur. Elle applique les **règles communes** et refuse une requête sans clé ou hors quota, avant que la requête atteigne un BFF ou un service. Derrière la passerelle, chaque application a son **BFF**, écrit par l'équipe de cette application : il appelle les services et **assemble** une réponse adaptée à ses écrans. Pour les partenaires, ce BFF est l'**API partenaires** qu'on leur ouvre. La passerelle applique des règles, le BFF contient le **code propre à l'application**.
 
 ## Les outils de la passerelle
 
@@ -73,37 +75,37 @@ lesson: assets/entree.scene.json
 step: outils
 ```
 
-**Kong** et **APISIX** sont des passerelles d'API libres. Chaque cloud a aussi sa passerelle (AWS API Gateway, Azure API Management…). Tous fonctionnent par **modules qu'on active** : TLS, clés, quotas, routage. Ce qui décide entre eux : l'héberger soi-même (Kong, APISIX) ou la louer à un cloud, souvent facturée à l'appel, et les fonctions réservées à une édition payante.
+**Kong** et **APISIX** sont des passerelles d'API libres. Chaque cloud a aussi sa passerelle (AWS API Gateway, Azure API Management…). Ces passerelles fonctionnent par **modules qu'on active** : TLS, clés, quotas, routage. Pour choisir, deux questions : l'héberger soi-même (Kong, APISIX), ou la louer à un cloud et payer souvent à l'appel ? Et les fonctions dont on a besoin sont-elles gratuites, ou réservées à une version payante ?
 
 **Traefik** n'est pas une passerelle d'API au départ, mais un **reverse proxy** : un serveur qui reçoit les requêtes à la place des programmes placés derrière lui, déchiffre la connexion TLS et transmet chaque requête au bon programme. Ses *middlewares* et ses plugins lui ajoutent clés et quotas.
 
-Ce que ces outils font mal, c'est **assembler** une réponse à partir de plusieurs services. Certains savent fusionner deux réponses simples, mais assembler un écran demande du code métier : ce travail-là revient au BFF.
+Ce que ces outils, Traefik compris, font mal, c'est **assembler** une réponse à partir de plusieurs services. Certains savent fusionner deux réponses simples, mais assembler un écran demande du code propre à l'application : ce travail-là revient au BFF.
 
-> 💡 **Remarque.** Cette passerelle gère le trafic qui **entre**. Le trafic **entre les services** (chiffrement, nouvelles tentatives) relève d'autre chose, un maillage de services (*service mesh*) comme Istio ou Linkerd.
+> 💡 **Remarque.** Cette passerelle gère le trafic qui **entre**. Le trafic **d'un service à l'autre** (chiffrement, nouvelles tentatives) relève d'autre chose, un maillage de services (*service mesh*) comme Istio ou Linkerd.
 
 ## Le BFF en REST ou en GraphQL
 
-Un BFF, le serveur qui assemble les réponses d'une application, s'écrit le plus souvent comme une API REST. Il peut aussi être un serveur **GraphQL**, et les deux peuvent vivre côte à côte.
+Un BFF, le serveur qui assemble les réponses d'une application, s'écrit le plus souvent comme une API REST. Il peut aussi être un serveur **GraphQL**, et un BFF REST et un serveur GraphQL peuvent vivre côte à côte.
 
 ```scene
 lesson: assets/entree.scene.json
 step: graphql
 ```
 
-Avec **GraphQL**, l'API a un **schéma** (la liste des types et des champs qu'on peut demander), et l'application cliente écrit une requête qui décrit **exactement les champs** qu'elle veut : un serveur GraphQL fait donc le travail d'un BFF. Comme chaque application choisit ses champs, un même serveur GraphQL peut même servir plusieurs applications, là où il faudrait un BFF REST pour chacune. Ce n'est pas une autre architecture : derrière la même passerelle, l'appli passager parle GraphQL et les partenaires gardent leur API REST.
+Avec **GraphQL**, l'API a un **schéma** (la liste des types et des champs qu'on peut demander), et l'application cliente écrit une requête qui décrit **exactement les champs** qu'elle veut : un serveur GraphQL fait donc le travail d'un BFF. Comme chaque application choisit ses champs, un même serveur GraphQL peut même servir plusieurs applications, là où il faudrait un BFF REST pour chacune. GraphQL ne change pas l'architecture : derrière la même passerelle, l'appli passager parle GraphQL et les partenaires gardent leur API REST.
 
 > 💡 **Remarque.** GraphQL a ses coûts : les requêtes passent en général par une seule adresse en `POST`, donc le cache HTTP ordinaire ne sert plus ; et une requête peut demander beaucoup de données imbriquées, donc il faut limiter sa profondeur ou son coût, pas seulement compter les appels.
 
 ## La fédération GraphQL
 
-Quand un seul serveur GraphQL sert toute l'appli, son **schéma** (la liste des champs qu'on peut demander) est tenu par une seule équipe. Quand les services se multiplient, chaque changement passe par elle : ce schéma devient un passage obligé.
+Quand un seul serveur GraphQL sert toute l'appli, son **schéma** (la liste des champs qu'on peut demander) est tenu par une seule équipe. Quand les services se multiplient, chaque changement doit attendre que cette équipe ait le temps de le faire.
 
 ```scene
 lesson: assets/entree.scene.json
 step: federation
 ```
 
-Avec la **fédération**, chaque service publie **sa part** du schéma, un **sous-graphe**, et son équipe la fait évoluer seule. Un **routeur** GraphQL (Apollo Router, Cosmo…) les assemble en un schéma unique et répartit chaque requête entre les services. La passerelle d'entrée reste placée **avant** le routeur, pour les clés et les quotas. Le routeur est un programme de plus à faire tourner : la fédération se justifie quand plusieurs équipes font évoluer le schéma.
+Avec la **fédération**, chaque service publie **sa part** du schéma, un **sous-graphe**, et son équipe la fait évoluer seule. Un **routeur** GraphQL (Apollo Router, Cosmo…) les assemble en un schéma unique et envoie à chaque service la partie de la requête qui le concerne. La passerelle d'entrée est placée **devant** le routeur, pour les clés et les quotas. Le routeur est un programme de plus à faire tourner : la fédération se justifie quand plusieurs équipes font évoluer le schéma.
 
 ## Quand s'en passer
 
@@ -114,7 +116,7 @@ lesson: assets/entree.scene.json
 step: sans
 ```
 
-Une seule application cliente et une seule API : un BFF n'aurait **rien à assembler**. Pas de partenaires, pas de quotas : une passerelle complète n'apporte rien qu'un **reverse proxy** (TLS, routage) ne fasse déjà. On ajoute une couche le jour où un **besoin** la justifie : une deuxième application cliente très différente justifie un BFF, des clés et des quotas justifient une passerelle.
+Une seule application cliente et une seule API : un BFF n'aurait **rien à assembler**. Pas de partenaires, pas de quotas : une passerelle d'API n'apporte rien qu'un **reverse proxy** (TLS, routage) ne fasse déjà. On ajoute une couche le jour où un **besoin** la justifie : une deuxième application cliente, qui attend d'autres données, justifie un BFF, des clés et des quotas justifient une passerelle.
 
 > ⚠️ **Si vous ajoutez une couche**, chaque requête fait un **saut réseau** de plus, donc un peu de latence. Et la passerelle devient le **point unique de panne** de tout le système : elle se déploie en plusieurs exemplaires ([Rester en service](https://byte-layers.com/fr/bits/high-availability)).
 
@@ -141,14 +143,14 @@ questions:
       - "Une passerelle d'entrée qui vérifie les clés et compte les quotas"
       - "Un BFF par partenaire"
     correct: 2
-    explanation: "Clés et quotas sont des règles communes, sans métier : le travail d'une passerelle, écrit une fois."
+    explanation: "Clés et quotas sont des règles communes, les mêmes pour tous : le travail d'une passerelle, écrit une fois."
   - prompt: "L'appli mobile fait cinq appels pour afficher un écran, sur un réseau lent."
     answers:
       - "Augmenter le quota de l'appli"
       - "Un BFF mobile, en REST ou en GraphQL, qui assemble l'écran en une réponse"
       - "Ajouter des modules à la passerelle"
     correct: 2
-    explanation: "Assembler demande du code métier taillé pour cet écran : c'est le rôle du BFF, pas de la passerelle."
+    explanation: "Assembler demande du code propre à cet écran : c'est le rôle du BFF, pas de la passerelle."
 ```
 
 > 📖 [Pattern : API Gateway (microservices.io, en anglais)](https://microservices.io/patterns/apigateway.html) · [Backends for Frontends (Sam Newman, en anglais)](https://samnewman.io/patterns/architectural/bff/) · [Apprendre GraphQL (graphql.org, en anglais)](https://graphql.org/learn/) · [La fédération GraphQL (Apollo, en anglais)](https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/federation) · [Qu'est-ce qu'un service mesh ? (Istio, en anglais)](https://istio.io/latest/about/service-mesh/)
@@ -170,7 +172,7 @@ questions:
     explanation: "Clés, quotas, TLS valent pour tous ; assembler un écran ne vaut que pour une application."
   - prompt: "Que fait une passerelle d'entrée, et que ne fait-elle pas ?"
     answers:
-      - "Elle applique les règles communes ; elle n'assemble pas de réponse métier"
+      - "Elle applique les règles communes ; elle n'assemble pas les réponses d'une application"
       - "Elle assemble les réponses ; elle ne vérifie pas les clés"
       - "Elle remplace les services"
     correct: 1
@@ -178,7 +180,7 @@ questions:
   - prompt: "Un serveur GraphQL devant les services, c'est :"
     answers:
       - "Une autre architecture, incompatible avec une passerelle"
-      - "Une manière d'écrire la couche d'agrégation, qui peut vivre derrière la passerelle à côté d'une API REST"
+      - "Une manière d'écrire un BFF, qui peut vivre derrière la passerelle à côté d'une API REST"
       - "Un remplaçant de TLS"
     correct: 2
     explanation: "GraphQL fait le travail d'un BFF ; la passerelle garde les règles communes devant lui."
@@ -195,7 +197,7 @@ questions:
 
 - À l'entrée, deux natures de besoins : **communs à toutes les applications** (TLS, identité, clés, quotas) et **propres à une application cliente** (assembler un écran).
 - La **passerelle d'entrée** (*edge gateway*) applique les règles communes, une fois : un **outil qu'on configure** (Kong, APISIX, Traefik, la passerelle d'un cloud).
-- Le **BFF** assemble pour une application : du **code métier**, écrit par l'équipe de cette application.
+- Le **BFF** assemble pour une application : du **code propre à l'application**, écrit par l'équipe de cette application.
 - Le BFF peut être en **REST** ou en **GraphQL** ; la **fédération** réunit les schémas des services derrière un routeur. Les deux vivent derrière la même passerelle.
 - Une couche de plus se justifie par un **besoin**, pas par principe.
 
