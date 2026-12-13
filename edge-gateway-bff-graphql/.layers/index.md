@@ -55,7 +55,7 @@ Aucune de ces trois solutions ne couvre les deux natures de besoins :
 
 ## Deux couches, deux métiers
 
-La solution combine les deux. Chaque requête d'une application cliente passe d'abord par une **passerelle**, qui applique les règles communes à toutes les applications, puis par le **BFF** de cette application, qui assemble la réponse dont elle a besoin.
+Aucune solution seule ne suffit : on combine une **passerelle** et des **BFF**. Chaque requête d'une application cliente passe d'abord par la passerelle, qui applique les règles communes à toutes les applications, puis par le **BFF** de cette application, qui assemble la réponse dont elle a besoin.
 
 ```scene
 lesson: assets/entree.scene.json
