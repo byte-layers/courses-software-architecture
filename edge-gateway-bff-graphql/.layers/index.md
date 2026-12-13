@@ -1,5 +1,5 @@
 ---
-title: "À l'entrée des micro-services : passerelle, BFF ou GraphQL ?"
+title: "À l'entrée des micro-services : passerelle, BFF et GraphQL"
 description: "Ce que l'entrée d'une architecture micro-services doit faire, et qui le fait : la passerelle d'entrée pour ce qui est commun à toutes les applications clientes, le BFF (Backend For Frontend), en REST ou en GraphQL, pour ce qui est propre à une interface. Les outils de passerelle, la fédération GraphQL, et quand s'en passer."
 tags:
   - bit

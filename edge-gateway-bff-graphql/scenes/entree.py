@@ -1,4 +1,4 @@
-"""Scènes 2D (kit plan) du bit « À l'entrée des micro-services : passerelle, BFF ou GraphQL ? ».
+"""Scènes 2D (kit plan) du bit « À l'entrée des micro-services : passerelle, BFF et GraphQL ».
 
 Exemple propre au bit : une application de VTC, trois clients (appli passager, appli chauffeur, API des
 partenaires) et quatre services (courses, tarifs, chauffeurs, paiement).
