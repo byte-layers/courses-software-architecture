@@ -1,6 +1,6 @@
 ---
 title: "À l'entrée des micro-services : passerelle, BFF ou GraphQL ?"
-description: "Ce que l'entrée d'une architecture micro-services doit faire, et qui le fait : la passerelle d'entrée pour ce qui est commun à toutes les applications clientes, le BFF, en REST ou en GraphQL, pour ce qui est propre à une interface. Les outils de passerelle, la fédération GraphQL, et quand s'en passer."
+description: "Ce que l'entrée d'une architecture micro-services doit faire, et qui le fait : la passerelle d'entrée pour ce qui est commun à toutes les applications clientes, le BFF (Backend For Frontend), en REST ou en GraphQL, pour ce qui est propre à une interface. Les outils de passerelle, la fédération GraphQL, et quand s'en passer."
 tags:
   - bit
   - architecture
@@ -19,7 +19,7 @@ contract:
   validated_on: 2026-12-13
 ---
 
-Dans une architecture micro-services, des **applications clientes** (une appli mobile, un site, le programme d'un partenaire) appellent des **services**. Entre les deux, il faut une **entrée**. Vous verrez ce qu'elle doit faire, pourquoi ces besoins sont de **deux natures**, et qui s'en charge : la **passerelle d'entrée**, le **BFF**, en REST ou en GraphQL. L'exemple suivi : une application de VTC, avec une appli pour les passagers, une pour les chauffeurs, les programmes de partenaires, et quatre services.
+Dans une architecture micro-services, des **applications clientes** (une appli mobile, un site, le programme d'un partenaire) appellent des **services**. Entre les deux, il faut une **entrée**. Vous verrez ce qu'elle doit faire, pourquoi ces besoins sont de **deux natures**, et qui s'en charge : la **passerelle d'entrée**, le **BFF** (*Backend For Frontend*, un serveur propre à une application), en REST ou en GraphQL. L'exemple suivi : une application de VTC, avec une appli pour les passagers, une pour les chauffeurs, les programmes de partenaires, et quatre services.
 
 **Prérequis** : le client-serveur et HTTP ([Le web : une adresse, une requête, une page](https://byte-layers.com/fr/bits/web-request-response)), une API REST ([Les protocoles entre programmes](https://byte-layers.com/fr/bits/communication-protocols)), et ce qu'est un micro-service ([Monolithe, monolithe modulaire, micro-services](https://byte-layers.com/fr/bits/monolith-to-microservices)).
 
@@ -45,7 +45,7 @@ lesson: assets/entree.scene.json
 step: solutions
 ```
 
-Ce tableau compare les trois solutions sur les deux sortes de besoins :
+Ce tableau compare les trois solutions sur les besoins communs à toutes les applications et sur ceux propres à une application :
 
 | Solution | Besoins communs (clés, quotas, TLS) | Besoins propres à une application (assembler) |
 |---|---|---|
@@ -53,7 +53,7 @@ Ce tableau compare les trois solutions sur les deux sortes de besoins :
 | Une passerelle seule | écrits **une fois** | toujours faits par l'application |
 | Un BFF seul | répétés dans chaque BFF | faits **pour chaque application** |
 
-Aucune ne fait bien les deux.
+Aucune ne traite bien à la fois les besoins communs et ceux propres à chaque application.
 
 ## Deux programmes, deux rôles
 
@@ -64,7 +64,7 @@ lesson: assets/entree.scene.json
 step: deux-couches
 ```
 
-La **passerelle d'entrée** (*edge gateway*) est la seule porte ouverte sur l'extérieur. Elle applique les **règles communes** et refuse une requête sans clé ou hors quota, avant que la requête atteigne un BFF ou un service. Derrière la passerelle, chaque application a son **BFF**, écrit par l'équipe de cette application : il appelle les services et **assemble** une réponse adaptée à ses écrans. Pour les partenaires, ce BFF est l'**API partenaires** qu'on leur ouvre. La passerelle applique des règles, le BFF contient le **code propre à l'application**.
+La **passerelle d'entrée** (*edge gateway*) est le seul programme joignable depuis Internet : une requête refusée n'atteint ni BFF ni service. Derrière la passerelle, chaque application a son **BFF**, écrit par l'équipe de cette application : il appelle les services et **assemble** une réponse adaptée à ses écrans. Pour les partenaires, ce BFF est l'**API partenaires** qu'on leur ouvre. La passerelle applique des règles, le BFF contient le **code propre à l'application**.
 
 ## Les outils de la passerelle
 
@@ -92,13 +92,13 @@ lesson: assets/entree.scene.json
 step: graphql
 ```
 
-Avec **GraphQL**, l'API a un **schéma** (la liste des types et des champs qu'on peut demander), et l'application cliente écrit une requête qui décrit **exactement les champs** qu'elle veut : un serveur GraphQL fait donc le travail d'un BFF. Comme chaque application choisit ses champs, un même serveur GraphQL peut même servir plusieurs applications, là où il faudrait un BFF REST pour chacune. GraphQL ne change pas l'architecture : derrière la même passerelle, l'appli passager parle GraphQL et les partenaires gardent leur API REST.
+Avec **GraphQL**, l'API a un **schéma** (la liste des types et des champs qu'on peut demander), et l'application cliente écrit une requête qui décrit **exactement les champs** qu'elle veut : un serveur GraphQL assemble donc la réponse comme le ferait un BFF. Et comme chaque application choisit ses champs, un seul serveur GraphQL peut remplacer plusieurs BFF REST, un par application. GraphQL ne change pas l'architecture : derrière la même passerelle, l'appli passager parle GraphQL et les partenaires gardent leur API REST.
 
-> 💡 **Remarque.** GraphQL a ses coûts : les requêtes passent en général par une seule adresse en `POST`, donc le cache HTTP ordinaire ne sert plus ; et une requête peut demander beaucoup de données imbriquées, donc il faut limiter sa profondeur ou son coût, pas seulement compter les appels.
+> 💡 **Remarque.** GraphQL a ses coûts : les requêtes passent en général par une seule adresse en `POST`, donc le cache HTTP ordinaire, qui se règle par adresse, sert peu ; et une requête peut demander beaucoup de données imbriquées, donc il faut limiter sa profondeur ou son coût, pas seulement compter les appels.
 
 ## La fédération GraphQL
 
-Quand un seul serveur GraphQL sert toute l'appli, son **schéma** (la liste des champs qu'on peut demander) est tenu par une seule équipe. Quand les services se multiplient, chaque changement doit attendre que cette équipe ait le temps de le faire.
+Quand un seul serveur GraphQL sert toutes les applications clientes, son **schéma** (la liste des champs qu'on peut demander) est tenu par une seule équipe. Quand les services se multiplient, chaque changement doit attendre que cette équipe ait le temps de le faire.
 
 ```scene
 lesson: assets/entree.scene.json

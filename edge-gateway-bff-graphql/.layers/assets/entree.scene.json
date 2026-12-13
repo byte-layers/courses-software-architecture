@@ -1710,7 +1710,7 @@
        "label": "assemble : du code"
       }
      ],
-     "say": "Ce qu'ils ne font pas, ou mal : **assembler** une réponse à partir de plusieurs services. C'est le travail du BFF."
+     "say": "Ce que ces outils ne font pas, ou mal : **assembler** une réponse à partir de plusieurs services. C'est le travail du BFF."
     },
     {
      "do": "wait",

@@ -190,7 +190,7 @@ step_d = {
               show=["d-tls", "d-key", "d-quo", "d-rte"], hud=[hud("modules actifs", 4)]),
         send(["d-cli", "d-gw", "d-bff"], label="requête"),
         wait(1300),
-        scene(say="Ce qu'ils ne font pas, ou mal : **assembler** une réponse à partir de plusieurs services. C'est le travail du BFF.",
+        scene(say="Ce que ces outils ne font pas, ou mal : **assembler** une réponse à partir de plusieurs services. C'est le travail du BFF.",
               set=[{"id": "d-bff", "label": "assemble : du code"}]),
         wait(3000),
     ],
