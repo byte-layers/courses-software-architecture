@@ -10,7 +10,7 @@ difficulty: intermediate
 duration: 15
 requires: "0.8.0"
 contract:
-  goal: "Savoir ce qu'on place à l'entrée d'une architecture micro-services, passerelle d'entrée, BFF en REST ou en GraphQL, et choisir selon les besoins des clients"
+  goal: "Savoir ce qu'on place à l'entrée d'une architecture micro-services, passerelle d'entrée, BFF en REST ou en GraphQL, et choisir selon les besoins des applications clientes"
   level: intermediate
   profile: [learner, professional]
   knows: ["le client-serveur et HTTP", "une API REST", "ce qu'est un micro-service"]
