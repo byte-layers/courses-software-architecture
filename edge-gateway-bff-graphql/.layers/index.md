@@ -38,7 +38,7 @@ Certains besoins sont **communs à toutes les applications** : chiffrer avec TLS
 
 ## Les solutions possibles
 
-Qui prend en charge ces besoins ? On peut tout mettre dans les services, ou placer quelque chose devant.
+Qui prend en charge ces besoins ? On peut tout mettre dans les services, ou placer un programme entre les applications et les services : une **passerelle**, un seul programme par lequel passent toutes les requêtes, ou un **BFF** (*Backend For Frontend*), un serveur propre à une application cliente, qui appelle les services pour elle.
 
 ```scene
 lesson: assets/entree.scene.json
@@ -55,14 +55,14 @@ Aucune de ces trois solutions ne couvre les deux natures de besoins :
 
 ## Deux couches, deux métiers
 
-Aucune solution seule ne suffit : on combine une **passerelle** et des **BFF**. Chaque requête d'une application cliente passe d'abord par la passerelle, qui applique les règles communes à toutes les applications, puis par le **BFF** de cette application, qui assemble la réponse dont elle a besoin.
+Quand les deux natures de besoins sont là, aucune solution seule ne suffit : on combine une **passerelle** et des **BFF**. Chaque requête d'une application cliente passe d'abord par la passerelle, qui applique les règles communes à toutes les applications, puis par le **BFF** de cette application, qui assemble la réponse dont elle a besoin.
 
 ```scene
 lesson: assets/entree.scene.json
 step: deux-couches
 ```
 
-La **passerelle d'entrée** (*edge gateway*) est la seule porte ouverte sur l'extérieur. Elle applique les **règles communes** et refuse ce qui ne passe pas, avant que le reste soit dérangé. Derrière la passerelle, chaque application a son **BFF** (*Backend For Frontend*), écrit par l'équipe de cette application : il appelle les services et **assemble** une réponse taillée pour son écran. La passerelle applique des règles, le BFF écrit du **métier**.
+La **passerelle d'entrée** (*edge gateway*) est la seule porte ouverte sur l'extérieur. Elle applique les **règles communes** et refuse ce qui ne passe pas, avant que la requête atteigne un BFF ou un service. Derrière la passerelle, chaque application a son **BFF**, écrit par l'équipe de cette application : il appelle les services et **assemble** une réponse taillée pour son écran. Pour les partenaires, ce BFF est l'**API partenaires** qu'on leur ouvre. La passerelle applique des règles, le BFF écrit du **métier**.
 
 ## Les outils de la passerelle
 
@@ -73,7 +73,11 @@ lesson: assets/entree.scene.json
 step: outils
 ```
 
-**Kong** et **APISIX** sont des passerelles d'API libres. **Traefik** est un **reverse proxy** : un serveur qui reçoit les requêtes à la place des programmes placés derrière lui, termine TLS et route chaque requête vers le bon programme ; ses *middlewares* et ses plugins lui ajoutent clés et quotas. Chaque cloud a aussi sa passerelle (AWS API Gateway, Azure API Management…). Tous fonctionnent par **modules qu'on active** : TLS, clés, quotas, routage. Ce qu'ils font mal, c'est **assembler** une réponse à partir de plusieurs services : ce travail-là demande du code, et revient au BFF.
+**Kong** et **APISIX** sont des passerelles d'API libres. Chaque cloud a aussi sa passerelle (AWS API Gateway, Azure API Management…). Tous fonctionnent par **modules qu'on active** : TLS, clés, quotas, routage. Ce qui décide entre eux : l'héberger soi-même (Kong, APISIX) ou la louer à un cloud, souvent facturée à l'appel, et les fonctions réservées à une édition payante.
+
+**Traefik** n'est pas une passerelle d'API au départ, mais un **reverse proxy** : un serveur qui reçoit les requêtes à la place des programmes placés derrière lui, déchiffre la connexion TLS et transmet chaque requête au bon programme. Ses *middlewares* et ses plugins lui ajoutent clés et quotas.
+
+Ce que ces outils font mal, c'est **assembler** une réponse à partir de plusieurs services. Certains savent fusionner deux réponses simples, mais assembler un écran demande du code métier : ce travail-là revient au BFF.
 
 > 💡 **Remarque.** Cette passerelle gère le trafic qui **entre**. Le trafic **entre les services** (chiffrement, nouvelles tentatives) relève d'autre chose, un maillage de services (*service mesh*) comme Istio ou Linkerd.
 
@@ -86,7 +90,9 @@ lesson: assets/entree.scene.json
 step: graphql
 ```
 
-Avec **GraphQL**, l'API a un **schéma**, et l'application cliente écrit une requête qui décrit **exactement les champs** qu'elle veut : un serveur GraphQL fait donc naturellement le travail d'un BFF. Ce n'est pas une autre architecture : derrière la même passerelle, l'appli passager parle GraphQL et les partenaires gardent leur API REST.
+Avec **GraphQL**, l'API a un **schéma** (la liste des types et des champs qu'on peut demander), et l'application cliente écrit une requête qui décrit **exactement les champs** qu'elle veut : un serveur GraphQL fait donc le travail d'un BFF. Comme chaque application choisit ses champs, un même serveur GraphQL peut même servir plusieurs applications, là où il faudrait un BFF REST pour chacune. Ce n'est pas une autre architecture : derrière la même passerelle, l'appli passager parle GraphQL et les partenaires gardent leur API REST.
+
+> 💡 **Remarque.** GraphQL a ses coûts : les requêtes passent en général par une seule adresse en `POST`, donc le cache HTTP ordinaire ne sert plus ; et une requête peut demander beaucoup de données imbriquées, donc il faut limiter sa profondeur ou son coût, pas seulement compter les appels.
 
 ## La fédération GraphQL
 
@@ -97,7 +103,7 @@ lesson: assets/entree.scene.json
 step: federation
 ```
 
-Avec la **fédération**, chaque service publie **sa part** du schéma, un **sous-graphe**, et son équipe la fait évoluer seule. Un **routeur** GraphQL (Apollo Router, Cosmo…) les assemble en un schéma unique et répartit chaque requête entre les services. La passerelle reste **devant** lui, pour les clés et les quotas.
+Avec la **fédération**, chaque service publie **sa part** du schéma, un **sous-graphe**, et son équipe la fait évoluer seule. Un **routeur** GraphQL (Apollo Router, Cosmo…) les assemble en un schéma unique et répartit chaque requête entre les services. La passerelle reste **devant** lui, pour les clés et les quotas. Le routeur est un programme de plus à faire tourner : la fédération se justifie quand plusieurs équipes font évoluer le schéma.
 
 ## Quand s'en passer
 
@@ -108,7 +114,7 @@ lesson: assets/entree.scene.json
 step: sans
 ```
 
-Une seule application cliente et une seule API : un BFF n'aurait **rien à assembler**. Pas de partenaires, pas de quotas : une passerelle complète n'apporte rien qu'un **reverse proxy** (TLS, routage) ne fasse déjà. On ajoute une couche le jour où un **besoin** la justifie : une deuxième application cliente très différente appelle un BFF, des clés et des quotas appellent une passerelle.
+Une seule application cliente et une seule API : un BFF n'aurait **rien à assembler**. Pas de partenaires, pas de quotas : une passerelle complète n'apporte rien qu'un **reverse proxy** (TLS, routage) ne fasse déjà. On ajoute une couche le jour où un **besoin** la justifie : une deuxième application cliente très différente justifie un BFF, des clés et des quotas justifient une passerelle.
 
 > ⚠️ **Si vous ajoutez une couche**, chaque requête fait un **saut réseau** de plus, donc un peu de latence. Et la passerelle devient le **point unique de panne** de tout le système : elle se déploie en plusieurs exemplaires ([Rester en service](https://byte-layers.com/fr/bits/high-availability)).
 

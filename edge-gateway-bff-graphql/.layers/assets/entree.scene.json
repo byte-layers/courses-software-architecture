@@ -295,7 +295,7 @@
     2.6,
     1
    ],
-   "title": "BFF partenaires"
+   "title": "API partenaires"
   },
   {
    "id": "c-pas",
@@ -463,7 +463,8 @@
     2.6,
     1
    ],
-   "title": "API partenaires"
+   "title": "API partenaires",
+   "sub": "leur BFF"
   },
   {
    "id": "d-cli",
@@ -490,11 +491,11 @@
    "tone": "y",
    "size": [
     14,
-    12,
+    9.5,
     1
    ],
    "title": "passerelle d'entrée",
-   "sub": "Kong, APISIX, Traefik, passerelle d'un cloud",
+   "sub": "Kong, APISIX, Traefik étendu, cloud",
    "detail": "Un **outil de passerelle** : on le configure, on n'y écrit pas de métier."
   },
   {
@@ -502,7 +503,7 @@
    "kind": "node",
    "at": [
     -3.2,
-    -3.2
+    -1.6
    ],
    "tone": "n",
    "size": [
@@ -519,7 +520,7 @@
    "kind": "node",
    "at": [
     3.2,
-    -3.2
+    -1.6
    ],
    "tone": "n",
    "size": [
@@ -535,7 +536,7 @@
    "kind": "node",
    "at": [
     -3.2,
-    0.2
+    2.2
    ],
    "tone": "n",
    "size": [
@@ -551,7 +552,7 @@
    "kind": "node",
    "at": [
     3.2,
-    0.2
+    2.2
    ],
    "tone": "n",
    "size": [
@@ -561,22 +562,6 @@
    ],
    "in": "d-gw",
    "title": "routage"
-  },
-  {
-   "id": "d-asm",
-   "kind": "node",
-   "at": [
-    0,
-    3.6
-   ],
-   "tone": "r",
-   "size": [
-    11.8,
-    2.0,
-    1
-   ],
-   "in": "d-gw",
-   "title": "assembler une réponse ?"
   },
   {
    "id": "d-bff",
@@ -954,7 +939,7 @@
    ],
    "hud": [
     {
-     "label": "communs",
+     "label": "règles communes",
      "value": 0
     },
     {
@@ -985,7 +970,7 @@
      ],
      "hud": [
       {
-       "label": "communs",
+       "label": "règles communes",
        "value": 3
       }
      ],
@@ -1005,7 +990,7 @@
      ],
      "hud": [
       {
-       "label": "communs",
+       "label": "règles communes",
        "value": 5
       }
      ],
@@ -1020,7 +1005,6 @@
      "set": [
       {
        "id": "a-pas",
-       "tone": "b",
        "label": "course + prix + chauffeur"
       }
      ],
@@ -1061,7 +1045,6 @@
      "set": [
       {
        "id": "a-chf",
-       "tone": "b",
        "label": "ses courses du jour"
       }
      ],
@@ -1324,6 +1307,15 @@
       "b-tar"
      ],
      "label": "prix"
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-pas",
+      "b-gw",
+      "b-chs"
+     ],
+     "label": "chauffeur"
     },
     {
      "do": "scene",
@@ -1672,7 +1664,7 @@
    ],
    "hud": [
     {
-     "label": "lignes de code",
+     "label": "modules actifs",
      "value": 0
     }
    ],
@@ -1688,6 +1680,12 @@
       "d-key",
       "d-quo",
       "d-rte"
+     ],
+     "hud": [
+      {
+       "label": "modules actifs",
+       "value": 4
+      }
      ],
      "say": "On **active** des modules et on les **règle** : TLS, clés, quotas, routage."
     },
@@ -1706,8 +1704,11 @@
     },
     {
      "do": "scene",
-     "show": [
-      "d-asm"
+     "set": [
+      {
+       "id": "d-bff",
+       "label": "assemble : du code"
+      }
      ],
      "say": "Ce qu'ils ne font pas, ou mal : **assembler** une réponse à partir de plusieurs services. C'est le travail du BFF."
     },
@@ -1784,7 +1785,7 @@
      "set": [
       {
        "id": "e-pas",
-       "label": "{ course { prix chauffeur { nom } } }"
+       "label": "course, prix, chauffeur"
       }
      ],
      "say": "L'appli passager envoie **une requête GraphQL** : la course, son prix, le nom du chauffeur, rien de plus."
@@ -2122,7 +2123,7 @@
        "value": 2
       }
      ],
-     "say": "Il reste un **reverse proxy** pour TLS et le routage, et le site appelle l'API **directement**. On ajoutera une couche le jour où un besoin la justifie."
+     "say": "Il reste un **reverse proxy** pour TLS et le routage, et le site appelle l'API **sans passerelle ni BFF**. On ajoutera une couche le jour où un besoin la justifie."
     },
     {
      "do": "send",
