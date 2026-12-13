@@ -1383,7 +1383,7 @@
    "label": "Deux couches",
    "title": "Deux couches, deux métiers",
    "body": [
-    "On empile les deux : chacune fait ce qu'elle sait faire."
+    "Une passerelle pour les règles communes, puis un BFF par application pour assembler."
    ],
    "show": [
     "c-pas",

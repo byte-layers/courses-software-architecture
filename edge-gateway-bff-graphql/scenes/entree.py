@@ -129,7 +129,7 @@ c_ents = clients("c", -16) + services("c", 14) + [
 ]
 step_c = {
     "id": "deux-couches", "label": "Deux couches", "title": "Deux couches, deux métiers",
-    "body": ["On empile les deux : chacune fait ce qu'elle sait faire."],
+    "body": ["Une passerelle pour les règles communes, puis un BFF par application pour assembler."],
     "show": [e["id"] for e in c_ents],
     "links": [L(f"c-{c}", "c-gw") for c, _ in CLI]
     + [L("c-gw", b) for b in ("c-bp", "c-bc", "c-api")]

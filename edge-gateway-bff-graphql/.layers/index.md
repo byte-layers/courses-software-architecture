@@ -55,14 +55,14 @@ Aucune de ces trois solutions ne couvre les deux natures de besoins :
 
 ## Deux couches, deux métiers
 
-On empile les deux : une passerelle devant, un BFF par client derrière.
+La solution combine les deux. Chaque requête d'une application cliente passe d'abord par une **passerelle**, qui applique les règles communes à toutes les applications, puis par le **BFF** de cette application, qui assemble la réponse dont elle a besoin.
 
 ```scene
 lesson: assets/entree.scene.json
 step: deux-couches
 ```
 
-La **passerelle d'entrée** (*edge gateway*) est la seule porte ouverte sur l'extérieur. Elle applique les **règles communes** et refuse ce qui ne passe pas, avant que le reste soit dérangé. Derrière, chaque client a son **BFF** (*Backend For Frontend*), écrit par l'équipe de ce client : il appelle les services et **assemble** une réponse taillée pour son écran. La passerelle applique des règles, le BFF écrit du **métier**.
+La **passerelle d'entrée** (*edge gateway*) est la seule porte ouverte sur l'extérieur. Elle applique les **règles communes** et refuse ce qui ne passe pas, avant que le reste soit dérangé. Derrière la passerelle, chaque application a son **BFF** (*Backend For Frontend*), écrit par l'équipe de cette application : il appelle les services et **assemble** une réponse taillée pour son écran. La passerelle applique des règles, le BFF écrit du **métier**.
 
 ## Les outils de la passerelle
 
