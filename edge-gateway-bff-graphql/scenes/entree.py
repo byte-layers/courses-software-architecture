@@ -91,7 +91,7 @@ b_ents = clients("b", -14) + services("b", 12) + [
 ]
 step_b = {
     "id": "solutions", "label": "Les solutions", "title": "Les solutions possibles",
-    "body": ["Trois façons de répondre à ces besoins, et ce que chacune laisse de côté."],
+    "body": ["Trois solutions pour gérer les requêtes qui entrent, et ce que chacune laisse de côté."],
     "show": [e["id"] for e in b_ents if e["id"] not in ("b-gw", "b-bff", "b-bff2", "b-bff3")],
     "links": [L(f"b-{c}", f"b-{s}") for c, _ in CLI for s, _ in SVC],
     "hud": [{"label": "solution", "value": "aucune"}],
@@ -137,7 +137,7 @@ c_ents = clients("c", -16) + services("c", 14) + [
 ]
 step_c = {
     "id": "deux-couches", "label": "Deux couches", "title": "Deux couches, deux métiers",
-    "body": ["Une passerelle pour les règles communes, puis un BFF par application pour assembler."],
+    "body": ["D'abord la passerelle, la même pour tous ; puis le BFF de chaque application."],
     "show": [e["id"] for e in c_ents],
     "links": [L(f"c-{c}", "c-gw") for c, _ in CLI]
     + [L("c-gw", b) for b in ("c-bp", "c-bc", "c-api")]

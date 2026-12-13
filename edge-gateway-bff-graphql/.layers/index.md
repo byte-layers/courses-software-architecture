@@ -38,7 +38,7 @@ Certains besoins sont **communs à toutes les applications** : chiffrer avec TLS
 
 ## Les solutions possibles
 
-Qui prend en charge ces besoins ? On peut tout mettre dans les services, ou placer un programme entre les applications et les services : une **passerelle**, un seul programme par lequel passent toutes les requêtes, ou un **BFF** (*Backend For Frontend*), un serveur propre à une application cliente, qui appelle les services pour elle.
+Pour gérer les requêtes qui entrent dans notre système, plusieurs solutions sont possibles. On peut tout mettre dans les services, ou placer un programme entre les applications et les services : une **passerelle**, un seul programme par lequel passent toutes les requêtes, ou un **BFF** (*Backend For Frontend*), un serveur propre à chaque application, qui appelle les services pour elle.
 
 ```scene
 lesson: assets/entree.scene.json
@@ -55,7 +55,7 @@ Aucune de ces trois solutions ne couvre les deux natures de besoins :
 
 ## Deux couches, deux métiers
 
-Quand les deux natures de besoins sont là, aucune solution seule ne suffit : on combine une **passerelle** et des **BFF**. Chaque requête d'une application cliente passe d'abord par la passerelle, qui applique les règles communes à toutes les applications, puis par le **BFF** de cette application, qui assemble la réponse dont elle a besoin.
+Dans notre système, chaque requête passe par deux programmes. D'abord la **passerelle**, la même pour toutes les applications : elle vérifie qui appelle, sa clé, son quota. Puis le **BFF** de l'application : il demande aux services ce qu'il faut et renvoie **une seule réponse**.
 
 ```scene
 lesson: assets/entree.scene.json

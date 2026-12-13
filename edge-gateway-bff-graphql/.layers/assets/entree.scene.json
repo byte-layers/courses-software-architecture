@@ -1067,7 +1067,7 @@
    "label": "Les solutions",
    "title": "Les solutions possibles",
    "body": [
-    "Trois façons de répondre à ces besoins, et ce que chacune laisse de côté."
+    "Trois solutions pour gérer les requêtes qui entrent, et ce que chacune laisse de côté."
    ],
    "show": [
     "b-pas",
@@ -1444,7 +1444,7 @@
    "label": "Deux couches",
    "title": "Deux couches, deux métiers",
    "body": [
-    "Une passerelle pour les règles communes, puis un BFF par application pour assembler."
+    "D'abord la passerelle, la même pour tous ; puis le BFF de chaque application."
    ],
    "show": [
     "c-pas",
