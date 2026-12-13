@@ -1723,7 +1723,7 @@
    "label": "REST ou GraphQL",
    "title": "Le BFF en REST ou en GraphQL",
    "body": [
-    "Derrière la même passerelle, une couche d'agrégation en GraphQL et une API REST."
+    "Derrière une seule passerelle, un BFF en GraphQL et une API REST pour les partenaires."
    ],
    "show": [
     "e-pas",
@@ -1840,7 +1840,7 @@
        "label": null
       }
      ],
-     "say": "Les partenaires gardent leur **API REST**, derrière la même passerelle : les deux se mélangent."
+     "say": "Les partenaires gardent leur **API REST**, derrière la même passerelle : REST et GraphQL cohabitent."
     },
     {
      "do": "send",
@@ -2035,7 +2035,7 @@
    "label": "S'en passer",
    "title": "Quand s'en passer",
    "body": [
-    "Chaque couche a un prix : un programme de plus à déployer, à surveiller, à faire tenir."
+    "Une passerelle ou un BFF de plus, c'est un programme de plus à faire tourner."
    ],
    "show": [
     "f-web",

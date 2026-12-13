@@ -207,7 +207,7 @@ e_ents = [
 ] + services("e", 15, ys=[-6.0, -2.0, 2.0], which=SVC[:3])
 step_e = {
     "id": "graphql", "label": "REST ou GraphQL", "title": "Le BFF en REST ou en GraphQL",
-    "body": ["Derrière la même passerelle, une couche d'agrégation en GraphQL et une API REST."],
+    "body": ["Derrière une seule passerelle, un BFF en GraphQL et une API REST pour les partenaires."],
     "show": [e["id"] for e in e_ents],
     "links": [L("e-pas", "e-gw"), L("e-par", "e-gw"), L("e-gw", "e-gql"), L("e-gw", "e-rest")]
     + [L("e-gql", f"e-{s}") for s in ("crs", "tar", "chs")] + [L("e-rest", "e-crs")],
@@ -221,7 +221,7 @@ step_e = {
         send(["e-gql", "e-tar"], label="prix"),
         send(["e-gql", "e-chs"], label="nom"),
         send(["e-gql", "e-gw", "e-pas"], label="ces champs"),
-        scene(say="Les partenaires gardent leur **API REST**, derrière la même passerelle : les deux se mélangent.",
+        scene(say="Les partenaires gardent leur **API REST**, derrière la même passerelle : REST et GraphQL cohabitent.",
               set=[{"id": "e-pas", "label": None}]),
         send(["e-par", "e-gw", "e-rest", "e-crs"], label="GET /rides"),
         scene(say="GraphQL ou REST, c'est **la manière d'écrire** la couche d'agrégation, pas une autre architecture.",
@@ -277,7 +277,7 @@ f_ents = [
 ]
 step_f = {
     "id": "sans", "label": "S'en passer", "title": "Quand s'en passer",
-    "body": ["Chaque couche a un prix : un programme de plus à déployer, à surveiller, à faire tenir."],
+    "body": ["Une passerelle ou un BFF de plus, c'est un programme de plus à faire tourner."],
     "show": ["f-web", "f-gw", "f-bff", "f-api"],
     "links": [L("f-web", "f-gw"), L("f-gw", "f-bff"), L("f-bff", "f-api")],
     "hud": [{"label": "à faire tourner", "value": 3}],

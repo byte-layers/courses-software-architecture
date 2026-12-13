@@ -45,7 +45,7 @@ lesson: assets/entree.scene.json
 step: solutions
 ```
 
-Aucune de ces trois solutions ne couvre les deux natures de besoins :
+Aucune de ces trois solutions ne fait bien à la fois les règles communes (clés, quotas, TLS) et l'assemblage propre à chaque application :
 
 | Solution | Besoins communs (clés, quotas, TLS) | Besoins propres à une application (assembler) |
 |---|---|---|
@@ -66,7 +66,7 @@ La **passerelle d'entrée** (*edge gateway*) est la seule porte ouverte sur l'ex
 
 ## Les outils de la passerelle
 
-La passerelle d'entrée se prend presque toujours toute faite : on choisit un outil, et on le configure.
+La passerelle d'entrée, le programme par lequel passent toutes les requêtes, s'écrit rarement soi-même : on choisit un outil, et on le configure.
 
 ```scene
 lesson: assets/entree.scene.json
@@ -83,7 +83,7 @@ Ce que ces outils font mal, c'est **assembler** une réponse à partir de plusie
 
 ## Le BFF en REST ou en GraphQL
 
-Un BFF peut être une API REST. Il peut aussi être un serveur **GraphQL**, et les deux se côtoient.
+Un BFF, le serveur qui assemble les réponses d'une application, s'écrit le plus souvent comme une API REST. Il peut aussi être un serveur **GraphQL**, et les deux peuvent vivre côte à côte.
 
 ```scene
 lesson: assets/entree.scene.json
@@ -96,18 +96,18 @@ Avec **GraphQL**, l'API a un **schéma** (la liste des types et des champs qu'on
 
 ## La fédération GraphQL
 
-Un seul serveur GraphQL, c'est un seul schéma, tenu par une seule équipe. Quand les services se multiplient, ce schéma devient un passage obligé.
+Quand un seul serveur GraphQL sert toute l'appli, son **schéma** (la liste des champs qu'on peut demander) est tenu par une seule équipe. Quand les services se multiplient, chaque changement passe par elle : ce schéma devient un passage obligé.
 
 ```scene
 lesson: assets/entree.scene.json
 step: federation
 ```
 
-Avec la **fédération**, chaque service publie **sa part** du schéma, un **sous-graphe**, et son équipe la fait évoluer seule. Un **routeur** GraphQL (Apollo Router, Cosmo…) les assemble en un schéma unique et répartit chaque requête entre les services. La passerelle reste **devant** lui, pour les clés et les quotas. Le routeur est un programme de plus à faire tourner : la fédération se justifie quand plusieurs équipes font évoluer le schéma.
+Avec la **fédération**, chaque service publie **sa part** du schéma, un **sous-graphe**, et son équipe la fait évoluer seule. Un **routeur** GraphQL (Apollo Router, Cosmo…) les assemble en un schéma unique et répartit chaque requête entre les services. La passerelle d'entrée reste placée **avant** le routeur, pour les clés et les quotas. Le routeur est un programme de plus à faire tourner : la fédération se justifie quand plusieurs équipes font évoluer le schéma.
 
 ## Quand s'en passer
 
-Chaque couche est un programme de plus à déployer, à surveiller et à faire tenir.
+Une passerelle et des BFF, ce sont des programmes de plus à déployer, à surveiller et à faire tenir. Parfois, on peut s'en passer.
 
 ```scene
 lesson: assets/entree.scene.json
@@ -120,7 +120,7 @@ Une seule application cliente et une seule API : un BFF n'aurait **rien à assem
 
 ## À vous : quelle entrée pour chaque situation ?
 
-Trois situations : choisissez la réponse la plus raisonnable.
+Pour chaque situation, choisissez ce qu'il faut placer à l'entrée du système.
 
 ```quiz
 title: "Quelle entrée ?"
@@ -193,7 +193,7 @@ questions:
 
 ## Récap
 
-- À l'entrée, deux natures de besoins : **communs à tous** (TLS, identité, clés, quotas) et **propres à une application cliente** (assembler un écran).
+- À l'entrée, deux natures de besoins : **communs à toutes les applications** (TLS, identité, clés, quotas) et **propres à une application cliente** (assembler un écran).
 - La **passerelle d'entrée** (*edge gateway*) applique les règles communes, une fois : un **outil qu'on configure** (Kong, APISIX, Traefik, la passerelle d'un cloud).
 - Le **BFF** assemble pour une application : du **code métier**, écrit par l'équipe de cette application.
 - Le BFF peut être en **REST** ou en **GraphQL** ; la **fédération** réunit les schémas des services derrière un routeur. Les deux vivent derrière la même passerelle.
