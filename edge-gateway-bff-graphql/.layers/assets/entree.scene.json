@@ -19,7 +19,7 @@
   },
   {
    "tone": "b",
-   "label": "BFF, agrégation"
+   "label": "BFF"
   }
  ],
  "entities": [
@@ -37,7 +37,7 @@
     1
    ],
    "title": "appli passager",
-   "detail": "Trois **applications clientes** : l'appli des passagers, celle des chauffeurs, et l'API ouverte aux partenaires."
+   "detail": "Trois **applications clientes** : l'appli des passagers, celle des chauffeurs, et les programmes des partenaires."
   },
   {
    "id": "a-chf",
@@ -265,7 +265,37 @@
     1
    ],
    "title": "BFF passager",
-   "detail": "Un **BFF** : un back écrit pour une application cliente, qui assemble ce qu'il affiche."
+   "detail": "Un **BFF** : un back écrit pour une application cliente, qui assemble ce qu'elle affiche."
+  },
+  {
+   "id": "b-bff2",
+   "kind": "node",
+   "at": [
+    -2,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    6.4,
+    2.6,
+    1
+   ],
+   "title": "BFF chauffeur"
+  },
+  {
+   "id": "b-bff3",
+   "kind": "node",
+   "at": [
+    -2,
+    5
+   ],
+   "tone": "b",
+   "size": [
+    6.4,
+    2.6,
+    1
+   ],
+   "title": "BFF partenaires"
   },
   {
    "id": "c-pas",
@@ -1317,18 +1347,15 @@
        "id": "b-pas",
        "tone": "v",
        "label": "1 appel"
-      },
-      {
-       "id": "b-par",
-       "tone": "r",
-       "label": "clé vérifiée où ?"
       }
      ],
      "hide": [
       "b-gw"
      ],
      "show": [
-      "b-bff"
+      "b-bff",
+      "b-bff2",
+      "b-bff3"
      ],
      "link": [
       {
@@ -1336,6 +1363,14 @@
        "to": "b-bff"
       },
       {
+       "from": "b-chf",
+       "to": "b-bff2"
+      },
+      {
+       "from": "b-par",
+       "to": "b-bff3"
+      },
+      {
        "from": "b-bff",
        "to": "b-crs"
       },
@@ -1348,35 +1383,23 @@
        "to": "b-chs"
       },
       {
-       "from": "b-chf",
+       "from": "b-bff2",
        "to": "b-crs"
       },
       {
-       "from": "b-chf",
-       "to": "b-tar"
-      },
-      {
-       "from": "b-chf",
+       "from": "b-bff2",
        "to": "b-chs"
       },
       {
-       "from": "b-chf",
-       "to": "b-pay"
-      },
-      {
-       "from": "b-par",
+       "from": "b-bff3",
        "to": "b-crs"
       },
       {
-       "from": "b-par",
+       "from": "b-bff3",
        "to": "b-tar"
       },
       {
-       "from": "b-par",
-       "to": "b-chs"
-      },
-      {
-       "from": "b-par",
+       "from": "b-bff3",
        "to": "b-pay"
       }
      ],
@@ -1386,7 +1409,37 @@
        "value": "BFF"
       }
      ],
-     "say": "Un **BFF** seul assemble pour l'appli passager. Mais qui vérifie les clés des partenaires ? Il faudrait le refaire dans chaque BFF."
+     "say": "Des **BFF** seuls : chacun assemble pour son application, l'appli passager ne fait plus qu'**un appel**…"
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-pas",
+      "b-bff",
+      "b-crs"
+     ],
+     "label": "course"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-bff",
+       "tone": "r",
+       "label": "TLS, clés, quotas"
+      },
+      {
+       "id": "b-bff2",
+       "tone": "r",
+       "label": "TLS, clés, quotas"
+      },
+      {
+       "id": "b-bff3",
+       "tone": "r",
+       "label": "TLS, clés, quotas"
+      }
+     ],
+     "say": "…mais TLS, l'identité, les clés et les quotas se refont **dans chaque BFF**."
     },
     {
      "do": "wait",
@@ -2005,7 +2058,7 @@
    ],
    "hud": [
     {
-     "label": "programmes",
+     "label": "à faire tourner",
      "value": 3
     }
    ],
@@ -2065,7 +2118,7 @@
      ],
      "hud": [
       {
-       "label": "programmes",
+       "label": "à faire tourner",
        "value": 2
       }
      ],

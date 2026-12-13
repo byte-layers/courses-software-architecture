@@ -53,7 +53,7 @@ def services(p, x, ys=SY, which=SVC, first_detail=None):
 
 
 # ---------- 1. ce que l'entrée doit faire
-a_ents = clients("a", -13, "Trois **applications clientes** : l'appli des passagers, celle des chauffeurs, et l'API ouverte aux partenaires.") \
+a_ents = clients("a", -13, "Trois **applications clientes** : l'appli des passagers, celle des chauffeurs, et les programmes des partenaires.") \
     + services("a", 12, first_detail="Quatre **services**, chacun déployé seul.")
 step_a = {
     "id": "besoins", "label": "Les besoins", "title": "Ce que l'entrée doit faire",
@@ -85,12 +85,14 @@ b_ents = clients("b", -14) + services("b", 12) + [
     ent("b-gw", "node", (-2, 0), (6.4, 13.0), "y", title="passerelle",
         detail="Une **passerelle** : une seule entrée, qui applique les règles communes."),
     ent("b-bff", "node", (-2, -5), (6.4, 2.6), "b", title="BFF passager",
-        detail="Un **BFF** : un back écrit pour une application cliente, qui assemble ce qu'il affiche."),
+        detail="Un **BFF** : un back écrit pour une application cliente, qui assemble ce qu'elle affiche."),
+    ent("b-bff2", "node", (-2, 0), (6.4, 2.6), "b", title="BFF chauffeur"),
+    ent("b-bff3", "node", (-2, 5), (6.4, 2.6), "b", title="BFF partenaires"),
 ]
 step_b = {
     "id": "solutions", "label": "Les solutions", "title": "Les solutions possibles",
     "body": ["Trois façons de répondre à ces besoins, et ce que chacune laisse de côté."],
-    "show": [e["id"] for e in b_ents if e["id"] not in ("b-gw", "b-bff")],
+    "show": [e["id"] for e in b_ents if e["id"] not in ("b-gw", "b-bff", "b-bff2", "b-bff3")],
     "links": [L(f"b-{c}", f"b-{s}") for c, _ in CLI for s, _ in SVC],
     "hud": [{"label": "solution", "value": "aucune"}],
     "script": [
@@ -108,12 +110,17 @@ step_b = {
         scene(say="…mais l'appli passager fait toujours **trois appels** et assemble elle-même.",
               set=[{"id": "b-pas", "tone": "r", "label": "3 appels"}]),
         wait(1500),
-        scene(say="Un **BFF** seul assemble pour l'appli passager. Mais qui vérifie les clés des partenaires ? Il faudrait le refaire dans chaque BFF.",
-              set=[{"id": "b-pas", "tone": "v", "label": "1 appel"}, {"id": "b-par", "tone": "r", "label": "clé vérifiée où ?"}],
-              hide=["b-gw"], show=["b-bff"],
-              link=[L("b-pas", "b-bff")] + [L("b-bff", f"b-{s}") for s in ("crs", "tar", "chs")]
-              + [L(f"b-{c}", f"b-{s}") for c in ("chf", "par") for s, _ in SVC],
+        scene(say="Des **BFF** seuls : chacun assemble pour son application, l'appli passager ne fait plus qu'**un appel**…",
+              set=[{"id": "b-pas", "tone": "v", "label": "1 appel"}],
+              hide=["b-gw"], show=["b-bff", "b-bff2", "b-bff3"],
+              link=[L("b-pas", "b-bff"), L("b-chf", "b-bff2"), L("b-par", "b-bff3")]
+              + [L("b-bff", f"b-{s}") for s in ("crs", "tar", "chs")]
+              + [L("b-bff2", f"b-{s}") for s in ("crs", "chs")]
+              + [L("b-bff3", f"b-{s}") for s in ("crs", "tar", "pay")],
               hud=[hud("solution", "BFF")]),
+        send(["b-pas", "b-bff", "b-crs"], label="course"),
+        scene(say="…mais TLS, l'identité, les clés et les quotas se refont **dans chaque BFF**.",
+              set=[{"id": b, "tone": "r", "label": "TLS, clés, quotas"} for b in ("b-bff", "b-bff2", "b-bff3")]),
         wait(3000),
     ],
 }
@@ -273,7 +280,7 @@ step_f = {
     "body": ["Chaque couche a un prix : un programme de plus à déployer, à surveiller, à faire tenir."],
     "show": ["f-web", "f-gw", "f-bff", "f-api"],
     "links": [L("f-web", "f-gw"), L("f-gw", "f-bff"), L("f-bff", "f-api")],
-    "hud": [{"label": "programmes", "value": 3}],
+    "hud": [{"label": "à faire tourner", "value": 3}],
     "script": [
         wait(900),
         scene(say="Une seule application, une seule API : le BFF n'a **rien à assembler**.",
@@ -284,7 +291,7 @@ step_f = {
         wait(1200),
         scene(say="Il reste un **reverse proxy** pour TLS et le routage, et le site appelle l'API **directement**. On ajoutera une couche le jour où un besoin la justifie.",
               hide=["f-gw", "f-bff"], show=["f-rp"],
-              link=[L("f-web", "f-rp"), L("f-rp", "f-api")], hud=[hud("programmes", 2)]),
+              link=[L("f-web", "f-rp"), L("f-rp", "f-api")], hud=[hud("à faire tourner", 2)]),
         send(["f-web", "f-rp", "f-api"], label="requête"),
         wait(3000),
     ],
@@ -293,7 +300,7 @@ step_f = {
 lesson = {
     "format": "bl-scenes/0.3", "id": "edge-gateway-bff-graphql", "title": "À l'entrée des micro-services", "lang": "fr", "kit": "plan",
     "legend": [{"tone": "v", "label": "application cliente"}, {"tone": "g", "label": "service"},
-               {"tone": "y", "label": "passerelle d'entrée"}, {"tone": "b", "label": "BFF, agrégation"}],
+               {"tone": "y", "label": "passerelle d'entrée"}, {"tone": "b", "label": "BFF"}],
     "entities": a_ents + b_ents + c_ents + d_ents + e_ents + g_ents + f_ents,
     "steps": [step_a, step_b, step_c, step_d, step_e, step_g, step_f],
 }

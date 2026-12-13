@@ -19,7 +19,7 @@ contract:
   validated_on: 2026-12-13
 ---
 
-Dans une architecture micro-services, des **applications clientes** (une appli mobile, un site, l'API d'un partenaire) appellent des **services**. Entre les deux, il faut une **entrée**. Vous verrez ce qu'elle doit faire, pourquoi ces besoins sont de **deux natures**, et qui s'en charge : la **passerelle d'entrée**, le **BFF**, en REST ou en GraphQL. L'exemple suivi : une application de VTC, avec une appli pour les passagers, une pour les chauffeurs, une API pour des partenaires, et quatre services.
+Dans une architecture micro-services, des **applications clientes** (une appli mobile, un site, le programme d'un partenaire) appellent des **services**. Entre les deux, il faut une **entrée**. Vous verrez ce qu'elle doit faire, pourquoi ces besoins sont de **deux natures**, et qui s'en charge : la **passerelle d'entrée**, le **BFF**, en REST ou en GraphQL. L'exemple suivi : une application de VTC, avec une appli pour les passagers, une pour les chauffeurs, les programmes de partenaires, et quatre services.
 
 **Prérequis** : le client-serveur et HTTP ([Le web : une adresse, une requête, une page](https://byte-layers.com/fr/bits/web-request-response)), une API REST ([Les protocoles entre programmes](https://byte-layers.com/fr/bits/communication-protocols)), et ce qu'est un micro-service ([Monolithe, monolithe modulaire, micro-services](https://byte-layers.com/fr/bits/monolith-to-microservices)).
 
@@ -27,7 +27,7 @@ Dans une architecture micro-services, des **applications clientes** (une appli m
 
 ## Ce que l'entrée doit faire
 
-Notre contexte simplifié : une appli de VTC organisée en micro-services. **Trois applications clientes** (l'appli des passagers, celle des chauffeurs et une API pour des partenaires) appellent **quatre services** (courses, tarifs, chauffeurs, paiement). Que faut-il entre les deux ? Regardez ce que chaque application attend de l'entrée.
+Notre contexte simplifié : une appli de VTC organisée en micro-services. **Trois applications clientes** (l'appli des passagers, celle des chauffeurs et les programmes de partenaires, comme un comparateur de prix) appellent **quatre services** (courses, tarifs, chauffeurs, paiement). On a pris un VTC parce que ses applications attendent des choses très différentes et qu'il s'ouvre à des partenaires : l'entrée y a beaucoup à faire. Que faut-il entre les deux ? Regardez ce que chaque application attend de l'entrée.
 
 ```scene
 lesson: assets/entree.scene.json
@@ -73,7 +73,7 @@ lesson: assets/entree.scene.json
 step: outils
 ```
 
-**Kong** et **APISIX** sont des passerelles d'API libres. **Traefik** est un **reverse proxy** : un serveur qui reçoit les requêtes à la place des programmes placés derrière lui, termine TLS et route chaque requête vers le bon programme ; ses *middlewares* et ses plugins lui ajoutent clés et quotas. Chaque cloud a aussi sa passerelle (AWS API Gateway, Azure API Management…) ; chaque cloud a la sienne (AWS API Gateway, Azure API Management…). Tous fonctionnent par **modules qu'on active** : TLS, clés, quotas, routage. Ce qu'ils font mal, c'est **assembler** une réponse à partir de plusieurs services : ce travail-là demande du code, et revient au BFF.
+**Kong** et **APISIX** sont des passerelles d'API libres. **Traefik** est un **reverse proxy** : un serveur qui reçoit les requêtes à la place des programmes placés derrière lui, termine TLS et route chaque requête vers le bon programme ; ses *middlewares* et ses plugins lui ajoutent clés et quotas. Chaque cloud a aussi sa passerelle (AWS API Gateway, Azure API Management…). Tous fonctionnent par **modules qu'on active** : TLS, clés, quotas, routage. Ce qu'ils font mal, c'est **assembler** une réponse à partir de plusieurs services : ce travail-là demande du code, et revient au BFF.
 
 > 💡 **Remarque.** Cette passerelle gère le trafic qui **entre**. Le trafic **entre les services** (chiffrement, nouvelles tentatives) relève d'autre chose, un maillage de services (*service mesh*) comme Istio ou Linkerd.
 
