@@ -9,6 +9,7 @@ Les contenus byte_layers sur l'architecture logicielle et le system design, pour
 | `monolith-to-microservices/` | Monolithe, monolithe modulaire, micro-services : ce qui se déploie ensemble | bit |
 | `microservices-costs/` | Le prix des micro-services : réseau, déploiements, observabilité | bit |
 | `api-gateway-bff-microfrontends/` | Passerelle d'API, BFF et micro-frontends | bit |
+| `edge-gateway-bff-graphql/` | À l'entrée des micro-services : passerelle, BFF ou GraphQL ? | bit |
 | `sync-async-communication/` | Synchrone ou asynchrone : attendre la réponse, ou non | bit, playground |
 | `communication-protocols/` | Les protocoles entre programmes : de TCP à gRPC | bit |
 | `queues-and-event-logs/` | Files de messages et journaux d'événements | bit, playground |
