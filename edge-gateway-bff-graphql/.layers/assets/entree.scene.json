@@ -1,0 +1,1841 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "edge-gateway-bff-graphql",
+ "title": "À l'entrée des micro-services",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "client"
+  },
+  {
+   "tone": "g",
+   "label": "service"
+  },
+  {
+   "tone": "y",
+   "label": "passerelle d'entrée"
+  },
+  {
+   "tone": "b",
+   "label": "BFF, agrégation"
+  }
+ ],
+ "entities": [
+  {
+   "id": "a-pas",
+   "kind": "node",
+   "at": [
+    -13,
+    -5.0
+   ],
+   "tone": "v",
+   "size": [
+    7.6,
+    2.6,
+    1
+   ],
+   "title": "appli passager",
+   "detail": "Trois **clients** : l'appli des passagers, celle des chauffeurs, et l'API ouverte aux partenaires."
+  },
+  {
+   "id": "a-chf",
+   "kind": "node",
+   "at": [
+    -13,
+    0.0
+   ],
+   "tone": "v",
+   "size": [
+    7.6,
+    2.6,
+    1
+   ],
+   "title": "appli chauffeur"
+  },
+  {
+   "id": "a-par",
+   "kind": "node",
+   "at": [
+    -13,
+    5.0
+   ],
+   "tone": "v",
+   "size": [
+    7.6,
+    2.6,
+    1
+   ],
+   "title": "partenaires"
+  },
+  {
+   "id": "a-crs",
+   "kind": "node",
+   "at": [
+    12,
+    -6.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "courses",
+   "detail": "Quatre **services**, chacun déployé seul."
+  },
+  {
+   "id": "a-tar",
+   "kind": "node",
+   "at": [
+    12,
+    -2.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "tarifs"
+  },
+  {
+   "id": "a-chs",
+   "kind": "node",
+   "at": [
+    12,
+    2.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "chauffeurs"
+  },
+  {
+   "id": "a-pay",
+   "kind": "node",
+   "at": [
+    12,
+    6.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "paiement"
+  },
+  {
+   "id": "b-pas",
+   "kind": "node",
+   "at": [
+    -14,
+    -5.0
+   ],
+   "tone": "v",
+   "size": [
+    7.6,
+    2.6,
+    1
+   ],
+   "title": "appli passager"
+  },
+  {
+   "id": "b-chf",
+   "kind": "node",
+   "at": [
+    -14,
+    0.0
+   ],
+   "tone": "v",
+   "size": [
+    7.6,
+    2.6,
+    1
+   ],
+   "title": "appli chauffeur"
+  },
+  {
+   "id": "b-par",
+   "kind": "node",
+   "at": [
+    -14,
+    5.0
+   ],
+   "tone": "v",
+   "size": [
+    7.6,
+    2.6,
+    1
+   ],
+   "title": "partenaires"
+  },
+  {
+   "id": "b-crs",
+   "kind": "node",
+   "at": [
+    12,
+    -6.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "courses"
+  },
+  {
+   "id": "b-tar",
+   "kind": "node",
+   "at": [
+    12,
+    -2.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "tarifs"
+  },
+  {
+   "id": "b-chs",
+   "kind": "node",
+   "at": [
+    12,
+    2.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "chauffeurs"
+  },
+  {
+   "id": "b-pay",
+   "kind": "node",
+   "at": [
+    12,
+    6.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "paiement"
+  },
+  {
+   "id": "b-gw",
+   "kind": "node",
+   "at": [
+    -2,
+    0
+   ],
+   "tone": "y",
+   "size": [
+    6.4,
+    13.0,
+    1
+   ],
+   "title": "passerelle",
+   "detail": "Une **passerelle** : une seule entrée, qui applique les règles communes."
+  },
+  {
+   "id": "b-bff",
+   "kind": "node",
+   "at": [
+    -2,
+    -5
+   ],
+   "tone": "b",
+   "size": [
+    6.4,
+    2.6,
+    1
+   ],
+   "title": "BFF passager",
+   "detail": "Un **BFF** : un back écrit pour un client, qui assemble ce qu'il affiche."
+  },
+  {
+   "id": "c-pas",
+   "kind": "node",
+   "at": [
+    -16,
+    -5.0
+   ],
+   "tone": "v",
+   "size": [
+    7.6,
+    2.6,
+    1
+   ],
+   "title": "appli passager"
+  },
+  {
+   "id": "c-chf",
+   "kind": "node",
+   "at": [
+    -16,
+    0.0
+   ],
+   "tone": "v",
+   "size": [
+    7.6,
+    2.6,
+    1
+   ],
+   "title": "appli chauffeur"
+  },
+  {
+   "id": "c-par",
+   "kind": "node",
+   "at": [
+    -16,
+    5.0
+   ],
+   "tone": "v",
+   "size": [
+    7.6,
+    2.6,
+    1
+   ],
+   "title": "partenaires"
+  },
+  {
+   "id": "c-crs",
+   "kind": "node",
+   "at": [
+    14,
+    -6.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "courses"
+  },
+  {
+   "id": "c-tar",
+   "kind": "node",
+   "at": [
+    14,
+    -2.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "tarifs"
+  },
+  {
+   "id": "c-chs",
+   "kind": "node",
+   "at": [
+    14,
+    2.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "chauffeurs"
+  },
+  {
+   "id": "c-pay",
+   "kind": "node",
+   "at": [
+    14,
+    6.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "paiement"
+  },
+  {
+   "id": "c-gw",
+   "kind": "node",
+   "at": [
+    -5.5,
+    0
+   ],
+   "tone": "y",
+   "size": [
+    6.0,
+    13.0,
+    1
+   ],
+   "title": "passerelle d'entrée",
+   "sub": "sans code métier",
+   "detail": "La **passerelle d'entrée** (*edge gateway*) : la seule porte ouverte sur l'extérieur, commune à tous les clients."
+  },
+  {
+   "id": "c-bp",
+   "kind": "node",
+   "at": [
+    4,
+    -5
+   ],
+   "tone": "b",
+   "size": [
+    6.4,
+    2.6,
+    1
+   ],
+   "title": "BFF passager",
+   "detail": "Derrière, un **BFF** par client, écrit par l'équipe de ce client : il assemble."
+  },
+  {
+   "id": "c-bc",
+   "kind": "node",
+   "at": [
+    4,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    6.4,
+    2.6,
+    1
+   ],
+   "title": "BFF chauffeur"
+  },
+  {
+   "id": "c-api",
+   "kind": "node",
+   "at": [
+    4,
+    5
+   ],
+   "tone": "b",
+   "size": [
+    6.4,
+    2.6,
+    1
+   ],
+   "title": "API partenaires"
+  },
+  {
+   "id": "d-cli",
+   "kind": "node",
+   "at": [
+    -15,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    7.0,
+    2.6,
+    1
+   ],
+   "title": "client"
+  },
+  {
+   "id": "d-gw",
+   "kind": "layer",
+   "at": [
+    -1,
+    0
+   ],
+   "tone": "y",
+   "size": [
+    14,
+    12,
+    1
+   ],
+   "title": "passerelle d'entrée",
+   "sub": "Kong, APISIX, Traefik, passerelle d'un cloud",
+   "detail": "Un **outil de passerelle** : on le configure, on n'y écrit pas de métier."
+  },
+  {
+   "id": "d-tls",
+   "kind": "node",
+   "at": [
+    -3.2,
+    -3.2
+   ],
+   "tone": "n",
+   "size": [
+    5.4,
+    2.0,
+    1
+   ],
+   "in": "d-gw",
+   "title": "TLS",
+   "detail": "Chaque règle est un **module** (un plugin chez Kong) qu'on active et qu'on règle."
+  },
+  {
+   "id": "d-key",
+   "kind": "node",
+   "at": [
+    3.2,
+    -3.2
+   ],
+   "tone": "n",
+   "size": [
+    5.4,
+    2.0,
+    1
+   ],
+   "in": "d-gw",
+   "title": "clés"
+  },
+  {
+   "id": "d-quo",
+   "kind": "node",
+   "at": [
+    -3.2,
+    0.2
+   ],
+   "tone": "n",
+   "size": [
+    5.4,
+    2.0,
+    1
+   ],
+   "in": "d-gw",
+   "title": "quotas"
+  },
+  {
+   "id": "d-rte",
+   "kind": "node",
+   "at": [
+    3.2,
+    0.2
+   ],
+   "tone": "n",
+   "size": [
+    5.4,
+    2.0,
+    1
+   ],
+   "in": "d-gw",
+   "title": "routage"
+  },
+  {
+   "id": "d-asm",
+   "kind": "node",
+   "at": [
+    0,
+    3.6
+   ],
+   "tone": "r",
+   "size": [
+    11.8,
+    2.0,
+    1
+   ],
+   "in": "d-gw",
+   "title": "assembler une réponse ?"
+  },
+  {
+   "id": "d-bff",
+   "kind": "node",
+   "at": [
+    14,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    7.0,
+    2.6,
+    1
+   ],
+   "title": "BFF"
+  },
+  {
+   "id": "e-pas",
+   "kind": "node",
+   "at": [
+    -16,
+    -4
+   ],
+   "tone": "v",
+   "size": [
+    7.6,
+    2.6,
+    1
+   ],
+   "title": "appli passager"
+  },
+  {
+   "id": "e-par",
+   "kind": "node",
+   "at": [
+    -16,
+    4
+   ],
+   "tone": "v",
+   "size": [
+    7.6,
+    2.6,
+    1
+   ],
+   "title": "partenaires"
+  },
+  {
+   "id": "e-gw",
+   "kind": "node",
+   "at": [
+    -6,
+    0
+   ],
+   "tone": "y",
+   "size": [
+    5.6,
+    12.0,
+    1
+   ],
+   "title": "passerelle"
+  },
+  {
+   "id": "e-gql",
+   "kind": "node",
+   "at": [
+    3.5,
+    -4
+   ],
+   "tone": "b",
+   "size": [
+    7.4,
+    2.8,
+    1
+   ],
+   "title": "serveur GraphQL",
+   "sub": "un schéma",
+   "detail": "Un **serveur GraphQL** joue le rôle du BFF : le client décrit les champs qu'il veut, en une requête."
+  },
+  {
+   "id": "e-rest",
+   "kind": "node",
+   "at": [
+    3.5,
+    4
+   ],
+   "tone": "b",
+   "size": [
+    7.4,
+    2.6,
+    1
+   ],
+   "title": "API REST partenaires"
+  },
+  {
+   "id": "e-crs",
+   "kind": "node",
+   "at": [
+    15,
+    -6.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "courses"
+  },
+  {
+   "id": "e-tar",
+   "kind": "node",
+   "at": [
+    15,
+    -2.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "tarifs"
+  },
+  {
+   "id": "e-chs",
+   "kind": "node",
+   "at": [
+    15,
+    2.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "chauffeurs"
+  },
+  {
+   "id": "f-web",
+   "kind": "node",
+   "at": [
+    -11,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    7.6,
+    2.6,
+    1
+   ],
+   "title": "un site"
+  },
+  {
+   "id": "f-gw",
+   "kind": "node",
+   "at": [
+    -1,
+    0
+   ],
+   "tone": "y",
+   "size": [
+    6.0,
+    2.6,
+    1
+   ],
+   "title": "passerelle"
+  },
+  {
+   "id": "f-bff",
+   "kind": "node",
+   "at": [
+    -1,
+    4.5
+   ],
+   "tone": "b",
+   "size": [
+    6.0,
+    2.6,
+    1
+   ],
+   "title": "BFF"
+  },
+  {
+   "id": "f-api",
+   "kind": "node",
+   "at": [
+    10,
+    0
+   ],
+   "tone": "g",
+   "size": [
+    8.0,
+    2.6,
+    1
+   ],
+   "title": "une API",
+   "detail": "Une seule **API**, un seul client : il n'y a rien à router ni à assembler."
+  }
+ ],
+ "steps": [
+  {
+   "id": "besoins",
+   "label": "Les besoins",
+   "title": "Ce que l'entrée doit faire",
+   "body": [
+    "Trois clients, quatre services : que faut-il entre les deux ?"
+   ],
+   "show": [
+    "a-pas",
+    "a-chf",
+    "a-par",
+    "a-crs",
+    "a-tar",
+    "a-chs",
+    "a-pay"
+   ],
+   "links": [
+    {
+     "from": "a-pas",
+     "to": "a-crs"
+    },
+    {
+     "from": "a-pas",
+     "to": "a-tar"
+    },
+    {
+     "from": "a-pas",
+     "to": "a-chs"
+    },
+    {
+     "from": "a-pas",
+     "to": "a-pay"
+    },
+    {
+     "from": "a-chf",
+     "to": "a-crs"
+    },
+    {
+     "from": "a-chf",
+     "to": "a-tar"
+    },
+    {
+     "from": "a-chf",
+     "to": "a-chs"
+    },
+    {
+     "from": "a-chf",
+     "to": "a-pay"
+    },
+    {
+     "from": "a-par",
+     "to": "a-crs"
+    },
+    {
+     "from": "a-par",
+     "to": "a-tar"
+    },
+    {
+     "from": "a-par",
+     "to": "a-chs"
+    },
+    {
+     "from": "a-par",
+     "to": "a-pay"
+    }
+   ],
+   "hud": [
+    {
+     "label": "communs",
+     "value": 0
+    },
+    {
+     "label": "par client",
+     "value": 0
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-pas",
+       "label": "TLS, identité"
+      },
+      {
+       "id": "a-chf",
+       "label": "TLS, identité"
+      },
+      {
+       "id": "a-par",
+       "label": "TLS, identité"
+      }
+     ],
+     "hud": [
+      {
+       "label": "communs",
+       "value": 3
+      }
+     ],
+     "say": "Tous les clients ont besoin de la même chose : **TLS**, savoir **qui appelle**, journaliser."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-par",
+       "label": "clé, 100 appels/min"
+      }
+     ],
+     "hud": [
+      {
+       "label": "communs",
+       "value": 5
+      }
+     ],
+     "say": "Les partenaires ont en plus une **clé** et un **quota** : c'est aussi une règle sans métier."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-pas",
+       "tone": "b",
+       "label": "course + prix + chauffeur"
+      }
+     ],
+     "hud": [
+      {
+       "label": "par client",
+       "value": 1
+      }
+     ],
+     "say": "L'écran d'une course, lui, veut la course, son prix et son chauffeur **assemblés**."
+    },
+    {
+     "do": "send",
+     "path": [
+      "a-pas",
+      "a-crs"
+     ],
+     "label": "course"
+    },
+    {
+     "do": "send",
+     "path": [
+      "a-pas",
+      "a-tar"
+     ],
+     "label": "prix"
+    },
+    {
+     "do": "send",
+     "path": [
+      "a-pas",
+      "a-chs"
+     ],
+     "label": "chauffeur"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-chf",
+       "tone": "b",
+       "label": "ses courses du jour"
+      }
+     ],
+     "hud": [
+      {
+       "label": "par client",
+       "value": 2
+      }
+     ],
+     "say": "Deux natures de besoins : **communs à tous**, et **propres à un client**."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "solutions",
+   "label": "Les solutions",
+   "title": "Les solutions possibles",
+   "body": [
+    "Trois façons de répondre à ces besoins, et ce que chacune laisse de côté."
+   ],
+   "show": [
+    "b-pas",
+    "b-chf",
+    "b-par",
+    "b-crs",
+    "b-tar",
+    "b-chs",
+    "b-pay"
+   ],
+   "links": [
+    {
+     "from": "b-pas",
+     "to": "b-crs"
+    },
+    {
+     "from": "b-pas",
+     "to": "b-tar"
+    },
+    {
+     "from": "b-pas",
+     "to": "b-chs"
+    },
+    {
+     "from": "b-pas",
+     "to": "b-pay"
+    },
+    {
+     "from": "b-chf",
+     "to": "b-crs"
+    },
+    {
+     "from": "b-chf",
+     "to": "b-tar"
+    },
+    {
+     "from": "b-chf",
+     "to": "b-chs"
+    },
+    {
+     "from": "b-chf",
+     "to": "b-pay"
+    },
+    {
+     "from": "b-par",
+     "to": "b-crs"
+    },
+    {
+     "from": "b-par",
+     "to": "b-tar"
+    },
+    {
+     "from": "b-par",
+     "to": "b-chs"
+    },
+    {
+     "from": "b-par",
+     "to": "b-pay"
+    }
+   ],
+   "hud": [
+    {
+     "label": "solution",
+     "value": "aucune"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-crs",
+       "tone": "r",
+       "label": "clés, quotas"
+      },
+      {
+       "id": "b-tar",
+       "tone": "r",
+       "label": "clés, quotas"
+      },
+      {
+       "id": "b-chs",
+       "tone": "r",
+       "label": "clés, quotas"
+      },
+      {
+       "id": "b-pay",
+       "tone": "r",
+       "label": "clés, quotas"
+      }
+     ],
+     "hud": [
+      {
+       "label": "solution",
+       "value": "services"
+      }
+     ],
+     "say": "Tout dans chaque service : chacun vérifie les clés et compte les quotas. **Quatre fois** le même code."
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-crs",
+       "tone": "g",
+       "label": null
+      },
+      {
+       "id": "b-tar",
+       "tone": "g",
+       "label": null
+      },
+      {
+       "id": "b-chs",
+       "tone": "g",
+       "label": null
+      },
+      {
+       "id": "b-pay",
+       "tone": "g",
+       "label": null
+      }
+     ],
+     "show": [
+      "b-gw"
+     ],
+     "unlink": [
+      {
+       "from": "b-pas",
+       "to": "b-crs"
+      },
+      {
+       "from": "b-pas",
+       "to": "b-tar"
+      },
+      {
+       "from": "b-pas",
+       "to": "b-chs"
+      },
+      {
+       "from": "b-pas",
+       "to": "b-pay"
+      },
+      {
+       "from": "b-chf",
+       "to": "b-crs"
+      },
+      {
+       "from": "b-chf",
+       "to": "b-tar"
+      },
+      {
+       "from": "b-chf",
+       "to": "b-chs"
+      },
+      {
+       "from": "b-chf",
+       "to": "b-pay"
+      },
+      {
+       "from": "b-par",
+       "to": "b-crs"
+      },
+      {
+       "from": "b-par",
+       "to": "b-tar"
+      },
+      {
+       "from": "b-par",
+       "to": "b-chs"
+      },
+      {
+       "from": "b-par",
+       "to": "b-pay"
+      }
+     ],
+     "link": [
+      {
+       "from": "b-pas",
+       "to": "b-gw"
+      },
+      {
+       "from": "b-chf",
+       "to": "b-gw"
+      },
+      {
+       "from": "b-par",
+       "to": "b-gw"
+      },
+      {
+       "from": "b-gw",
+       "to": "b-crs"
+      },
+      {
+       "from": "b-gw",
+       "to": "b-tar"
+      },
+      {
+       "from": "b-gw",
+       "to": "b-chs"
+      },
+      {
+       "from": "b-gw",
+       "to": "b-pay"
+      }
+     ],
+     "hud": [
+      {
+       "label": "solution",
+       "value": "passerelle"
+      }
+     ],
+     "say": "Une **passerelle** seule : les règles communes sont écrites une fois…"
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-pas",
+      "b-gw",
+      "b-crs"
+     ],
+     "label": "course"
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-pas",
+      "b-gw",
+      "b-tar"
+     ],
+     "label": "prix"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-pas",
+       "tone": "r",
+       "label": "3 appels"
+      }
+     ],
+     "say": "…mais l'appli passager fait toujours **trois appels** et assemble elle-même."
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-pas",
+       "tone": "v",
+       "label": "1 appel"
+      },
+      {
+       "id": "b-par",
+       "tone": "r",
+       "label": "clé vérifiée où ?"
+      }
+     ],
+     "hide": [
+      "b-gw"
+     ],
+     "show": [
+      "b-bff"
+     ],
+     "link": [
+      {
+       "from": "b-pas",
+       "to": "b-bff"
+      },
+      {
+       "from": "b-bff",
+       "to": "b-crs"
+      },
+      {
+       "from": "b-bff",
+       "to": "b-tar"
+      },
+      {
+       "from": "b-bff",
+       "to": "b-chs"
+      },
+      {
+       "from": "b-chf",
+       "to": "b-crs"
+      },
+      {
+       "from": "b-chf",
+       "to": "b-tar"
+      },
+      {
+       "from": "b-chf",
+       "to": "b-chs"
+      },
+      {
+       "from": "b-chf",
+       "to": "b-pay"
+      },
+      {
+       "from": "b-par",
+       "to": "b-crs"
+      },
+      {
+       "from": "b-par",
+       "to": "b-tar"
+      },
+      {
+       "from": "b-par",
+       "to": "b-chs"
+      },
+      {
+       "from": "b-par",
+       "to": "b-pay"
+      }
+     ],
+     "hud": [
+      {
+       "label": "solution",
+       "value": "BFF"
+      }
+     ],
+     "say": "Un **BFF** seul assemble pour l'appli passager. Mais qui vérifie les clés des partenaires ? Il faudrait le refaire dans chaque BFF."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "deux-couches",
+   "label": "Deux couches",
+   "title": "Deux couches, deux métiers",
+   "body": [
+    "On empile les deux : chacune fait ce qu'elle sait faire."
+   ],
+   "show": [
+    "c-pas",
+    "c-chf",
+    "c-par",
+    "c-crs",
+    "c-tar",
+    "c-chs",
+    "c-pay",
+    "c-gw",
+    "c-bp",
+    "c-bc",
+    "c-api"
+   ],
+   "links": [
+    {
+     "from": "c-pas",
+     "to": "c-gw"
+    },
+    {
+     "from": "c-chf",
+     "to": "c-gw"
+    },
+    {
+     "from": "c-par",
+     "to": "c-gw"
+    },
+    {
+     "from": "c-gw",
+     "to": "c-bp"
+    },
+    {
+     "from": "c-gw",
+     "to": "c-bc"
+    },
+    {
+     "from": "c-gw",
+     "to": "c-api"
+    },
+    {
+     "from": "c-bp",
+     "to": "c-crs"
+    },
+    {
+     "from": "c-bp",
+     "to": "c-tar"
+    },
+    {
+     "from": "c-bp",
+     "to": "c-chs"
+    },
+    {
+     "from": "c-bc",
+     "to": "c-crs"
+    },
+    {
+     "from": "c-bc",
+     "to": "c-chs"
+    },
+    {
+     "from": "c-api",
+     "to": "c-crs"
+    },
+    {
+     "from": "c-api",
+     "to": "c-pay"
+    }
+   ],
+   "hud": [
+    {
+     "label": "passerelle",
+     "value": "règles"
+    },
+    {
+     "label": "BFF",
+     "value": "métier"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-par",
+      "c-gw"
+     ],
+     "label": "sans clé"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-par",
+       "tone": "r",
+       "label": "401"
+      }
+     ],
+     "say": "La passerelle refuse un partenaire sans clé : **401**, le BFF n'est même pas appelé."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-par",
+       "tone": "v",
+       "label": "clé ok"
+      }
+     ],
+     "say": "Avec sa clé, il passe, tant qu'il reste dans son **quota**."
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-par",
+      "c-gw",
+      "c-api",
+      "c-crs"
+     ],
+     "label": "courses"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-bp",
+       "label": "assemble"
+      }
+     ],
+     "say": "L'appli passager, elle, passe par **son** BFF, qui assemble la course, le prix et le chauffeur."
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-pas",
+      "c-gw",
+      "c-bp"
+     ],
+     "label": "écran course"
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-bp",
+      "c-crs"
+     ],
+     "label": "course"
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-bp",
+      "c-tar"
+     ],
+     "label": "prix"
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-bp",
+      "c-chs"
+     ],
+     "label": "chauffeur"
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-bp",
+      "c-gw",
+      "c-pas"
+     ],
+     "label": "une réponse"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-bp",
+       "label": null
+      }
+     ],
+     "say": "La passerelle applique des **règles**, le BFF écrit du **métier**."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "outils",
+   "label": "Les outils",
+   "title": "Les outils de la passerelle",
+   "body": [
+    "Une passerelle d'entrée, ce n'est pas du code qu'on écrit : c'est un outil qu'on configure."
+   ],
+   "show": [
+    "d-cli",
+    "d-gw",
+    "d-bff"
+   ],
+   "links": [
+    {
+     "from": "d-cli",
+     "to": "d-gw"
+    },
+    {
+     "from": "d-gw",
+     "to": "d-bff"
+    }
+   ],
+   "hud": [
+    {
+     "label": "lignes de code",
+     "value": 0
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "show": [
+      "d-tls",
+      "d-key",
+      "d-quo",
+      "d-rte"
+     ],
+     "say": "On **active** des modules et on les **règle** : TLS, clés, quotas, routage."
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-cli",
+      "d-gw",
+      "d-bff"
+     ],
+     "label": "requête"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "lignes de code",
+       "value": 0
+      }
+     ],
+     "say": "Kong, APISIX, Traefik ou la passerelle d'un cloud font tous ce travail, chacun avec son format de configuration."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "show": [
+      "d-asm"
+     ],
+     "say": "Ce qu'ils ne font pas, ou mal : **assembler** une réponse à partir de plusieurs services. C'est le travail du BFF."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "graphql",
+   "label": "REST ou GraphQL",
+   "title": "Le BFF en REST ou en GraphQL",
+   "body": [
+    "Derrière la même passerelle, une couche d'agrégation en GraphQL et une API REST."
+   ],
+   "show": [
+    "e-pas",
+    "e-par",
+    "e-gw",
+    "e-gql",
+    "e-rest",
+    "e-crs",
+    "e-tar",
+    "e-chs"
+   ],
+   "links": [
+    {
+     "from": "e-pas",
+     "to": "e-gw"
+    },
+    {
+     "from": "e-par",
+     "to": "e-gw"
+    },
+    {
+     "from": "e-gw",
+     "to": "e-gql"
+    },
+    {
+     "from": "e-gw",
+     "to": "e-rest"
+    },
+    {
+     "from": "e-gql",
+     "to": "e-crs"
+    },
+    {
+     "from": "e-gql",
+     "to": "e-tar"
+    },
+    {
+     "from": "e-gql",
+     "to": "e-chs"
+    },
+    {
+     "from": "e-rest",
+     "to": "e-crs"
+    }
+   ],
+   "hud": [
+    {
+     "label": "agrégation",
+     "value": "GraphQL"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-pas",
+       "label": "{ course { prix chauffeur { nom } } }"
+      }
+     ],
+     "say": "L'appli passager envoie **une requête GraphQL** : la course, son prix, le nom du chauffeur, rien de plus."
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-pas",
+      "e-gw",
+      "e-gql"
+     ],
+     "label": "requête"
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-gql",
+      "e-crs"
+     ],
+     "label": "course"
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-gql",
+      "e-tar"
+     ],
+     "label": "prix"
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-gql",
+      "e-chs"
+     ],
+     "label": "nom"
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-gql",
+      "e-gw",
+      "e-pas"
+     ],
+     "label": "ces champs"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-pas",
+       "label": null
+      }
+     ],
+     "say": "Les partenaires gardent leur **API REST**, derrière la même passerelle : les deux se mélangent."
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-par",
+      "e-gw",
+      "e-rest",
+      "e-crs"
+     ],
+     "label": "GET /rides"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-gql",
+       "title": "routeur GraphQL",
+       "label": "réunit 3 sous-graphes"
+      },
+      {
+       "id": "e-crs",
+       "label": "sous-graphe"
+      },
+      {
+       "id": "e-tar",
+       "label": "sous-graphe"
+      },
+      {
+       "id": "e-chs",
+       "label": "sous-graphe"
+      }
+     ],
+     "hud": [
+      {
+       "label": "agrégation",
+       "value": "fédération"
+      }
+     ],
+     "say": "Avec la **fédération**, chaque service publie sa part du schéma, et un **routeur** GraphQL les réunit."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "sans",
+   "label": "S'en passer",
+   "title": "Quand s'en passer",
+   "body": [
+    "Chaque couche a un prix : un programme de plus à déployer, à surveiller, à faire tenir."
+   ],
+   "show": [
+    "f-web",
+    "f-gw",
+    "f-bff",
+    "f-api"
+   ],
+   "links": [
+    {
+     "from": "f-web",
+     "to": "f-gw"
+    },
+    {
+     "from": "f-gw",
+     "to": "f-bff"
+    },
+    {
+     "from": "f-bff",
+     "to": "f-api"
+    }
+   ],
+   "hud": [
+    {
+     "label": "programmes",
+     "value": 3
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "f-bff",
+       "tone": "r",
+       "label": "inutile"
+      }
+     ],
+     "say": "Un seul client, une seule API : le BFF n'a **rien à assembler**."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "f-gw",
+       "tone": "r",
+       "label": "de trop"
+      }
+     ],
+     "say": "Pas de partenaires ni de quotas : une passerelle complète n'apporte rien qu'un reverse proxy ne fasse déjà."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "f-gw",
+      "f-bff"
+     ],
+     "link": [
+      {
+       "from": "f-web",
+       "to": "f-api"
+      }
+     ],
+     "hud": [
+      {
+       "label": "programmes",
+       "value": 1
+      }
+     ],
+     "say": "Le site appelle l'API **directement**. On ajoutera une couche le jour où un besoin la justifie."
+    },
+    {
+     "do": "send",
+     "path": [
+      "f-web",
+      "f-api"
+     ],
+     "label": "requête"
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}
