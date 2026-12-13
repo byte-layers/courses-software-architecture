@@ -53,11 +53,11 @@ def services(p, x, ys=SY, which=SVC, first_detail=None):
 
 
 # ---------- 1. ce que l'entrée doit faire
-a_ents = clients("a", -13, "Trois **clients** : l'appli des passagers, celle des chauffeurs, et l'API ouverte aux partenaires.") \
+a_ents = clients("a", -13, "Trois **applications clientes** : l'appli des passagers, celle des chauffeurs, et l'API ouverte aux partenaires.") \
     + services("a", 12, first_detail="Quatre **services**, chacun déployé seul.")
 step_a = {
     "id": "besoins", "label": "Les besoins", "title": "Ce que l'entrée doit faire",
-    "body": ["Trois clients, quatre services : que faut-il entre les deux ?"],
+    "body": ["Trois applications clientes, quatre services : que faut-il entre les deux ?"],
     "show": [e["id"] for e in a_ents],
     "links": [L(f"a-{c}", f"a-{s}") for c, _ in CLI for s, _ in SVC],
     "hud": [{"label": "communs", "value": 0}, {"label": "par client", "value": 0}],

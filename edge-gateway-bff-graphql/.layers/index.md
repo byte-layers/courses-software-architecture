@@ -27,14 +27,14 @@ Une architecture micro-services a des clients dehors et des services dedans. Ent
 
 ## Ce que l'entrée doit faire
 
-Trois clients appellent quatre services. Regardez ce que chacun attend de l'entrée.
+Notre contexte simplifié : une appli de VTC organisée en micro-services. **Trois applications clientes** (l'appli des passagers, celle des chauffeurs et une API pour des partenaires) appellent **quatre services** (courses, tarifs, chauffeurs, paiement). Que faut-il entre les deux ? Regardez ce que chaque application attend de l'entrée.
 
 ```scene
 lesson: assets/entree.scene.json
 step: besoins
 ```
 
-Certains besoins sont **communs à tous les clients** : chiffrer avec TLS, savoir qui appelle, journaliser, et pour les partenaires, vérifier une **clé** et compter un **quota**. Ce sont des règles, sans rien du métier. D'autres sont **propres à un client** : l'écran d'une course veut la course, son prix et son chauffeur, assemblés en une réponse. L'appli chauffeur veut autre chose, et les partenaires encore autre chose.
+Certains besoins sont **communs à toutes les applications** : chiffrer avec TLS, savoir qui appelle, journaliser, et pour les partenaires, vérifier une **clé** et compter un **quota**. Ce sont des règles, sans rien du métier. D'autres sont **propres à une application** : l'écran d'une course veut la course, son prix et son chauffeur, assemblés en une réponse. L'appli chauffeur veut autre chose, et les partenaires encore autre chose.
 
 ## Les solutions possibles
 

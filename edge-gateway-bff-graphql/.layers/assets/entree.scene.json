@@ -37,7 +37,7 @@
     1
    ],
    "title": "appli passager",
-   "detail": "Trois **clients** : l'appli des passagers, celle des chauffeurs, et l'API ouverte aux partenaires."
+   "detail": "Trois **applications clientes** : l'appli des passagers, celle des chauffeurs, et l'API ouverte aux partenaires."
   },
   {
    "id": "a-chf",
@@ -845,7 +845,7 @@
    "label": "Les besoins",
    "title": "Ce que l'entrée doit faire",
    "body": [
-    "Trois clients, quatre services : que faut-il entre les deux ?"
+    "Trois applications clientes, quatre services : que faut-il entre les deux ?"
    ],
    "show": [
     "a-pas",
