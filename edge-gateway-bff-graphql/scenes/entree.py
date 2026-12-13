@@ -60,22 +60,22 @@ step_a = {
     "body": ["Trois applications clientes, quatre services : que faut-il entre les deux ?"],
     "show": [e["id"] for e in a_ents],
     "links": [L(f"a-{c}", f"a-{s}") for c, _ in CLI for s, _ in SVC],
-    "hud": [{"label": "communs", "value": 0}, {"label": "par client", "value": 0}],
+    "hud": [{"label": "communs", "value": 0}, {"label": "par application", "value": 0}],
     "script": [
         wait(900),
-        scene(say="Tous les clients ont besoin de la même chose : **TLS**, savoir **qui appelle**, journaliser.",
+        scene(say="Toutes les applications ont besoin de la même chose : **TLS**, savoir **qui appelle**, journaliser.",
               set=[{"id": f"a-{c}", "label": "TLS, identité"} for c, _ in CLI], hud=[hud("communs", 3)]),
         wait(1200),
         scene(say="Les partenaires ont en plus une **clé** et un **quota** : c'est aussi une règle sans métier.",
               set=[{"id": "a-par", "label": "clé, 100 appels/min"}], hud=[hud("communs", 5)]),
         wait(1200),
         scene(say="L'écran d'une course, lui, veut la course, son prix et son chauffeur **assemblés**.",
-              set=[{"id": "a-pas", "tone": "b", "label": "course + prix + chauffeur"}], hud=[hud("par client", 1)]),
+              set=[{"id": "a-pas", "tone": "b", "label": "course + prix + chauffeur"}], hud=[hud("par application", 1)]),
         send(["a-pas", "a-crs"], label="course"),
         send(["a-pas", "a-tar"], label="prix"),
         send(["a-pas", "a-chs"], label="chauffeur"),
-        scene(say="Deux natures de besoins : **communs à tous**, et **propres à un client**.",
-              set=[{"id": "a-chf", "tone": "b", "label": "ses courses du jour"}], hud=[hud("par client", 2)]),
+        scene(say="Deux natures de besoins : **communs à toutes**, et **propres à une application**.",
+              set=[{"id": "a-chf", "tone": "b", "label": "ses courses du jour"}], hud=[hud("par application", 2)]),
         wait(3000),
     ],
 }
@@ -85,7 +85,7 @@ b_ents = clients("b", -14) + services("b", 12) + [
     ent("b-gw", "node", (-2, 0), (6.4, 13.0), "y", title="passerelle",
         detail="Une **passerelle** : une seule entrée, qui applique les règles communes."),
     ent("b-bff", "node", (-2, -5), (6.4, 2.6), "b", title="BFF passager",
-        detail="Un **BFF** : un back écrit pour un client, qui assemble ce qu'il affiche."),
+        detail="Un **BFF** : un back écrit pour une application cliente, qui assemble ce qu'il affiche."),
 ]
 step_b = {
     "id": "solutions", "label": "Les solutions", "title": "Les solutions possibles",
@@ -121,9 +121,9 @@ step_b = {
 # ---------- 3. deux couches, deux métiers
 c_ents = clients("c", -16) + services("c", 14) + [
     ent("c-gw", "node", (-5.5, 0), (6.0, 13.0), "y", title="passerelle d'entrée", sub="sans code métier",
-        detail="La **passerelle d'entrée** (*edge gateway*) : la seule porte ouverte sur l'extérieur, commune à tous les clients."),
+        detail="La **passerelle d'entrée** (*edge gateway*) : la seule porte ouverte sur l'extérieur, commune à toutes les applications."),
     ent("c-bp", "node", (4, -5), (6.4, 2.6), "b", title="BFF passager",
-        detail="Derrière, un **BFF** par client, écrit par l'équipe de ce client : il assemble."),
+        detail="Derrière la passerelle, un **BFF** par application, écrit par l'équipe de cette application : il assemble."),
     ent("c-bc", "node", (4, 0), (6.4, 2.6), "b", title="BFF chauffeur"),
     ent("c-api", "node", (4, 5), (6.4, 2.6), "b", title="API partenaires"),
 ]
@@ -160,7 +160,7 @@ step_c = {
 
 # ---------- 4. les outils de la passerelle
 d_ents = [
-    ent("d-cli", "node", (-15, 0), (7.0, 2.6), "v", title="client"),
+    ent("d-cli", "node", (-15, 0), (7.0, 2.6), "v", title="application"),
     ent("d-gw", "layer", (-1, 0), (14, 12), "y", title="passerelle d'entrée", sub="Kong, APISIX, Traefik, passerelle d'un cloud",
         detail="Un **outil de passerelle** : on le configure, on n'y écrit pas de métier."),
     ent("d-tls", "node", (-3.2, -3.2), (5.4, 2.0), "n", parent="d-gw", title="TLS",
@@ -173,7 +173,7 @@ d_ents = [
 ]
 step_d = {
     "id": "outils", "label": "Les outils", "title": "Les outils de la passerelle",
-    "body": ["Une passerelle d'entrée, ce n'est pas du code qu'on écrit : c'est un outil qu'on configure."],
+    "body": ["Une passerelle d'entrée se prend presque toujours toute faite : c'est un outil qu'on configure."],
     "show": ["d-cli", "d-gw", "d-bff"],
     "links": [L("d-cli", "d-gw"), L("d-gw", "d-bff")],
     "hud": [{"label": "lignes de code", "value": 0}],
@@ -182,8 +182,6 @@ step_d = {
         scene(say="On **active** des modules et on les **règle** : TLS, clés, quotas, routage.",
               show=["d-tls", "d-key", "d-quo", "d-rte"]),
         send(["d-cli", "d-gw", "d-bff"], label="requête"),
-        scene(say="Kong, APISIX, Traefik ou la passerelle d'un cloud font tous ce travail, chacun avec son format de configuration.",
-              hud=[hud("lignes de code", 0)]),
         wait(1300),
         scene(say="Ce qu'ils ne font pas, ou mal : **assembler** une réponse à partir de plusieurs services. C'est le travail du BFF.",
               show=["d-asm"]),
@@ -197,7 +195,7 @@ e_ents = [
     ent("e-par", "node", (-16, 4), (7.6, 2.6), "v", title="partenaires"),
     ent("e-gw", "node", (-6, 0), (5.6, 12.0), "y", title="passerelle"),
     ent("e-gql", "node", (3.5, -4), (7.4, 2.8), "b", title="serveur GraphQL", sub="un schéma",
-        detail="Un **serveur GraphQL** joue le rôle du BFF : le client décrit les champs qu'il veut, en une requête."),
+        detail="Un **serveur GraphQL** joue le rôle du BFF : l'application cliente décrit les champs qu'elle veut, en une requête."),
     ent("e-rest", "node", (3.5, 4), (7.4, 2.6), "b", title="API REST partenaires"),
 ] + services("e", 15, ys=[-6.0, -2.0, 2.0], which=SVC[:3])
 step_e = {
@@ -248,7 +246,7 @@ step_g = {
                    {"id": "g-chs", "label": "type Chauffeur"}],
               hud=[hud("schéma", "3 sous-graphes")]),
         wait(1300),
-        scene(say="Un **routeur** GraphQL les assemble en un schéma unique, que le client voit seul.",
+        scene(say="Un **routeur** GraphQL les assemble en un schéma unique : les applications clientes ne voient que lui.",
               set=[{"id": "g-rt", "tone": "b", "title": "routeur GraphQL", "sub": None, "label": "compose"}]),
         send(["g-pas", "g-gw", "g-rt"], label="requête"),
         send(["g-rt", "g-crs"], label="course"),
@@ -266,8 +264,9 @@ f_ents = [
     ent("f-web", "node", (-11, 0), (7.6, 2.6), "v", title="un site"),
     ent("f-gw", "node", (-1, 0), (6.0, 2.6), "y", title="passerelle"),
     ent("f-bff", "node", (-1, 4.5), (6.0, 2.6), "b", title="BFF"),
+    ent("f-rp", "node", (-1, 0), (6.0, 2.6), "n", title="reverse proxy", sub="TLS, routage"),
     ent("f-api", "node", (10, 0), (8.0, 2.6), "g", title="une API",
-        detail="Une seule **API**, un seul client : il n'y a rien à router ni à assembler."),
+        detail="Une seule **API**, une seule application cliente : il n'y a rien à router ni à assembler."),
 ]
 step_f = {
     "id": "sans", "label": "S'en passer", "title": "Quand s'en passer",
@@ -277,22 +276,23 @@ step_f = {
     "hud": [{"label": "programmes", "value": 3}],
     "script": [
         wait(900),
-        scene(say="Un seul client, une seule API : le BFF n'a **rien à assembler**.",
+        scene(say="Une seule application, une seule API : le BFF n'a **rien à assembler**.",
               set=[{"id": "f-bff", "tone": "r", "label": "inutile"}]),
         wait(1200),
         scene(say="Pas de partenaires ni de quotas : une passerelle complète n'apporte rien qu'un reverse proxy ne fasse déjà.",
               set=[{"id": "f-gw", "tone": "r", "label": "de trop"}]),
         wait(1200),
-        scene(say="Le site appelle l'API **directement**. On ajoutera une couche le jour où un besoin la justifie.",
-              hide=["f-gw", "f-bff"], link=[L("f-web", "f-api")], hud=[hud("programmes", 1)]),
-        send(["f-web", "f-api"], label="requête"),
+        scene(say="Il reste un **reverse proxy** pour TLS et le routage, et le site appelle l'API **directement**. On ajoutera une couche le jour où un besoin la justifie.",
+              hide=["f-gw", "f-bff"], show=["f-rp"],
+              link=[L("f-web", "f-rp"), L("f-rp", "f-api")], hud=[hud("programmes", 2)]),
+        send(["f-web", "f-rp", "f-api"], label="requête"),
         wait(3000),
     ],
 }
 
 lesson = {
     "format": "bl-scenes/0.3", "id": "edge-gateway-bff-graphql", "title": "À l'entrée des micro-services", "lang": "fr", "kit": "plan",
-    "legend": [{"tone": "v", "label": "client"}, {"tone": "g", "label": "service"},
+    "legend": [{"tone": "v", "label": "application cliente"}, {"tone": "g", "label": "service"},
                {"tone": "y", "label": "passerelle d'entrée"}, {"tone": "b", "label": "BFF, agrégation"}],
     "entities": a_ents + b_ents + c_ents + d_ents + e_ents + g_ents + f_ents,
     "steps": [step_a, step_b, step_c, step_d, step_e, step_g, step_f],

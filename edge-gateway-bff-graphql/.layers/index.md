@@ -1,6 +1,6 @@
 ---
 title: "À l'entrée des micro-services : passerelle, BFF ou GraphQL ?"
-description: "Ce que l'entrée d'une architecture micro-services doit faire, et qui le fait : la passerelle d'entrée pour ce qui est commun à tous les clients, le BFF, en REST ou en GraphQL, pour ce qui est propre à une interface. Les outils de passerelle, la fédération GraphQL, et quand s'en passer."
+description: "Ce que l'entrée d'une architecture micro-services doit faire, et qui le fait : la passerelle d'entrée pour ce qui est commun à toutes les applications clientes, le BFF, en REST ou en GraphQL, pour ce qui est propre à une interface. Les outils de passerelle, la fédération GraphQL, et quand s'en passer."
 tags:
   - bit
   - architecture
@@ -19,9 +19,9 @@ contract:
   validated_on: 2026-12-13
 ---
 
-Une architecture micro-services a des clients dehors et des services dedans. Entre les deux, il faut une **entrée**. Vous verrez ce qu'elle doit faire, pourquoi ces besoins sont de **deux natures**, et qui s'en charge : la **passerelle d'entrée**, le **BFF**, en REST ou en GraphQL. L'exemple suivi : une application de VTC, avec une appli pour les passagers, une pour les chauffeurs, une API pour des partenaires, et quatre services.
+Dans une architecture micro-services, des **applications clientes** (une appli mobile, un site, l'API d'un partenaire) appellent des **services**. Entre les deux, il faut une **entrée**. Vous verrez ce qu'elle doit faire, pourquoi ces besoins sont de **deux natures**, et qui s'en charge : la **passerelle d'entrée**, le **BFF**, en REST ou en GraphQL. L'exemple suivi : une application de VTC, avec une appli pour les passagers, une pour les chauffeurs, une API pour des partenaires, et quatre services.
 
-**Prérequis** : le client-serveur et HTTP, une API REST, et ce qu'est un micro-service ([Monolithe, monolithe modulaire, micro-services](https://byte-layers.com/fr/bits/monolith-to-microservices)).
+**Prérequis** : le client-serveur et HTTP ([Le web : une adresse, une requête, une page](https://byte-layers.com/fr/bits/web-request-response)), une API REST ([Les protocoles entre programmes](https://byte-layers.com/fr/bits/communication-protocols)), et ce qu'est un micro-service ([Monolithe, monolithe modulaire, micro-services](https://byte-layers.com/fr/bits/monolith-to-microservices)).
 
 # L'entrée des micro-services
 
@@ -47,11 +47,11 @@ step: solutions
 
 Aucune de ces trois solutions ne couvre les deux natures de besoins :
 
-| Solution | Besoins communs (clés, quotas, TLS) | Besoins propres à un client (assembler) |
+| Solution | Besoins communs (clés, quotas, TLS) | Besoins propres à une application (assembler) |
 |---|---|---|
-| Tout dans chaque service | répétés dans chaque service | faits par le client, en plusieurs appels |
-| Une passerelle seule | écrits **une fois** | toujours faits par le client |
-| Un BFF seul | répétés dans chaque BFF | faits **pour chaque client** |
+| Tout dans chaque service | répétés dans chaque service | faits par l'application, en plusieurs appels |
+| Une passerelle seule | écrits **une fois** | toujours faits par l'application |
+| Un BFF seul | répétés dans chaque BFF | faits **pour chaque application** |
 
 ## Deux couches, deux métiers
 
@@ -66,14 +66,14 @@ La **passerelle d'entrée** (*edge gateway*) est la seule porte ouverte sur l'ex
 
 ## Les outils de la passerelle
 
-La passerelle d'entrée ne s'écrit pas : on prend un outil, et on le configure.
+La passerelle d'entrée se prend presque toujours toute faite : on choisit un outil, et on le configure.
 
 ```scene
 lesson: assets/entree.scene.json
 step: outils
 ```
 
-**Kong** et **APISIX** sont des passerelles d'API libres ; **Traefik**, un reverse proxy, en fait autant avec ses *middlewares* ; chaque cloud a la sienne (AWS API Gateway, Azure API Management…). Tous fonctionnent par **modules qu'on active** : TLS, clés, quotas, routage. Ce qu'ils font mal, c'est **assembler** une réponse à partir de plusieurs services : ce travail-là demande du code, et revient au BFF.
+**Kong** et **APISIX** sont des passerelles d'API libres. **Traefik** est un **reverse proxy** : un serveur qui reçoit les requêtes à la place des programmes placés derrière lui, termine TLS et route chaque requête vers le bon programme ; ses *middlewares* et ses plugins lui ajoutent clés et quotas. Chaque cloud a aussi sa passerelle (AWS API Gateway, Azure API Management…) ; chaque cloud a la sienne (AWS API Gateway, Azure API Management…). Tous fonctionnent par **modules qu'on active** : TLS, clés, quotas, routage. Ce qu'ils font mal, c'est **assembler** une réponse à partir de plusieurs services : ce travail-là demande du code, et revient au BFF.
 
 > 💡 **Remarque.** Cette passerelle gère le trafic qui **entre**. Le trafic **entre les services** (chiffrement, nouvelles tentatives) relève d'autre chose, un maillage de services (*service mesh*) comme Istio ou Linkerd.
 
@@ -86,7 +86,7 @@ lesson: assets/entree.scene.json
 step: graphql
 ```
 
-Avec **GraphQL**, l'API a un **schéma**, et le client écrit une requête qui décrit **exactement les champs** qu'il veut : un serveur GraphQL fait donc naturellement le travail d'un BFF. Ce n'est pas une autre architecture : derrière la même passerelle, l'appli passager parle GraphQL et les partenaires gardent leur API REST.
+Avec **GraphQL**, l'API a un **schéma**, et l'application cliente écrit une requête qui décrit **exactement les champs** qu'elle veut : un serveur GraphQL fait donc naturellement le travail d'un BFF. Ce n'est pas une autre architecture : derrière la même passerelle, l'appli passager parle GraphQL et les partenaires gardent leur API REST.
 
 ## La fédération GraphQL
 
@@ -108,11 +108,13 @@ lesson: assets/entree.scene.json
 step: sans
 ```
 
-Un seul client et une seule API : un BFF n'aurait **rien à assembler**. Pas de partenaires, pas de quotas : une passerelle complète n'apporte rien qu'un **reverse proxy** ne fasse déjà. On ajoute une couche le jour où un **besoin** la justifie : un deuxième client très différent appelle un BFF, des clés et des quotas appellent une passerelle.
+Une seule application cliente et une seule API : un BFF n'aurait **rien à assembler**. Pas de partenaires, pas de quotas : une passerelle complète n'apporte rien qu'un **reverse proxy** (TLS, routage) ne fasse déjà. On ajoute une couche le jour où un **besoin** la justifie : une deuxième application cliente très différente appelle un BFF, des clés et des quotas appellent une passerelle.
 
-## À toi : quelle entrée pour cette équipe ?
+> ⚠️ **Si vous ajoutez une couche**, chaque requête fait un **saut réseau** de plus, donc un peu de latence. Et la passerelle devient le **point unique de panne** de tout le système : elle se déploie en plusieurs exemplaires ([Rester en service](https://byte-layers.com/fr/bits/high-availability)).
 
-Trois situations : choisis la réponse la plus raisonnable.
+## À vous : quelle entrée pour chaque situation ?
+
+Trois situations : choisissez la réponse la plus raisonnable.
 
 ```quiz
 title: "Quelle entrée ?"
@@ -155,11 +157,11 @@ place: stage
 questions:
   - prompt: "Quelles sont les deux natures de besoins à l'entrée ?"
     answers:
-      - "Les besoins communs à tous les clients, et ceux propres à un client"
+      - "Les besoins communs à toutes les applications clientes, et ceux propres à une application"
       - "Les besoins en lecture, et ceux en écriture"
       - "Les besoins du web, et ceux du mobile"
     correct: 1
-    explanation: "Clés, quotas, TLS valent pour tous ; assembler un écran ne vaut que pour un client."
+    explanation: "Clés, quotas, TLS valent pour tous ; assembler un écran ne vaut que pour une application."
   - prompt: "Que fait une passerelle d'entrée, et que ne fait-elle pas ?"
     answers:
       - "Elle applique les règles communes ; elle n'assemble pas de réponse métier"
@@ -180,14 +182,14 @@ questions:
       - "Elle chiffre le trafic entre les services"
       - "Elle supprime le besoin d'une passerelle d'entrée"
     correct: 1
-    explanation: "Les sous-graphes restent chez leurs services ; le routeur présente un schéma unique aux clients."
+    explanation: "Les sous-graphes restent chez leurs services ; le routeur présente un schéma unique aux applications clientes."
 ```
 
 ## Récap
 
-- À l'entrée, deux natures de besoins : **communs à tous** (TLS, identité, clés, quotas) et **propres à un client** (assembler un écran).
+- À l'entrée, deux natures de besoins : **communs à tous** (TLS, identité, clés, quotas) et **propres à une application cliente** (assembler un écran).
 - La **passerelle d'entrée** (*edge gateway*) applique les règles communes, une fois : un **outil qu'on configure** (Kong, APISIX, Traefik, la passerelle d'un cloud).
-- Le **BFF** assemble pour un client : du **code métier**, écrit par l'équipe de ce client.
+- Le **BFF** assemble pour une application : du **code métier**, écrit par l'équipe de cette application.
 - Le BFF peut être en **REST** ou en **GraphQL** ; la **fédération** réunit les schémas des services derrière un routeur. Les deux vivent derrière la même passerelle.
 - Une couche de plus se justifie par un **besoin**, pas par principe.
 

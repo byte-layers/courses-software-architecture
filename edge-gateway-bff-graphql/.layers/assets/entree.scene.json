@@ -7,7 +7,7 @@
  "legend": [
   {
    "tone": "v",
-   "label": "client"
+   "label": "application cliente"
   },
   {
    "tone": "g",
@@ -265,7 +265,7 @@
     1
    ],
    "title": "BFF passager",
-   "detail": "Un **BFF** : un back écrit pour un client, qui assemble ce qu'il affiche."
+   "detail": "Un **BFF** : un back écrit pour une application cliente, qui assemble ce qu'il affiche."
   },
   {
    "id": "c-pas",
@@ -387,7 +387,7 @@
    ],
    "title": "passerelle d'entrée",
    "sub": "sans code métier",
-   "detail": "La **passerelle d'entrée** (*edge gateway*) : la seule porte ouverte sur l'extérieur, commune à tous les clients."
+   "detail": "La **passerelle d'entrée** (*edge gateway*) : la seule porte ouverte sur l'extérieur, commune à toutes les applications."
   },
   {
    "id": "c-bp",
@@ -403,7 +403,7 @@
     1
    ],
    "title": "BFF passager",
-   "detail": "Derrière, un **BFF** par client, écrit par l'équipe de ce client : il assemble."
+   "detail": "Derrière la passerelle, un **BFF** par application, écrit par l'équipe de cette application : il assemble."
   },
   {
    "id": "c-bc",
@@ -448,7 +448,7 @@
     2.6,
     1
    ],
-   "title": "client"
+   "title": "application"
   },
   {
    "id": "d-gw",
@@ -623,7 +623,7 @@
    ],
    "title": "serveur GraphQL",
    "sub": "un schéma",
-   "detail": "Un **serveur GraphQL** joue le rôle du BFF : le client décrit les champs qu'il veut, en une requête."
+   "detail": "Un **serveur GraphQL** joue le rôle du BFF : l'application cliente décrit les champs qu'elle veut, en une requête."
   },
   {
    "id": "e-rest",
@@ -823,6 +823,22 @@
    "title": "BFF"
   },
   {
+   "id": "f-rp",
+   "kind": "node",
+   "at": [
+    -1,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    6.0,
+    2.6,
+    1
+   ],
+   "title": "reverse proxy",
+   "sub": "TLS, routage"
+  },
+  {
    "id": "f-api",
    "kind": "node",
    "at": [
@@ -836,7 +852,7 @@
     1
    ],
    "title": "une API",
-   "detail": "Une seule **API**, un seul client : il n'y a rien à router ni à assembler."
+   "detail": "Une seule **API**, une seule application cliente : il n'y a rien à router ni à assembler."
   }
  ],
  "steps": [
@@ -912,7 +928,7 @@
      "value": 0
     },
     {
-     "label": "par client",
+     "label": "par application",
      "value": 0
     }
    ],
@@ -943,7 +959,7 @@
        "value": 3
       }
      ],
-     "say": "Tous les clients ont besoin de la même chose : **TLS**, savoir **qui appelle**, journaliser."
+     "say": "Toutes les applications ont besoin de la même chose : **TLS**, savoir **qui appelle**, journaliser."
     },
     {
      "do": "wait",
@@ -980,7 +996,7 @@
      ],
      "hud": [
       {
-       "label": "par client",
+       "label": "par application",
        "value": 1
       }
      ],
@@ -1021,11 +1037,11 @@
      ],
      "hud": [
       {
-       "label": "par client",
+       "label": "par application",
        "value": 2
       }
      ],
-     "say": "Deux natures de besoins : **communs à tous**, et **propres à un client**."
+     "say": "Deux natures de besoins : **communs à toutes**, et **propres à une application**."
     },
     {
      "do": "wait",
@@ -1584,7 +1600,7 @@
    "label": "Les outils",
    "title": "Les outils de la passerelle",
    "body": [
-    "Une passerelle d'entrée, ce n'est pas du code qu'on écrit : c'est un outil qu'on configure."
+    "Une passerelle d'entrée se prend presque toujours toute faite : c'est un outil qu'on configure."
    ],
    "show": [
     "d-cli",
@@ -1630,16 +1646,6 @@
       "d-bff"
      ],
      "label": "requête"
-    },
-    {
-     "do": "scene",
-     "hud": [
-      {
-       "label": "lignes de code",
-       "value": 0
-      }
-     ],
-     "say": "Kong, APISIX, Traefik ou la passerelle d'un cloud font tous ce travail, chacun avec son format de configuration."
     },
     {
      "do": "wait",
@@ -1910,7 +1916,7 @@
        "label": "compose"
       }
      ],
-     "say": "Un **routeur** GraphQL les assemble en un schéma unique, que le client voit seul."
+     "say": "Un **routeur** GraphQL les assemble en un schéma unique : les applications clientes ne voient que lui."
     },
     {
      "do": "send",
@@ -2017,7 +2023,7 @@
        "label": "inutile"
       }
      ],
-     "say": "Un seul client, une seule API : le BFF n'a **rien à assembler**."
+     "say": "Une seule application, une seule API : le BFF n'a **rien à assembler**."
     },
     {
      "do": "wait",
@@ -2044,24 +2050,32 @@
       "f-gw",
       "f-bff"
      ],
+     "show": [
+      "f-rp"
+     ],
      "link": [
       {
        "from": "f-web",
+       "to": "f-rp"
+      },
+      {
+       "from": "f-rp",
        "to": "f-api"
       }
      ],
      "hud": [
       {
        "label": "programmes",
-       "value": 1
+       "value": 2
       }
      ],
-     "say": "Le site appelle l'API **directement**. On ajoutera une couche le jour où un besoin la justifie."
+     "say": "Il reste un **reverse proxy** pour TLS et le routage, et le site appelle l'API **directement**. On ajoutera une couche le jour où un besoin la justifie."
     },
     {
      "do": "send",
      "path": [
       "f-web",
+      "f-rp",
       "f-api"
      ],
      "label": "requête"
