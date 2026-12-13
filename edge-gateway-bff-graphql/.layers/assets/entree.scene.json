@@ -686,6 +686,98 @@
    "title": "chauffeurs"
   },
   {
+   "id": "g-pas",
+   "kind": "node",
+   "at": [
+    -16,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    7.6,
+    2.6,
+    1
+   ],
+   "title": "appli passager"
+  },
+  {
+   "id": "g-gw",
+   "kind": "node",
+   "at": [
+    -6,
+    0
+   ],
+   "tone": "y",
+   "size": [
+    5.6,
+    12.0,
+    1
+   ],
+   "title": "passerelle"
+  },
+  {
+   "id": "g-rt",
+   "kind": "node",
+   "at": [
+    3.5,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    7.4,
+    2.8,
+    1
+   ],
+   "title": "serveur GraphQL",
+   "sub": "un schéma",
+   "detail": "Au départ, **un seul serveur GraphQL** et un seul schéma, tenus par une équipe."
+  },
+  {
+   "id": "g-crs",
+   "kind": "node",
+   "at": [
+    15,
+    -5.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "courses"
+  },
+  {
+   "id": "g-tar",
+   "kind": "node",
+   "at": [
+    15,
+    0.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "tarifs"
+  },
+  {
+   "id": "g-chs",
+   "kind": "node",
+   "at": [
+    15,
+    5.0
+   ],
+   "tone": "g",
+   "size": [
+    7.0,
+    2.4,
+    1
+   ],
+   "title": "chauffeurs"
+  },
+  {
    "id": "f-web",
    "kind": "node",
    "at": [
@@ -1702,32 +1794,175 @@
     },
     {
      "do": "scene",
+     "hud": [
+      {
+       "label": "agrégation",
+       "value": "GraphQL + REST"
+      }
+     ],
+     "say": "GraphQL ou REST, c'est **la manière d'écrire** la couche d'agrégation, pas une autre architecture."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "federation",
+   "label": "Fédération",
+   "title": "La fédération GraphQL",
+   "body": [
+    "Quand le schéma grossit, on le répartit entre les services."
+   ],
+   "show": [
+    "g-pas",
+    "g-gw",
+    "g-rt",
+    "g-crs",
+    "g-tar",
+    "g-chs"
+   ],
+   "links": [
+    {
+     "from": "g-pas",
+     "to": "g-gw"
+    },
+    {
+     "from": "g-gw",
+     "to": "g-rt"
+    },
+    {
+     "from": "g-rt",
+     "to": "g-crs"
+    },
+    {
+     "from": "g-rt",
+     "to": "g-tar"
+    },
+    {
+     "from": "g-rt",
+     "to": "g-chs"
+    }
+   ],
+   "hud": [
+    {
+     "label": "schéma",
+     "value": "1 équipe"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
      "set": [
       {
-       "id": "e-gql",
-       "title": "routeur GraphQL",
-       "label": "réunit 3 sous-graphes"
+       "id": "g-rt",
+       "tone": "r",
+       "label": "3 équipes attendent"
+      }
+     ],
+     "say": "Un seul schéma, tenu par une seule équipe : chaque nouveau champ **passe par elle**."
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "g-crs",
+       "label": "type Course"
       },
       {
-       "id": "e-crs",
-       "label": "sous-graphe"
+       "id": "g-tar",
+       "label": "type Tarif"
       },
       {
-       "id": "e-tar",
-       "label": "sous-graphe"
-      },
-      {
-       "id": "e-chs",
-       "label": "sous-graphe"
+       "id": "g-chs",
+       "label": "type Chauffeur"
       }
      ],
      "hud": [
       {
-       "label": "agrégation",
-       "value": "fédération"
+       "label": "schéma",
+       "value": "3 sous-graphes"
       }
      ],
-     "say": "Avec la **fédération**, chaque service publie sa part du schéma, et un **routeur** GraphQL les réunit."
+     "say": "Avec la **fédération**, chaque service publie **sa part** du schéma : un **sous-graphe**."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "g-rt",
+       "tone": "b",
+       "title": "routeur GraphQL",
+       "sub": null,
+       "label": "compose"
+      }
+     ],
+     "say": "Un **routeur** GraphQL les assemble en un schéma unique, que le client voit seul."
+    },
+    {
+     "do": "send",
+     "path": [
+      "g-pas",
+      "g-gw",
+      "g-rt"
+     ],
+     "label": "requête"
+    },
+    {
+     "do": "send",
+     "path": [
+      "g-rt",
+      "g-crs"
+     ],
+     "label": "course"
+    },
+    {
+     "do": "send",
+     "path": [
+      "g-rt",
+      "g-tar"
+     ],
+     "label": "prix"
+    },
+    {
+     "do": "send",
+     "path": [
+      "g-rt",
+      "g-chs"
+     ],
+     "label": "nom"
+    },
+    {
+     "do": "send",
+     "path": [
+      "g-rt",
+      "g-gw",
+      "g-pas"
+     ],
+     "label": "une réponse"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "g-gw",
+       "label": "clés, quotas"
+      }
+     ],
+     "say": "Devant le routeur, la **passerelle** garde les clés et les quotas."
     },
     {
      "do": "wait",

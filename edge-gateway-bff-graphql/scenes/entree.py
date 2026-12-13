@@ -219,10 +219,44 @@ step_e = {
         scene(say="Les partenaires gardent leur **API REST**, derrière la même passerelle : les deux se mélangent.",
               set=[{"id": "e-pas", "label": None}]),
         send(["e-par", "e-gw", "e-rest", "e-crs"], label="GET /rides"),
-        scene(say="Avec la **fédération**, chaque service publie sa part du schéma, et un **routeur** GraphQL les réunit.",
-              set=[{"id": "e-gql", "title": "routeur GraphQL", "label": "réunit 3 sous-graphes"}]
-              + [{"id": f"e-{s}", "label": "sous-graphe"} for s in ("crs", "tar", "chs")],
-              hud=[hud("agrégation", "fédération")]),
+        scene(say="GraphQL ou REST, c'est **la manière d'écrire** la couche d'agrégation, pas une autre architecture.",
+              hud=[hud("agrégation", "GraphQL + REST")]),
+        wait(3000),
+    ],
+}
+
+# ---------- 6. la fédération GraphQL
+g_ents = [
+    ent("g-pas", "node", (-16, 0), (7.6, 2.6), "v", title="appli passager"),
+    ent("g-gw", "node", (-6, 0), (5.6, 12.0), "y", title="passerelle"),
+    ent("g-rt", "node", (3.5, 0), (7.4, 2.8), "b", title="serveur GraphQL", sub="un schéma",
+        detail="Au départ, **un seul serveur GraphQL** et un seul schéma, tenus par une équipe."),
+] + services("g", 15, ys=[-5.0, 0.0, 5.0], which=SVC[:3])
+step_g = {
+    "id": "federation", "label": "Fédération", "title": "La fédération GraphQL",
+    "body": ["Quand le schéma grossit, on le répartit entre les services."],
+    "show": [e["id"] for e in g_ents],
+    "links": [L("g-pas", "g-gw"), L("g-gw", "g-rt")] + [L("g-rt", f"g-{s}") for s in ("crs", "tar", "chs")],
+    "hud": [{"label": "schéma", "value": "1 équipe"}],
+    "script": [
+        wait(900),
+        scene(say="Un seul schéma, tenu par une seule équipe : chaque nouveau champ **passe par elle**.",
+              set=[{"id": "g-rt", "tone": "r", "label": "3 équipes attendent"}]),
+        wait(1400),
+        scene(say="Avec la **fédération**, chaque service publie **sa part** du schéma : un **sous-graphe**.",
+              set=[{"id": "g-crs", "label": "type Course"}, {"id": "g-tar", "label": "type Tarif"},
+                   {"id": "g-chs", "label": "type Chauffeur"}],
+              hud=[hud("schéma", "3 sous-graphes")]),
+        wait(1300),
+        scene(say="Un **routeur** GraphQL les assemble en un schéma unique, que le client voit seul.",
+              set=[{"id": "g-rt", "tone": "b", "title": "routeur GraphQL", "sub": None, "label": "compose"}]),
+        send(["g-pas", "g-gw", "g-rt"], label="requête"),
+        send(["g-rt", "g-crs"], label="course"),
+        send(["g-rt", "g-tar"], label="prix"),
+        send(["g-rt", "g-chs"], label="nom"),
+        send(["g-rt", "g-gw", "g-pas"], label="une réponse"),
+        scene(say="Devant le routeur, la **passerelle** garde les clés et les quotas.",
+              set=[{"id": "g-gw", "label": "clés, quotas"}]),
         wait(3000),
     ],
 }
@@ -260,7 +294,7 @@ lesson = {
     "format": "bl-scenes/0.3", "id": "edge-gateway-bff-graphql", "title": "À l'entrée des micro-services", "lang": "fr", "kit": "plan",
     "legend": [{"tone": "v", "label": "client"}, {"tone": "g", "label": "service"},
                {"tone": "y", "label": "passerelle d'entrée"}, {"tone": "b", "label": "BFF, agrégation"}],
-    "entities": a_ents + b_ents + c_ents + d_ents + e_ents + f_ents,
-    "steps": [step_a, step_b, step_c, step_d, step_e, step_f],
+    "entities": a_ents + b_ents + c_ents + d_ents + e_ents + g_ents + f_ents,
+    "steps": [step_a, step_b, step_c, step_d, step_e, step_g, step_f],
 }
 write(lesson, *outputs(HERE, "entree.scene.json", "entree"))

@@ -7,7 +7,7 @@ tags:
   - microservices
   - api
 difficulty: intermediate
-duration: 14
+duration: 15
 requires: "0.8.0"
 contract:
   goal: "Savoir ce qu'on place à l'entrée d'une architecture micro-services, passerelle d'entrée, BFF en REST ou en GraphQL, et choisir selon les besoins des clients"
@@ -86,7 +86,18 @@ lesson: assets/entree.scene.json
 step: graphql
 ```
 
-Avec **GraphQL**, l'API a un **schéma** unique, et le client écrit une requête qui décrit **exactement les champs** qu'il veut : un serveur GraphQL fait donc naturellement le travail d'un BFF. Ce n'est pas une autre architecture : derrière la même passerelle, l'appli passager parle GraphQL et les partenaires gardent leur API REST. Avec la **fédération**, chaque service publie sa part du schéma (un **sous-graphe**), et un **routeur** GraphQL (Apollo Router, Cosmo…) les réunit ; on garde en général une passerelle devant lui pour les clés et les quotas.
+Avec **GraphQL**, l'API a un **schéma**, et le client écrit une requête qui décrit **exactement les champs** qu'il veut : un serveur GraphQL fait donc naturellement le travail d'un BFF. Ce n'est pas une autre architecture : derrière la même passerelle, l'appli passager parle GraphQL et les partenaires gardent leur API REST.
+
+## La fédération GraphQL
+
+Un seul serveur GraphQL, c'est un seul schéma, tenu par une seule équipe. Quand les services se multiplient, ce schéma devient un passage obligé.
+
+```scene
+lesson: assets/entree.scene.json
+step: federation
+```
+
+Avec la **fédération**, chaque service publie **sa part** du schéma, un **sous-graphe**, et son équipe la fait évoluer seule. Un **routeur** GraphQL (Apollo Router, Cosmo…) les assemble en un schéma unique et répartit chaque requête entre les services. La passerelle reste **devant** lui, pour les clés et les quotas.
 
 ## Quand s'en passer
 
