@@ -27,7 +27,7 @@ Dans une architecture micro-services, des **applications clientes** (une appli m
 
 ## Ce que l'entrée doit faire
 
-Notre contexte simplifié : une appli de VTC organisée en micro-services. **Trois applications clientes** (l'appli des passagers, celle des chauffeurs et les programmes de partenaires, comme un comparateur de prix) appellent **quatre services** (courses, tarifs, chauffeurs, paiement). On a pris un VTC parce que ses applications attendent des choses très différentes et qu'il s'ouvre à des partenaires : l'entrée y a beaucoup à faire. Que faut-il entre les deux ? Regardez ce que chaque application attend de l'entrée.
+Notre contexte simplifié : une appli de VTC organisée en micro-services. **Trois applications clientes** (l'appli des passagers, celle des chauffeurs et les programmes de partenaires, comme un comparateur de prix) appellent **quatre services** (courses, tarifs, chauffeurs, paiement). Que faut-il entre les deux ? Regardez ce que chaque application attend de l'entrée.
 
 ```scene
 lesson: assets/entree.scene.json
