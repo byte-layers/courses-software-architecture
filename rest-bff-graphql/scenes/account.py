@@ -41,28 +41,15 @@ NOM = lambda p: {"id": f"{p}-nom", "tone": "g", "title": "Bonjour Bob"}
 CMD = lambda p: [{"id": f"{p}-c1", "tone": "y", "title": "Clavier · 100 €"}, {"id": f"{p}-c2", "tone": "y", "title": "Souris · 25 €"}]
 ids = lambda es: [e["id"] for e in es]
 
-# ---------- 1. la page
+# ---------- 1. la page : vue fixe, sans lien ni script (les requêtes commencent en REST ; Boris, 18/12)
 a = page("a", -6) + services("a", 7)
-for e_ in a:
-    if e_["id"] == "a-nom": e_["title"] = "Bonjour Bob"
-    if e_["id"] == "a-c1": e_["title"] = "Clavier · 100 €"
-    if e_["id"] == "a-c2": e_["title"] = "Souris · 25 €"
+FILL = {"a-nom": {"tone": "g", "title": "Bonjour Bob"}, "a-c1": {"tone": "y", "title": "Clavier · 100 €"},
+        "a-c2": {"tone": "y", "title": "Souris · 25 €"}, "a-usr": {"sub": "le nom de Bob"}, "a-ord": {"sub": "ses commandes"}}
+for e_ in a: e_.update(FILL.get(e_["id"], {}))
 step_a = {
     "id": "page", "label": "La page", "title": "La page « Mon compte » de Bob",
-    "body": ["Bob voit son nom et ses deux commandes."],
-    "show": ids(a)[:4] + [{"id": "a-usr", "dim": True}, {"id": "a-ord", "dim": True}], "links": [],
-    "script": [
-        wait(1500),
-        scene(say="**Son nom** vient du service utilisateurs.", link=[L("a-usr", "a-page")], set=[{"id": "a-usr", "dim": None}, {"id": "a-nom", "tone": "g"}]),
-        send(["a-usr", "a-page"], label="nom"),
-        wait(900),
-        scene(say="**Ses commandes** viennent du service commandes.", link=[L("a-ord", "a-page")],
-              set=[{"id": "a-ord", "dim": None}, {"id": "a-c1", "tone": "y"}, {"id": "a-c2", "tone": "y"}]),
-        send(["a-ord", "a-page"], label="commandes"),
-        wait(900),
-        scene(say="Une page, **deux services** : comment la page obtient-elle ses données ?", set=[{"id": "a-page", "label": "2 sources"}]),
-        wait(3000),
-    ],
+    "body": ["Une page, deux services : la couleur dit d'où vient chaque donnée."],
+    "show": ids(a), "links": [],
 }
 
 # ---------- 2. REST
@@ -173,7 +160,7 @@ lesson = {
     "entities": a + b + c + d + e, "steps": [step_a, step_b, step_c, step_d, step_e],
 }
 # une phrase suivie aussitôt d'un envoi s'efface en pas à pas : une courte attente la garde affichée
-for s_ in lesson["steps"]:
+for s_ in [s for s in lesson["steps"] if "script" in s]:
     s_["script"] = [x for i, a_ in enumerate(s_["script"]) for x in
                     ([a_, wait(500)] if a_.get("say") and s_["script"][i + 1]["do"] != "wait" else [a_])]
 write(lesson, *outputs(HERE, "account.scene.json", "account"))

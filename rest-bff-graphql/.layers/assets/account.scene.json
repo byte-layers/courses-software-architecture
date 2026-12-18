@@ -51,7 +51,7 @@
     2.2,
     1
    ],
-   "tone": "n",
+   "tone": "g",
    "title": "Bonjour Bob",
    "in": "a-page"
   },
@@ -67,7 +67,7 @@
     2.2,
     1
    ],
-   "tone": "n",
+   "tone": "y",
    "title": "Clavier · 100 €",
    "in": "a-page"
   },
@@ -83,7 +83,7 @@
     2.2,
     1
    ],
-   "tone": "n",
+   "tone": "y",
    "title": "Souris · 25 €",
    "in": "a-page"
   },
@@ -101,7 +101,8 @@
    ],
    "tone": "g",
    "title": "service utilisateurs",
-   "detail": "Il connaît le nom, l'e-mail et l'adresse des utilisateurs de la boutique."
+   "detail": "Il connaît le nom, l'e-mail et l'adresse des utilisateurs de la boutique.",
+   "sub": "le nom de Bob"
   },
   {
    "id": "a-ord",
@@ -117,7 +118,8 @@
    ],
    "tone": "y",
    "title": "service commandes",
-   "detail": "Il connaît les commandes : produit, prix, statut."
+   "detail": "Il connaît les commandes : produit, prix, statut.",
+   "sub": "ses commandes"
   },
   {
    "id": "b-page",
@@ -556,119 +558,17 @@
    "label": "La page",
    "title": "La page « Mon compte » de Bob",
    "body": [
-    "Bob voit son nom et ses deux commandes."
+    "Une page, deux services : la couleur dit d'où vient chaque donnée."
    ],
    "show": [
     "a-page",
     "a-nom",
     "a-c1",
     "a-c2",
-    {
-     "id": "a-usr",
-     "dim": true
-    },
-    {
-     "id": "a-ord",
-     "dim": true
-    }
+    "a-usr",
+    "a-ord"
    ],
-   "links": [],
-   "script": [
-    {
-     "do": "wait",
-     "ms": 1500
-    },
-    {
-     "do": "scene",
-     "link": [
-      {
-       "from": "a-usr",
-       "to": "a-page"
-      }
-     ],
-     "set": [
-      {
-       "id": "a-usr",
-       "dim": null
-      },
-      {
-       "id": "a-nom",
-       "tone": "g"
-      }
-     ],
-     "say": "**Son nom** vient du service utilisateurs."
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    },
-    {
-     "do": "send",
-     "path": [
-      "a-usr",
-      "a-page"
-     ],
-     "label": "nom"
-    },
-    {
-     "do": "wait",
-     "ms": 900
-    },
-    {
-     "do": "scene",
-     "link": [
-      {
-       "from": "a-ord",
-       "to": "a-page"
-      }
-     ],
-     "set": [
-      {
-       "id": "a-ord",
-       "dim": null
-      },
-      {
-       "id": "a-c1",
-       "tone": "y"
-      },
-      {
-       "id": "a-c2",
-       "tone": "y"
-      }
-     ],
-     "say": "**Ses commandes** viennent du service commandes."
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    },
-    {
-     "do": "send",
-     "path": [
-      "a-ord",
-      "a-page"
-     ],
-     "label": "commandes"
-    },
-    {
-     "do": "wait",
-     "ms": 900
-    },
-    {
-     "do": "scene",
-     "set": [
-      {
-       "id": "a-page",
-       "label": "2 sources"
-      }
-     ],
-     "say": "Une page, **deux services** : comment la page obtient-elle ses données ?"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    }
-   ]
+   "links": []
   },
   {
    "id": "rest",
