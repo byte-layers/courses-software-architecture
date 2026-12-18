@@ -4,7 +4,8 @@ Exemple propre au bit : la page « Mon compte » d'une boutique en ligne, où Bo
 
 La page = un plateau pervenche `v`, à gauche, le même dans toutes les étapes ; ses lignes prennent la couleur du
 service qui a donné la donnée : utilisateurs `g`, commandes `y`. Serveur intermédiaire (BFF, GraphQL) = bleu `b`.
-Rose `r` = des champs reçus pour rien. Kit plan : x vers la droite, y vers le bas, unités de 28 px.
+Rose `r` = ce qui a été modifié, en version 2 (étape « change ») ;
+dans l'encart de REST, des champs reçus pour rien. Kit plan : x vers la droite, y vers le bas, unités de 28 px.
 """
 import sys
 from pathlib import Path
@@ -153,11 +154,54 @@ step_e = {
     ],
 }
 
+# ---------- 6. la page change : un champ de plus, deux rangées (BFF en haut, GraphQL en bas)
+def rangee(p, y, server, sub, page_sub, detail):
+    return [
+        ent(f"{p}-page", (-11, y), (10, 6), "v", "page « Mon compte »", kind="layer", sub=page_sub),
+        ent(f"{p}-c1", (0, 1.1), (8.6, 2.4), "y", "Clavier · 100 €", **{"in": f"{p}-page"}),
+        ent(f"{p}-srv", (1, y), (9, 3.6), "b", server, sub=sub, detail=detail),
+        ent(f"{p}-ord", (12, y), (8, 2.8), "y", "service commandes", sub="product, price, status"),
+    ]
+
+
+f = rangee("f", -3.8, "BFF du site", "envoie product, price", None, "Son code choisit les champs qu'il envoie.") \
+    + rangee("g", 3.8, "serveur GraphQL", "schéma avec status", "demande product, price", "Son **schéma** contient déjà le champ `status`.")
+V2 = lambda id, title, **kw: {"id": id, "tone": "r", "title": title, **kw}
+LIVREE = lambda p: {"id": f"{p}-c1", "title": "Clavier · 100 € · livrée"}
+step_f = {
+    "id": "change", "label": "La page change", "title": "La page change : qui doit modifier quoi ?",
+    "body": ["En haut avec un BFF, en bas avec GraphQL."],
+    "show": ids(f), "links": [L("f-page", "f-srv"), L("f-srv", "f-ord"), L("g-page", "g-srv"), L("g-srv", "g-ord")],
+    "hud": [{"label": "avec BFF", "value": "0 modifié"}, {"label": "avec GraphQL", "value": "0 modifié"}],
+    "script": [
+        wait(900),
+        scene(say="La boutique veut afficher le **statut** de chaque commande.",
+              set=[{"id": "f-c1", "title": "Clavier · 100 € · statut ?"}, {"id": "g-c1", "title": "Clavier · 100 € · statut ?"}]),
+        wait(1500),
+        scene(say="Avec le BFF, on modifie la page : **version 2**…", set=[V2("f-page", "page « Mon compte » v2")], hud=[hud("avec BFF", "1 modifié", "r")]),
+        wait(1300),
+        scene(say="…et aussi **le BFF**, qui n'envoyait pas le statut : version 2.",
+              set=[V2("f-srv", "BFF du site v2", sub="envoie product, price, status")], hud=[hud("avec BFF", "2 modifiés", "r")]),
+        wait(1300),
+        send(["f-page", "f-srv", "f-ord"], label="commandes ?", reply="avec status"),
+        scene(say="Le statut s'affiche, après **deux modifications**.", set=[LIVREE("f")]),
+        wait(1800),
+        scene(say="Avec GraphQL, on modifie la page : elle demande `status` **en plus**.",
+              set=[V2("g-page", "page « Mon compte » v2", sub="demande product, price, status")], hud=[hud("avec GraphQL", "1 modifié", "r")]),
+        wait(1300),
+        send(["g-page", "g-srv"], label="+ status"),
+        send(["g-srv", "g-ord"], label="commandes ?", reply="avec status"),
+        send(["g-srv", "g-page"], label="avec status"),
+        scene(say="Le statut s'affiche, et le **serveur GraphQL n'a pas changé** : `status` était déjà dans son schéma.", set=[LIVREE("g")]),
+        wait(3500),
+    ],
+}
+
 lesson = {
     "format": "bl-scenes/0.3", "id": "rest-bff-graphql", "title": "REST, BFF, GraphQL", "lang": "fr", "kit": "plan",
-    "legend": [{"tone": "v", "label": "page de Bob"}, {"tone": "g", "label": "utilisateurs"}, {"tone": "y", "label": "commandes"},
-               {"tone": "b", "label": "BFF, GraphQL"}],
-    "entities": a + b + c + d + e, "steps": [step_a, step_b, step_c, step_d, step_e],
+    "legend": [{"tone": "v", "label": "page"}, {"tone": "g", "label": "utilisateurs"}, {"tone": "y", "label": "commandes"},
+               {"tone": "b", "label": "BFF, GraphQL"}, {"tone": "r", "label": "v2"}],
+    "entities": a + b + c + d + e + f, "steps": [step_a, step_b, step_c, step_d, step_e, step_f],
 }
 # une phrase suivie aussitôt d'un envoi s'efface en pas à pas : une courte attente la garde affichée
 for s_ in [s for s in lesson["steps"] if "script" in s]:

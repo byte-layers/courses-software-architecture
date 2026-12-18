@@ -7,7 +7,7 @@ tags:
   - api
   - graphql
 difficulty: beginner
-duration: 12
+duration: 14
 requires: "0.8.0"
 contract:
   goal: "Comparer, sur une même page, ce que le client demande et reçoit en REST, avec un BFF et en GraphQL, et dire ce que chaque solution oblige à écrire côté serveur."
@@ -107,8 +107,6 @@ La réponse a **la même forme que la requête**, avec ces champs et rien d'autr
   "orders": [ { "product": "Clavier", "price": 100 }, { "product": "Souris", "price": 25 } ] } } }
 ```
 
-Si demain la page affiche aussi le statut des commandes, on ajoute `status` à la requête. Si le serveur GraphQL propose déjà ce champ, on ne modifie que la page.
-
 ## Derrière la requête GraphQL : un schéma et des resolvers
 
 Avec GraphQL, on ne crée pas un endpoint pour chaque page du site. Mais l'équipe du serveur doit écrire ce qu'on peut lui demander, et comment il trouve les données.
@@ -137,6 +135,23 @@ const resolvers = {
 
 Le nom, le produit ou le prix n'ont pas de resolver écrit : le serveur les lit dans l'objet déjà trouvé. Et il n'appelle que les resolvers des champs demandés : une page qui ne demande que le nom ne déclenche pas d'appel au service commandes.
 
+## La page change : qui doit modifier quoi ?
+
+La boutique veut afficher le **statut** de chaque commande, « livrée » ou « expédiée », sur la page « Mon compte ». Le service commandes l'envoie déjà, mais avec un BFF ou GraphQL, la page ne le reçoit pas encore.
+
+```scene
+lesson: assets/account.scene.json
+step: change
+```
+
+Avec le **BFF**, on modifie deux programmes : la page, qui affiche le statut, et le BFF, qui ne l'envoyait pas. Avec **GraphQL**, on ne modifie que la page : elle ajoute `status` à sa requête et l'affiche. Le serveur GraphQL ne change pas, car `status` est déjà dans son schéma. La ligne modifiée dans la requête :
+
+```graphql
+orders { product price status }
+```
+
+> ⚠️ **Si le champ n'est pas dans le schéma**, comme un numéro de suivi, il faut aussi modifier le serveur GraphQL : ajouter le champ au schéma, et parfois écrire un resolver.
+
 ## REST, BFF ou GraphQL : lequel choisir ?
 
 Pour choisir entre REST, un BFF et GraphQL, on regarde combien de données une page assemble, et combien d'applications différentes appellent les services. Ce tableau reprend la page « Mon compte » :
@@ -146,6 +161,7 @@ Pour choisir entre REST, un BFF et GraphQL, on regarde combien de données une p
 | **Requêtes du navigateur** | 2 | 1 | 1 |
 | **Champs reçus** | tous ceux de la ressource | ceux choisis par le BFF | ceux demandés par la page |
 | **À écrire côté serveur** | rien de plus que les services | un serveur, et un endpoint par besoin | un serveur, un schéma et des resolvers |
+| **Si la page veut un champ de plus** | on modifie la page, si la ressource contient le champ | on modifie la page, et le BFF s'il n'envoie pas le champ | on modifie la page, si le champ est dans le schéma |
 | **Cache HTTP** | simple : une adresse par ressource | simple : une adresse par endpoint | plus difficile : une seule adresse, en général en `POST` |
 | **À surveiller** | le nombre de requêtes | un serveur de plus par application | les requêtes trop lourdes, à limiter |
 | **Quand le choisir** | quelques pages simples | des pages qui assemblent beaucoup, pour une ou deux applications | plusieurs applications qui veulent chacune des champs différents |
@@ -223,7 +239,7 @@ questions:
 
 - En **REST**, une requête par ressource : simple, mais parfois plusieurs requêtes (*under-fetching*) et des champs inutiles (*over-fetching*).
 - Un **BFF** assemble côté serveur : une requête pour la page, un endpoint à écrire et à entretenir.
-- En **GraphQL**, la page écrit les **champs** qu'elle veut et reçoit une réponse de la même forme.
+- En **GraphQL**, la page écrit les **champs** qu'elle veut et reçoit une réponse de la même forme. Un champ de plus, déjà dans le schéma : on ne modifie que la page.
 - GraphQL évite un endpoint par page, pas le travail côté serveur : il faut un **schéma** et des **resolvers**.
 
 > 📖 [Écrire une requête GraphQL (graphql.org, en anglais)](https://graphql.org/learn/queries/) · [Le rôle des resolvers (graphql.org, en anglais)](https://graphql.org/learn/execution/) · [GraphQL et HTTP (graphql.org, en anglais)](https://graphql.org/learn/serving-over-http/) · [Backends for Frontends (Sam Newman, en anglais)](https://samnewman.io/patterns/architectural/bff/)

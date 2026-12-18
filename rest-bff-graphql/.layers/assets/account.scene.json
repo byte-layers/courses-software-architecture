@@ -7,7 +7,7 @@
  "legend": [
   {
    "tone": "v",
-   "label": "page de Bob"
+   "label": "page"
   },
   {
    "tone": "g",
@@ -20,6 +20,10 @@
   {
    "tone": "b",
    "label": "BFF, GraphQL"
+  },
+  {
+   "tone": "r",
+   "label": "v2"
   }
  ],
  "entities": [
@@ -550,6 +554,135 @@
    "tone": "y",
    "title": "service commandes",
    "detail": "Il connaît les commandes : produit, prix, statut."
+  },
+  {
+   "id": "f-page",
+   "kind": "layer",
+   "at": [
+    -11,
+    -3.8
+   ],
+   "size": [
+    10,
+    6,
+    1
+   ],
+   "tone": "v",
+   "title": "page « Mon compte »"
+  },
+  {
+   "id": "f-c1",
+   "kind": "node",
+   "at": [
+    0,
+    1.1
+   ],
+   "size": [
+    8.6,
+    2.4,
+    1
+   ],
+   "tone": "y",
+   "title": "Clavier · 100 €",
+   "in": "f-page"
+  },
+  {
+   "id": "f-srv",
+   "kind": "node",
+   "at": [
+    1,
+    -3.8
+   ],
+   "size": [
+    9,
+    3.6,
+    1
+   ],
+   "tone": "b",
+   "title": "BFF du site",
+   "sub": "envoie product, price",
+   "detail": "Son code choisit les champs qu'il envoie."
+  },
+  {
+   "id": "f-ord",
+   "kind": "node",
+   "at": [
+    12,
+    -3.8
+   ],
+   "size": [
+    8,
+    2.8,
+    1
+   ],
+   "tone": "y",
+   "title": "service commandes",
+   "sub": "product, price, status"
+  },
+  {
+   "id": "g-page",
+   "kind": "layer",
+   "at": [
+    -11,
+    3.8
+   ],
+   "size": [
+    10,
+    6,
+    1
+   ],
+   "tone": "v",
+   "title": "page « Mon compte »",
+   "sub": "demande product, price"
+  },
+  {
+   "id": "g-c1",
+   "kind": "node",
+   "at": [
+    0,
+    1.1
+   ],
+   "size": [
+    8.6,
+    2.4,
+    1
+   ],
+   "tone": "y",
+   "title": "Clavier · 100 €",
+   "in": "g-page"
+  },
+  {
+   "id": "g-srv",
+   "kind": "node",
+   "at": [
+    1,
+    3.8
+   ],
+   "size": [
+    9,
+    3.6,
+    1
+   ],
+   "tone": "b",
+   "title": "serveur GraphQL",
+   "sub": "schéma avec status",
+   "detail": "Son **schéma** contient déjà le champ `status`."
+  },
+  {
+   "id": "g-ord",
+   "kind": "node",
+   "at": [
+    12,
+    3.8
+   ],
+   "size": [
+    8,
+    2.8,
+    1
+   ],
+   "tone": "y",
+   "title": "service commandes",
+   "sub": "product, price, status"
   }
  ],
  "steps": [
@@ -1209,6 +1342,207 @@
     {
      "do": "wait",
      "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "change",
+   "label": "La page change",
+   "title": "La page change : qui doit modifier quoi ?",
+   "body": [
+    "En haut avec un BFF, en bas avec GraphQL."
+   ],
+   "show": [
+    "f-page",
+    "f-c1",
+    "f-srv",
+    "f-ord",
+    "g-page",
+    "g-c1",
+    "g-srv",
+    "g-ord"
+   ],
+   "links": [
+    {
+     "from": "f-page",
+     "to": "f-srv"
+    },
+    {
+     "from": "f-srv",
+     "to": "f-ord"
+    },
+    {
+     "from": "g-page",
+     "to": "g-srv"
+    },
+    {
+     "from": "g-srv",
+     "to": "g-ord"
+    }
+   ],
+   "hud": [
+    {
+     "label": "avec BFF",
+     "value": "0 modifié"
+    },
+    {
+     "label": "avec GraphQL",
+     "value": "0 modifié"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "f-c1",
+       "title": "Clavier · 100 € · statut ?"
+      },
+      {
+       "id": "g-c1",
+       "title": "Clavier · 100 € · statut ?"
+      }
+     ],
+     "say": "La boutique veut afficher le **statut** de chaque commande."
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "f-page",
+       "tone": "r",
+       "title": "page « Mon compte » v2"
+      }
+     ],
+     "hud": [
+      {
+       "label": "avec BFF",
+       "value": "1 modifié",
+       "tone": "r"
+      }
+     ],
+     "say": "Avec le BFF, on modifie la page : **version 2**…"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "f-srv",
+       "tone": "r",
+       "title": "BFF du site v2",
+       "sub": "envoie product, price, status"
+      }
+     ],
+     "hud": [
+      {
+       "label": "avec BFF",
+       "value": "2 modifiés",
+       "tone": "r"
+      }
+     ],
+     "say": "…et aussi **le BFF**, qui n'envoyait pas le statut : version 2."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "send",
+     "path": [
+      "f-page",
+      "f-srv",
+      "f-ord"
+     ],
+     "label": "commandes ?",
+     "reply": "avec status"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "f-c1",
+       "title": "Clavier · 100 € · livrée"
+      }
+     ],
+     "say": "Le statut s'affiche, après **deux modifications**."
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "g-page",
+       "tone": "r",
+       "title": "page « Mon compte » v2",
+       "sub": "demande product, price, status"
+      }
+     ],
+     "hud": [
+      {
+       "label": "avec GraphQL",
+       "value": "1 modifié",
+       "tone": "r"
+      }
+     ],
+     "say": "Avec GraphQL, on modifie la page : elle demande `status` **en plus**."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "send",
+     "path": [
+      "g-page",
+      "g-srv"
+     ],
+     "label": "+ status"
+    },
+    {
+     "do": "send",
+     "path": [
+      "g-srv",
+      "g-ord"
+     ],
+     "label": "commandes ?",
+     "reply": "avec status"
+    },
+    {
+     "do": "send",
+     "path": [
+      "g-srv",
+      "g-page"
+     ],
+     "label": "avec status"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "g-c1",
+       "title": "Clavier · 100 € · livrée"
+      }
+     ],
+     "say": "Le statut s'affiche, et le **serveur GraphQL n'a pas changé** : `status` était déjà dans son schéma."
+    },
+    {
+     "do": "wait",
+     "ms": 3500
     }
    ]
   }
