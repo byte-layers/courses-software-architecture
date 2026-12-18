@@ -41,15 +41,15 @@ NOM = lambda p: {"id": f"{p}-nom", "tone": "g", "title": "Bonjour Bob"}
 CMD = lambda p: [{"id": f"{p}-c1", "tone": "y", "title": "Clavier · 100 €"}, {"id": f"{p}-c2", "tone": "y", "title": "Souris · 25 €"}]
 ids = lambda es: [e["id"] for e in es]
 
-# ---------- 1. la page : vue fixe, sans lien ni script (les requêtes commencent en REST ; Boris, 18/12)
+# ---------- 1. la page : vue fixe, sans script : une flèche par donnée, du service vers la page (les requêtes commencent en REST ; Boris, 18/12)
 a = page("a", -6) + services("a", 7)
 FILL = {"a-nom": {"tone": "g", "title": "Bonjour Bob"}, "a-c1": {"tone": "y", "title": "Clavier · 100 €"},
         "a-c2": {"tone": "y", "title": "Souris · 25 €"}, "a-usr": {"sub": "le nom de Bob"}, "a-ord": {"sub": "ses commandes"}}
 for e_ in a: e_.update(FILL.get(e_["id"], {}))
 step_a = {
     "id": "page", "label": "La page", "title": "La page « Mon compte » de Bob",
-    "body": ["Une page, deux services : la couleur dit d'où vient chaque donnée."],
-    "show": ids(a), "links": [],
+    "body": ["Une page, deux services : les flèches disent d'où vient chaque donnée."],
+    "show": ids(a), "links": [L("a-usr", "a-nom"), L("a-ord", "a-c1"), L("a-ord", "a-c2")],
 }
 
 # ---------- 2. REST

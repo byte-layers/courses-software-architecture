@@ -558,7 +558,7 @@
    "label": "La page",
    "title": "La page « Mon compte » de Bob",
    "body": [
-    "Une page, deux services : la couleur dit d'où vient chaque donnée."
+    "Une page, deux services : les flèches disent d'où vient chaque donnée."
    ],
    "show": [
     "a-page",
@@ -568,7 +568,20 @@
     "a-usr",
     "a-ord"
    ],
-   "links": []
+   "links": [
+    {
+     "from": "a-usr",
+     "to": "a-nom"
+    },
+    {
+     "from": "a-ord",
+     "to": "a-c1"
+    },
+    {
+     "from": "a-ord",
+     "to": "a-c2"
+    }
+   ]
   },
   {
    "id": "rest",
