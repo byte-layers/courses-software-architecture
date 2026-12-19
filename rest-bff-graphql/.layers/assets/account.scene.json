@@ -1408,12 +1408,6 @@
        "label": "/users/123"
       }
      ],
-     "hud": [
-      {
-       "label": "services appelés",
-       "value": 1
-      }
-     ],
      "say": "Il appelle le **resolver** `user`, qui va chercher Bob et **le lui rend**."
     },
     {
@@ -1427,8 +1421,25 @@
       "e-ru",
       "e-usr"
      ],
-     "label": "user 123",
-     "reply": "Bob"
+     "label": "user 123"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "services appelés",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-usr",
+      "e-ru",
+      "e-exe"
+     ],
+     "label": "Bob"
     },
     {
      "do": "scene",
@@ -1442,12 +1453,6 @@
        "label": "/users/123/orders"
       }
      ],
-     "hud": [
-      {
-       "label": "services appelés",
-       "value": 2
-      }
-     ],
      "say": "Il appelle ensuite le **resolver** `orders`, **en lui donnant Bob**."
     },
     {
@@ -1458,11 +1463,35 @@
      "do": "send",
      "path": [
       "e-exe",
+      "e-ro"
+     ],
+     "label": "Bob"
+    },
+    {
+     "do": "send",
+     "path": [
       "e-ro",
       "e-ord"
      ],
-     "label": "Bob",
-     "reply": "2 commandes"
+     "label": "/users/123/orders"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "services appelés",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-ord",
+      "e-ro",
+      "e-exe"
+     ],
+     "label": "2 commandes"
     },
     {
      "do": "wait",
@@ -1528,12 +1557,6 @@
        "dim": true
       }
      ],
-     "hud": [
-      {
-       "label": "services appelés",
-       "value": 1
-      }
-     ],
      "say": "Le serveur n'appelle que `user` : le service commandes n'est **pas** appelé."
     },
     {
@@ -1547,8 +1570,25 @@
       "e-ru",
       "e-usr"
      ],
-     "label": "user 123",
-     "reply": "Bob"
+     "label": "user 123"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "services appelés",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-usr",
+      "e-ru",
+      "e-exe"
+     ],
+     "label": "Bob"
     },
     {
      "do": "wait",
