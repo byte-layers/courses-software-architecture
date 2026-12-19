@@ -904,6 +904,14 @@
     {
      "label": "requêtes",
      "value": 0
+    },
+    {
+     "label": "champs récupérés",
+     "value": 0
+    },
+    {
+     "label": "champs gardés",
+     "value": 0
     }
    ],
    "script": [
@@ -961,8 +969,13 @@
      "set": [
       {
        "id": "c-usr",
-       "sub": "id, name, email, address",
-       "label": "4 champs"
+       "sub": "id, name, email, address"
+      }
+     ],
+     "hud": [
+      {
+       "label": "champs récupérés",
+       "value": 4
       }
      ],
      "say": "Le service utilisateurs envoie **4 champs**, dont l'e-mail et l'adresse."
@@ -985,8 +998,13 @@
      "set": [
       {
        "id": "c-ord",
-       "sub": "id, product, price, status",
-       "label": "4 champs"
+       "sub": "id, product, price, status"
+      }
+     ],
+     "hud": [
+      {
+       "label": "champs récupérés",
+       "value": 8
       }
      ],
      "say": "Le service commandes envoie **4 champs** par commande, dont le statut."
@@ -1001,13 +1019,13 @@
       {
        "id": "c-bff",
        "sub": "name, product, price",
-       "label": "garde 3 champs"
+       "label": "trie, assemble"
       }
      ],
      "hud": [
       {
        "label": "champs gardés",
-       "value": "3 sur 8"
+       "value": 3
       }
      ],
      "say": "Le BFF **trie** : il garde les 3 champs que la page affiche, et **assemble** une réponse."
