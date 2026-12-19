@@ -78,7 +78,7 @@ lesson: assets/account.scene.json
 step: bff
 ```
 
-La page fait **une seule requête**. Le BFF appelle le service utilisateurs et le service commandes, garde les champs que la page affiche et **assemble** la réponse :
+La page fait **une seule requête**. Le BFF appelle le service utilisateurs et le service commandes, qui envoient aussi des champs inutiles pour cette page, comme l'adresse ou le statut. Sur les huit champs reçus, il en **garde trois** et **assemble** la réponse :
 
 ```text
 GET /account/123
@@ -86,7 +86,7 @@ GET /account/123
   "orders": [ { "product": "Clavier", "price": 100 }, { "product": "Souris", "price": 25 } ] }
 ```
 
-L'assemblage se fait maintenant sur le serveur, et plus dans le navigateur. Il faut donc écrire et faire tourner le BFF, et y ajouter ou modifier un endpoint quand une page a besoin d'autres données.
+Le tri et l'assemblage se font maintenant sur le serveur, et plus dans le navigateur, qui ne reçoit que les champs utiles. En échange, il faut écrire et faire tourner le BFF, et y ajouter ou modifier un endpoint quand une page a besoin d'autres données.
 
 ## En GraphQL : la page écrit les champs qu'elle veut
 

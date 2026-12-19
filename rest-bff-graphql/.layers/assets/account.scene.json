@@ -954,7 +954,22 @@
       "c-usr"
      ],
      "label": "Bob ?",
-     "reply": "Bob"
+     "reply": "4 champs"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-usr",
+       "sub": "id, name, email, address",
+       "label": "4 champs"
+      }
+     ],
+     "say": "Le service utilisateurs envoie **4 champs**, dont l'e-mail et l'adresse."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
     },
     {
      "do": "send",
@@ -963,21 +978,43 @@
       "c-ord"
      ],
      "label": "commandes ?",
-     "reply": "2 commandes"
+     "reply": "4 champs"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-ord",
+       "sub": "id, product, price, status",
+       "label": "4 champs"
+      }
+     ],
+     "say": "Le service commandes envoie **4 champs** par commande, dont le statut."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
     },
     {
      "do": "scene",
      "set": [
       {
        "id": "c-bff",
-       "label": "assemble"
+       "sub": "name, product, price",
+       "label": "garde 3 champs"
       }
      ],
-     "say": "Il garde les champs que la page affiche et **assemble** une réponse."
+     "hud": [
+      {
+       "label": "champs gardés",
+       "value": "3 sur 8"
+      }
+     ],
+     "say": "Le BFF **trie** : il garde les 3 champs que la page affiche, et **assemble** une réponse."
     },
     {
      "do": "wait",
-     "ms": 500
+     "ms": 1300
     },
     {
      "do": "send",
@@ -985,7 +1022,7 @@
       "c-bff",
       "c-page"
      ],
-     "label": "une réponse"
+     "label": "3 champs"
     },
     {
      "do": "scene",
