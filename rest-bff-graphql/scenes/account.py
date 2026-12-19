@@ -4,8 +4,7 @@ Exemple propre au bit : la page « Mon compte » d'une boutique en ligne, où Bo
 
 La page = un plateau pervenche `v`, à gauche, le même dans toutes les étapes ; ses lignes prennent la couleur du
 service qui a donné la donnée : utilisateurs `g`, commandes `y`. Serveur intermédiaire (BFF, GraphQL) = bleu `b`.
-Rose `r` = ce qui a été modifié, en version 2 (étape « change ») ;
-dans l'encart de REST, des champs reçus pour rien. Kit plan : x vers la droite, y vers le bas, unités de 28 px.
+Rose `r` = ce qui a été modifié, en version 2 (étape « change »). Kit plan : x vers la droite, y vers le bas, unités de 28 px.
 """
 import sys
 from pathlib import Path
@@ -65,16 +64,15 @@ step_b = {
         scene(say="Première requête : **Bob**, au service utilisateurs.", hud=[hud("requêtes", 1)]),
         send(["b-page", "b-usr"], label="GET /users/123"),
         send(["b-usr", "b-page"], label="Bob"),
-        scene(set=[NOM("b")]),
-        wait(700),
+        scene(say="La page a le nom, mais **pas encore les commandes**.",
+              set=[NOM("b"), {"id": "b-c1", "title": "commande ?"}, {"id": "b-c2", "title": "commande ?"}]),
+        wait(1600),
         scene(say="Deuxième requête : **ses commandes**, au service commandes.", hud=[hud("requêtes", 2)]),
         send(["b-page", "b-ord"], label="GET /users/123/orders"),
         send(["b-ord", "b-page"], label="2 commandes"),
         scene(set=CMD("b")),
         wait(700),
-        scene(say="Les réponses contiennent aussi des champs que la page **n'affiche pas**.",
-              set=[{"id": "b-usr", "label": "+ e-mail, adresse"}, {"id": "b-ord", "label": "+ statut"}],
-              hud=[hud("reçu pour rien", "e-mail, adresse, statut", "r")]),
+        scene(say="Une page, **deux requêtes**. Et si elle avait besoin de cinq services ?", set=[{"id": "b-page", "label": "2 requêtes"}]),
         wait(3000),
     ],
 }

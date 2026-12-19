@@ -789,12 +789,21 @@
        "id": "b-nom",
        "tone": "g",
        "title": "Bonjour Bob"
+      },
+      {
+       "id": "b-c1",
+       "title": "commande ?"
+      },
+      {
+       "id": "b-c2",
+       "title": "commande ?"
       }
-     ]
+     ],
+     "say": "La page a le nom, mais **pas encore les commandes**."
     },
     {
      "do": "wait",
-     "ms": 700
+     "ms": 1600
     },
     {
      "do": "scene",
@@ -849,22 +858,11 @@
      "do": "scene",
      "set": [
       {
-       "id": "b-usr",
-       "label": "+ e-mail, adresse"
-      },
-      {
-       "id": "b-ord",
-       "label": "+ statut"
+       "id": "b-page",
+       "label": "2 requêtes"
       }
      ],
-     "hud": [
-      {
-       "label": "reçu pour rien",
-       "value": "e-mail, adresse, statut",
-       "tone": "r"
-      }
-     ],
-     "say": "Les réponses contiennent aussi des champs que la page **n'affiche pas**."
+     "say": "Une page, **deux requêtes**. Et si elle avait besoin de cinq services ?"
     },
     {
      "do": "wait",
