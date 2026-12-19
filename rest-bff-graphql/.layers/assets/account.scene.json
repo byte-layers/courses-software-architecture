@@ -1103,6 +1103,14 @@
     {
      "label": "requêtes",
      "value": 0
+    },
+    {
+     "label": "champs récupérés",
+     "value": 0
+    },
+    {
+     "label": "champs gardés",
+     "value": 0
     }
    ],
    "script": [
@@ -1175,7 +1183,27 @@
       "d-usr"
      ],
      "label": "Bob ?",
-     "reply": "Bob"
+     "reply": "4 champs"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-usr",
+       "sub": "id, name, email, address"
+      }
+     ],
+     "hud": [
+      {
+       "label": "champs récupérés",
+       "value": 4
+      }
+     ],
+     "say": "Le service utilisateurs envoie ses **4 champs**, comme avec le BFF."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
     },
     {
      "do": "send",
@@ -1184,7 +1212,48 @@
       "d-ord"
      ],
      "label": "commandes ?",
-     "reply": "2 commandes"
+     "reply": "4 champs"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-ord",
+       "sub": "id, product, price, status"
+      }
+     ],
+     "hud": [
+      {
+       "label": "champs récupérés",
+       "value": 8
+      }
+     ],
+     "say": "Le service commandes aussi : **4 champs** par commande."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-gql",
+       "sub": "name, product, price",
+       "label": "suit la requête"
+      }
+     ],
+     "hud": [
+      {
+       "label": "champs gardés",
+       "value": 3
+      }
+     ],
+     "say": "Le serveur garde les 3 champs écrits **dans la requête de la page**."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
     },
     {
      "do": "send",
@@ -1192,7 +1261,7 @@
       "d-gql",
       "d-page"
      ],
-     "label": "name, product, price"
+     "label": "3 champs"
     },
     {
      "do": "scene",
