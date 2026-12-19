@@ -52,11 +52,19 @@ Voici les deux requêtes et leurs réponses :
 
 ```text
 GET /users/123
-{ "id": 123, "name": "Bob", "email": "bob@example.com", "address": "12 rue des Lilas" }
+{ "id": 123, "name": "Bob",
+  "email": "bob@example.com",
+  "address": "12 rue des Lilas" }
 
 GET /users/123/orders
-[ { "id": 456, "product": "Clavier", "price": 100, "status": "livrée" },
-  { "id": 457, "product": "Souris", "price": 25, "status": "expédiée" } ]
+[ { "id": 456,
+    "product": "Clavier",
+    "price": 100,
+    "status": "livrée" },
+  { "id": 457,
+    "product": "Souris",
+    "price": 25,
+    "status": "expédiée" } ]
 ```
 
 Avec cette API, il faut **deux requêtes**, car aucune réponse ne contient à elle seule tout ce que la page affiche : c'est l'*under-fetching*. Et les réponses contiennent des champs que la page n'affiche pas, comme l'adresse : c'est l'*over-fetching*. Sur un réseau mobile lent, chaque requête et chaque champ en trop retardent l'affichage de la page.
