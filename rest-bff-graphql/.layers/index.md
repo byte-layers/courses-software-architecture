@@ -132,7 +132,7 @@ type User  { id: ID!  name: String!  orders: [Order!]! }
 type Order { product: String!  price: Float!  status: String! }
 ```
 
-Les **resolvers** sont les fonctions qui vont chercher les données. Ici, en JavaScript, un pour l'utilisateur et un pour ses commandes ; le second reçoit l'utilisateur trouvé par le premier. `getJson` appelle un service et lit sa réponse :
+Les **resolvers** sont les fonctions qui vont chercher les données. Ici, en JavaScript, un pour l'utilisateur et un pour ses commandes. Ils ne s'appellent pas entre eux : le serveur appelle `user`, puis passe l'utilisateur trouvé à `orders`. `getJson` appelle un service et lit sa réponse :
 
 ```js
 const resolvers = {

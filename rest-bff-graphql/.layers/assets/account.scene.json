@@ -480,17 +480,34 @@
    "kind": "node",
    "at": [
     -4.4,
-    0
+    -4
    ],
    "size": [
     6.4,
-    3.4,
+    2.6,
     1
    ],
    "tone": "b",
    "title": "schéma",
    "sub": "ce qu'on peut demander",
    "detail": "Le **schéma** : les champs et leurs types."
+  },
+  {
+   "id": "e-exe",
+   "kind": "node",
+   "at": [
+    -4.4,
+    0.4
+   ],
+   "size": [
+    6.4,
+    3,
+    1
+   ],
+   "tone": "b",
+   "title": "exécution",
+   "sub": "appelle les resolvers",
+   "detail": "La partie du serveur qui suit la requête : elle appelle les resolvers un par un et garde leurs résultats."
   },
   {
    "id": "e-ru",
@@ -1301,6 +1318,7 @@
     "e-page",
     "e-zone",
     "e-sch",
+    "e-exe",
     "e-ru",
     "e-ro",
     "e-usr",
@@ -1309,14 +1327,18 @@
    "links": [
     {
      "from": "e-page",
+     "to": "e-exe"
+    },
+    {
+     "from": "e-exe",
      "to": "e-sch"
     },
     {
-     "from": "e-sch",
+     "from": "e-exe",
      "to": "e-ru"
     },
     {
-     "from": "e-ru",
+     "from": "e-exe",
      "to": "e-ro"
     },
     {
@@ -1330,6 +1352,10 @@
    ],
    "hud": [
     {
+     "label": "page demande",
+     "value": "name, orders"
+    },
+    {
      "label": "services appelés",
      "value": 0
     }
@@ -1340,11 +1366,19 @@
      "ms": 800
     },
     {
+     "do": "send",
+     "path": [
+      "e-page",
+      "e-exe"
+     ],
+     "label": "name, orders"
+    },
+    {
      "do": "scene",
      "set": [
       {
-       "id": "e-page",
-       "label": "name, orders"
+       "id": "e-exe",
+       "label": "vérifie"
       }
      ],
      "say": "Le serveur vérifie d'abord dans le **schéma** que les champs demandés existent."
@@ -1356,14 +1390,19 @@
     {
      "do": "send",
      "path": [
-      "e-page",
+      "e-exe",
       "e-sch"
      ],
-     "label": "requête"
+     "label": "name, orders ?",
+     "reply": "ils existent"
     },
     {
      "do": "scene",
      "set": [
+      {
+       "id": "e-exe",
+       "label": "appelle user"
+      },
       {
        "id": "e-ru",
        "label": "/users/123"
@@ -1375,7 +1414,7 @@
        "value": 1
       }
      ],
-     "say": "Le **resolver** `user` va chercher Bob…"
+     "say": "Il appelle le **resolver** `user`, qui va chercher Bob et **le lui rend**."
     },
     {
      "do": "wait",
@@ -1384,15 +1423,20 @@
     {
      "do": "send",
      "path": [
-      "e-sch",
+      "e-exe",
       "e-ru",
       "e-usr"
      ],
-     "label": "user"
+     "label": "user 123",
+     "reply": "Bob"
     },
     {
      "do": "scene",
      "set": [
+      {
+       "id": "e-exe",
+       "label": "appelle orders"
+      },
       {
        "id": "e-ro",
        "label": "/users/123/orders"
@@ -1404,7 +1448,7 @@
        "value": 2
       }
      ],
-     "say": "…et le **resolver** `orders` reçoit Bob, puis va chercher ses commandes."
+     "say": "Il appelle ensuite le **resolver** `orders`, **en lui donnant Bob**."
     },
     {
      "do": "wait",
@@ -1413,11 +1457,12 @@
     {
      "do": "send",
      "path": [
-      "e-ru",
+      "e-exe",
       "e-ro",
       "e-ord"
      ],
-     "label": "Bob, puis orders"
+     "label": "Bob",
+     "reply": "2 commandes"
     },
     {
      "do": "wait",
@@ -1427,8 +1472,52 @@
      "do": "scene",
      "set": [
       {
-       "id": "e-page",
-       "label": "name"
+       "id": "e-exe",
+       "label": null
+      },
+      {
+       "id": "e-ru",
+       "label": null
+      },
+      {
+       "id": "e-ro",
+       "label": null
+      }
+     ],
+     "hud": [
+      {
+       "label": "page demande",
+       "value": "name"
+      },
+      {
+       "label": "services appelés",
+       "value": 0
+      }
+     ],
+     "say": "Une autre page ne demande que **le nom**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-page",
+      "e-exe"
+     ],
+     "label": "name"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-exe",
+       "label": "appelle user"
+      },
+      {
+       "id": "e-ru",
+       "label": "/users/123"
       },
       {
        "id": "e-ro",
@@ -1445,7 +1534,7 @@
        "value": 1
       }
      ],
-     "say": "Une page qui ne demande que le nom n'appelle **pas** le service commandes."
+     "say": "Le serveur n'appelle que `user` : le service commandes n'est **pas** appelé."
     },
     {
      "do": "wait",
@@ -1454,12 +1543,12 @@
     {
      "do": "send",
      "path": [
-      "e-page",
-      "e-sch",
+      "e-exe",
       "e-ru",
       "e-usr"
      ],
-     "label": "name"
+     "label": "user 123",
+     "reply": "Bob"
     },
     {
      "do": "wait",
