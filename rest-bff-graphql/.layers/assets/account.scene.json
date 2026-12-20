@@ -585,7 +585,7 @@
     1
    ],
    "tone": "v",
-   "title": "page « Mon compte »"
+   "title": "page « Mon compte » v1"
   },
   {
    "id": "f-c1",
@@ -616,7 +616,7 @@
     1
    ],
    "tone": "b",
-   "title": "BFF du site",
+   "title": "BFF du site v1",
    "sub": "envoie product, price",
    "detail": "Son code choisit les champs qu'il envoie."
   },
@@ -649,7 +649,7 @@
     1
    ],
    "tone": "v",
-   "title": "page « Mon compte »",
+   "title": "page « Mon compte » v1",
    "sub": "demande product, price"
   },
   {
@@ -681,7 +681,7 @@
     1
    ],
    "tone": "b",
-   "title": "serveur GraphQL",
+   "title": "serveur GraphQL v1",
    "sub": "schéma avec status",
    "detail": "Son **schéma** contient déjà le champ `status`."
   },
@@ -1633,6 +1633,10 @@
    ],
    "hud": [
     {
+     "label": "page voulue",
+     "value": "v1"
+    },
+    {
      "label": "avec BFF",
      "value": "0 modifié"
     },
@@ -1656,6 +1660,13 @@
       {
        "id": "g-c1",
        "title": "Clavier · 100 € · statut ?"
+      }
+     ],
+     "hud": [
+      {
+       "label": "page voulue",
+       "value": "v2 : + statut",
+       "tone": "r"
       }
      ],
      "say": "La boutique veut afficher le **statut** de chaque commande."

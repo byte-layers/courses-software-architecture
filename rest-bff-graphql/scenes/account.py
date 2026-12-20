@@ -186,26 +186,27 @@ step_e = {
 # ---------- 6. la page change : un champ de plus, deux rangées (BFF en haut, GraphQL en bas)
 def rangee(p, y, server, sub, page_sub, detail):
     return [
-        ent(f"{p}-page", (-11, y), (10, 6), "v", "page « Mon compte »", kind="layer", sub=page_sub),
+        ent(f"{p}-page", (-11, y), (10, 6), "v", "page « Mon compte » v1", kind="layer", sub=page_sub),
         ent(f"{p}-c1", (0, 1.1), (8.6, 2.4), "y", "Clavier · 100 €", **{"in": f"{p}-page"}),
         ent(f"{p}-srv", (1, y), (9, 3.6), "b", server, sub=sub, detail=detail),
         ent(f"{p}-ord", (12, y), (8, 2.8), "y", "service commandes", sub="product, price, status"),
     ]
 
 
-f = rangee("f", -3.8, "BFF du site", "envoie product, price", None, "Son code choisit les champs qu'il envoie.") \
-    + rangee("g", 3.8, "serveur GraphQL", "schéma avec status", "demande product, price", "Son **schéma** contient déjà le champ `status`.")
+f = rangee("f", -3.8, "BFF du site v1", "envoie product, price", None, "Son code choisit les champs qu'il envoie.") \
+    + rangee("g", 3.8, "serveur GraphQL v1", "schéma avec status", "demande product, price", "Son **schéma** contient déjà le champ `status`.")
 V2 = lambda id, title, **kw: {"id": id, "tone": "r", "title": title, **kw}
 LIVREE = lambda p: {"id": f"{p}-c1", "title": "Clavier · 100 € · livrée"}
 step_f = {
     "id": "change", "label": "La page change", "title": "La page change : qui doit modifier quoi ?",
     "body": ["En haut avec un BFF, en bas avec GraphQL."],
     "show": ids(f), "links": [L("f-page", "f-srv"), L("f-srv", "f-ord"), L("g-page", "g-srv"), L("g-srv", "g-ord")],
-    "hud": [{"label": "avec BFF", "value": "0 modifié"}, {"label": "avec GraphQL", "value": "0 modifié"}],
+    "hud": [{"label": "page voulue", "value": "v1"}, {"label": "avec BFF", "value": "0 modifié"}, {"label": "avec GraphQL", "value": "0 modifié"}],
     "script": [
         wait(900),
         scene(say="La boutique veut afficher le **statut** de chaque commande.",
-              set=[{"id": "f-c1", "title": "Clavier · 100 € · statut ?"}, {"id": "g-c1", "title": "Clavier · 100 € · statut ?"}]),
+              set=[{"id": "f-c1", "title": "Clavier · 100 € · statut ?"}, {"id": "g-c1", "title": "Clavier · 100 € · statut ?"}],
+              hud=[hud("page voulue", "v2 : + statut", "r")]),
         wait(1500),
         scene(say="Avec le BFF, on modifie la page : **version 2**…", set=[V2("f-page", "page « Mon compte » v2")], hud=[hud("avec BFF", "1 modifié", "r")]),
         wait(1300),
