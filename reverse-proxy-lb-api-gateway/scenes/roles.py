@@ -4,7 +4,7 @@ Exemple propre au bit : une librairie en ligne, son site, son API (livres et pri
 appellent l'API. Lecture de gauche (ceux qui appellent) à droite (les programmes de la librairie).
 
 Une couleur = un sens (légende) : appelant `n`, programme de la librairie `g`, reverse proxy `y`,
-load balancer `b`, API gateway `v` ; rose `r` = refusé, débordé ou en panne.
+load balancer `b`, API gateway `v` ; une copie de l'API = un bloc `g` (trois blocs pour trois copies) ; rose `r` = refusé, débordé ou en panne.
 Kit plan : x vers la droite, y vers le bas, unités de 28 px.
 """
 import sys
@@ -111,34 +111,44 @@ step_c = {
     ],
 }
 
-# ---------- 4. API gateway
+# ---------- 4. API gateway : elle décide si l'appel passe ; le load balancer choisit ensuite une copie
 d = [
-    ent("d-cmp", (-13, -3.5), (7.6, 2.8), "n", "comparateur de prix", detail="Un **partenaire** : son programme appelle l'API de la librairie."),
-    ent("d-inc", (-13, 3.5), (7.6, 2.8), "n", "programme inconnu"),
-    ent("d-gw", (-1, 0), (7.6, 4.2), "v", "API gateway", detail="L'**API gateway** vérifie la clé et le quota de chaque appel."),
-    ent("d-api", (11, 0), S, "g", "API", sub="3 copies"),
+    ent("d-cmp", (-17.5, -3.5), (7.6, 2.8), "n", "comparateur de prix", detail="Un **partenaire** : son programme appelle l'API de la librairie."),
+    ent("d-inc", (-17.5, 3.5), (7.6, 2.8), "n", "programme inconnu"),
+    ent("d-gw", (-7.5, 0), (7, 4.2), "v", "API gateway", detail="L'**API gateway** vérifie la clé et le quota de chaque appel."),
+    ent("d-lb", (2.5, 0), (7, 4.2), "b", "load balancer", detail="Le **load balancer** choisit une copie pour chaque appel accepté."),
+    ent("d-1", (12.5, -5), S, "g", "API", detail="Trois **copies identiques** de l'API."),
+    ent("d-2", (12.5, 0), S, "g", "API"),
+    ent("d-3", (12.5, 5), S, "g", "API"),
 ]
 step_d = {
     "id": "api-gateway", "label": "API gateway", "title": "L'API gateway : des règles sur les appels d'API",
     "body": ["Des programmes partenaires appellent l'API de la librairie."],
-    "show": [e["id"] for e in d], "links": [L("d-cmp", "d-gw"), L("d-inc", "d-gw"), L("d-gw", "d-api")],
-    "hud": [{"label": "quota utilisé", "value": "98 / 100"}],
+    "show": [e["id"] for e in d],
+    "links": [L("d-cmp", "d-gw"), L("d-inc", "d-gw"), L("d-gw", "d-lb"), L("d-lb", "d-1"), L("d-lb", "d-2"), L("d-lb", "d-3")],
+    "hud": [{"label": "copies API", "value": 3}, {"label": "quota", "value": "98 / 100"},
+            {"label": "reçus par l'API", "value": 0}],
     "script": [
         wait(800),
         scene(say="Le comparateur de prix joint **sa clé** : la gateway le reconnaît et compte son appel.",
               set=[{"id": "d-cmp", "label": "avec sa clé"}]),
-        send(["d-cmp", "d-gw", "d-api"], label="prix d'un livre"),
-        scene(hud=[hud("quota utilisé", "99 / 100")]),
+        send(["d-cmp", "d-gw"], label="prix d'un livre"),
+        scene(hud=[hud("quota", "99 / 100")]),
+        send(["d-gw", "d-lb", "d-1"], label="prix d'un livre"),
+        scene(hud=[hud("reçus par l'API", 1)]),
         wait(700),
         send(["d-inc", "d-gw"], label="sans clé"),
-        scene(say="Un programme sans clé est refusé : **401**. L'API n'est pas appelée.", set=[{"id": "d-inc", "tone": "r", "label": "refusé : 401"}]),
+        scene(say="Un programme sans clé est refusé : **401**. L'API ne reçoit rien.", set=[{"id": "d-inc", "tone": "r", "label": "refusé : 401"}]),
         wait(900),
         scene(say="Le comparateur utilise son dernier appel autorisé, le **100e**.", set=[{"id": "d-cmp", "label": "100e appel"}]),
-        send(["d-cmp", "d-gw", "d-api"], label="prix d'un livre"),
-        scene(hud=[hud("quota utilisé", "100 / 100", "r")]),
+        send(["d-cmp", "d-gw"], label="prix d'un livre"),
+        scene(hud=[hud("quota", "100 / 100", "r")]),
+        send(["d-gw", "d-lb", "d-2"], label="prix d'un livre"),
+        scene(hud=[hud("reçus par l'API", 2)]),
         wait(500),
         send(["d-cmp", "d-gw"], label="prix d'un livre"),
-        scene(say="Au 101e appel, il dépasse son **quota** : la gateway répond **429**.", set=[{"id": "d-cmp", "tone": "r", "label": "refusé : 429"}]),
+        scene(say="Au 101e appel, il dépasse son **quota** : la gateway répond **429**, et l'API ne reçoit rien.",
+              set=[{"id": "d-cmp", "tone": "r", "label": "refusé : 429"}]),
         wait(3000),
     ],
 }
@@ -163,7 +173,7 @@ step_e = {
     "body": ["Un seul logiciel peut remplir plusieurs rôles."],
     "show": ["e-cli", "e-box", "e-rp", "e-gw", "e-lb", "e-api"],
     "links": [L("e-cli", "e-box"), L("e-box", "e-api")],
-    "hud": [{"label": "programmes", "value": 1}, {"label": "rôles tenus", "value": "3"}],
+    "hud": [{"label": "programmes", "value": 1}, {"label": "décide", "value": "où, laquelle, si"}],
     "script": [
         wait(800),
         scene(say="**Kong** tient les trois rôles, dans un seul programme.",
@@ -172,7 +182,7 @@ step_e = {
         wait(1200),
         scene(say="**nginx** en tient deux. Côté API gateway, il limite le nombre de requêtes, mais la vérification des clés est à configurer soi-même.",
               set=[{"id": "e-box", "title": "nginx"}, {"id": "e-gw", "label": "en partie"}],
-              hud=[hud("rôles tenus", "2 et une partie")]),
+              hud=[hud("décide", "où, laquelle, si partiel")]),
         send(["e-cli", "e-box", "e-api"], label="requête"),
         wait(3000),
     ],

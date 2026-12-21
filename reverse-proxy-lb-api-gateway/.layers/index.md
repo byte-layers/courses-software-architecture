@@ -74,7 +74,7 @@ Chaque partenaire reçoit une **clé**, qu'il joint à ses requêtes, et un **qu
 
 ## Trois rôles, pas forcément trois machines
 
-Reverse proxy, load balancer et API gateway sont des **rôles**, pas des machines. Un même logiciel, comme nginx ou Kong, remplit souvent plusieurs de ces rôles.
+Reverse proxy, load balancer et API gateway sont des **rôles**, pas des machines. Un même logiciel, comme nginx ou Kong, remplit souvent plusieurs de ces rôles. Pour reconnaître un rôle, regardez ce qu'il **décide** pour chaque requête : **où** l'envoyer, vers **quelle** copie, ou **si** elle passe.
 
 ```scene
 lesson: assets/roles.scene.json
@@ -88,6 +88,8 @@ Ce tableau compare quatre logiciels répandus : nginx, HAProxy, Traefik et Kong.
 | **nginx**, **HAProxy** | oui | oui | en partie : limite le débit (requêtes par seconde ou par minute), mais la vérification des clés est à configurer soi-même |
 | **Traefik** | oui | oui | en partie : limite le débit ; les clés se vérifient avec une extension, un programme à soi, ou l'édition commerciale de Traefik |
 | **Kong** | oui | oui | oui, c'est son rôle principal ; vérifiez ce que couvre la version gratuite |
+
+La répartition peut donc se faire ailleurs que dans un load balancer à part : dans la gateway ou le reverse proxy, ou en demandant l'adresse d'une copie à un **annuaire de services** (*service registry*), qui tient la liste des copies en marche.
 
 On peut donc commencer avec un seul programme, et n'en ajouter un second que le jour où un rôle manque.
 
@@ -166,10 +168,10 @@ questions:
 
 ## Récap
 
-- Le **reverse proxy** reçoit les requêtes à la place des serveurs, déchiffre le HTTPS et aiguille vers le bon programme.
-- Le **load balancer** (répartiteur de charge) distribue les requêtes entre des copies identiques, et laisse de côté celle qui ne répond plus.
-- L'**API gateway** (passerelle d'API) contrôle les appels : qui appelle, avec quelle clé, dans quel quota.
-- Ce sont des **rôles** : un même outil peut en tenir plusieurs, et on n'ajoute que ceux dont on a besoin.
+- Le **reverse proxy** décide **où** va la requête : il la reçoit à la place des serveurs, déchiffre le HTTPS et l'aiguille vers le bon programme.
+- Le **load balancer** (répartiteur de charge) décide **laquelle** des copies identiques répond, et laisse de côté celle qui ne répond plus.
+- L'**API gateway** (passerelle d'API) décide **si** l'appel passe : qui appelle, avec quelle clé, dans quel quota.
+- Ce sont des **rôles**, qu'on reconnaît à ce qu'ils décident : un même outil peut en tenir plusieurs, et on n'ajoute que ceux dont on a besoin.
 
 > 📖 [Répartition de charge HTTP (nginx, en anglais)](https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/) · [Middlewares de Traefik (en anglais)](https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/overview/) · [Clés d'API avec Kong (en anglais)](https://developer.konghq.com/plugins/key-auth/) · [Le code 429 (MDN)](https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status/429)
 

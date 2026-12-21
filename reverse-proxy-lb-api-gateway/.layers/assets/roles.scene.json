@@ -216,7 +216,7 @@
    "id": "d-cmp",
    "kind": "node",
    "at": [
-    -13,
+    -17.5,
     -3.5
    ],
    "size": [
@@ -232,7 +232,7 @@
    "id": "d-inc",
    "kind": "node",
    "at": [
-    -13,
+    -17.5,
     3.5
    ],
    "size": [
@@ -247,11 +247,11 @@
    "id": "d-gw",
    "kind": "node",
    "at": [
-    -1,
+    -7.5,
     0
    ],
    "size": [
-    7.6,
+    7,
     4.2,
     1
    ],
@@ -260,11 +260,27 @@
    "detail": "L'**API gateway** vérifie la clé et le quota de chaque appel."
   },
   {
-   "id": "d-api",
+   "id": "d-lb",
    "kind": "node",
    "at": [
-    11,
+    2.5,
     0
+   ],
+   "size": [
+    7,
+    4.2,
+    1
+   ],
+   "tone": "b",
+   "title": "load balancer",
+   "detail": "Le **load balancer** choisit une copie pour chaque appel accepté."
+  },
+  {
+   "id": "d-1",
+   "kind": "node",
+   "at": [
+    12.5,
+    -5
    ],
    "size": [
     6.8,
@@ -273,7 +289,37 @@
    ],
    "tone": "g",
    "title": "API",
-   "sub": "3 copies"
+   "detail": "Trois **copies identiques** de l'API."
+  },
+  {
+   "id": "d-2",
+   "kind": "node",
+   "at": [
+    12.5,
+    0
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "API"
+  },
+  {
+   "id": "d-3",
+   "kind": "node",
+   "at": [
+    12.5,
+    5
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "API"
   },
   {
    "id": "e-cli",
@@ -813,7 +859,10 @@
     "d-cmp",
     "d-inc",
     "d-gw",
-    "d-api"
+    "d-lb",
+    "d-1",
+    "d-2",
+    "d-3"
    ],
    "links": [
     {
@@ -826,13 +875,33 @@
     },
     {
      "from": "d-gw",
-     "to": "d-api"
+     "to": "d-lb"
+    },
+    {
+     "from": "d-lb",
+     "to": "d-1"
+    },
+    {
+     "from": "d-lb",
+     "to": "d-2"
+    },
+    {
+     "from": "d-lb",
+     "to": "d-3"
     }
    ],
    "hud": [
     {
-     "label": "quota utilisé",
+     "label": "copies API",
+     "value": 3
+    },
+    {
+     "label": "quota",
      "value": "98 / 100"
+    },
+    {
+     "label": "reçus par l'API",
+     "value": 0
     }
    ],
    "script": [
@@ -858,8 +927,7 @@
      "do": "send",
      "path": [
       "d-cmp",
-      "d-gw",
-      "d-api"
+      "d-gw"
      ],
      "label": "prix d'un livre"
     },
@@ -867,8 +935,26 @@
      "do": "scene",
      "hud": [
       {
-       "label": "quota utilisé",
+       "label": "quota",
        "value": "99 / 100"
+      }
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-gw",
+      "d-lb",
+      "d-1"
+     ],
+     "label": "prix d'un livre"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "reçus par l'API",
+       "value": 1
       }
      ]
     },
@@ -893,7 +979,7 @@
        "label": "refusé : 401"
       }
      ],
-     "say": "Un programme sans clé est refusé : **401**. L'API n'est pas appelée."
+     "say": "Un programme sans clé est refusé : **401**. L'API ne reçoit rien."
     },
     {
      "do": "wait",
@@ -917,8 +1003,7 @@
      "do": "send",
      "path": [
       "d-cmp",
-      "d-gw",
-      "d-api"
+      "d-gw"
      ],
      "label": "prix d'un livre"
     },
@@ -926,9 +1011,27 @@
      "do": "scene",
      "hud": [
       {
-       "label": "quota utilisé",
+       "label": "quota",
        "value": "100 / 100",
        "tone": "r"
+      }
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-gw",
+      "d-lb",
+      "d-2"
+     ],
+     "label": "prix d'un livre"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "reçus par l'API",
+       "value": 2
       }
      ]
     },
@@ -953,7 +1056,7 @@
        "label": "refusé : 429"
       }
      ],
-     "say": "Au 101e appel, il dépasse son **quota** : la gateway répond **429**."
+     "say": "Au 101e appel, il dépasse son **quota** : la gateway répond **429**, et l'API ne reçoit rien."
     },
     {
      "do": "wait",
@@ -992,8 +1095,8 @@
      "value": 1
     },
     {
-     "label": "rôles tenus",
-     "value": "3"
+     "label": "décide",
+     "value": "où, laquelle, si"
     }
    ],
    "script": [
@@ -1050,8 +1153,8 @@
      ],
      "hud": [
       {
-       "label": "rôles tenus",
-       "value": "2 et une partie"
+       "label": "décide",
+       "value": "où, laquelle, si partiel"
       }
      ],
      "say": "**nginx** en tient deux. Côté API gateway, il limite le nombre de requêtes, mais la vérification des clés est à configurer soi-même."
