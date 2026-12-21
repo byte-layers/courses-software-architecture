@@ -1637,11 +1637,11 @@
      "value": "v1"
     },
     {
-     "label": "avec BFF",
+     "label": "BFF",
      "value": "0 modifié"
     },
     {
-     "label": "avec GraphQL",
+     "label": "serveur GraphQL",
      "value": "0 modifié"
     }
    ],
@@ -1669,7 +1669,7 @@
        "tone": "r"
       }
      ],
-     "say": "La boutique veut afficher le **statut** de chaque commande."
+     "say": "La boutique veut afficher le **statut** de chaque commande : le service commandes l'a **déjà**."
     },
     {
      "do": "wait",
@@ -1682,13 +1682,6 @@
        "id": "f-page",
        "tone": "r",
        "title": "page « Mon compte » v2"
-      }
-     ],
-     "hud": [
-      {
-       "label": "avec BFF",
-       "value": "1 modifié",
-       "tone": "r"
       }
      ],
      "say": "Avec le BFF, on modifie la page : **version 2**…"
@@ -1709,12 +1702,12 @@
      ],
      "hud": [
       {
-       "label": "avec BFF",
-       "value": "2 modifiés",
+       "label": "BFF",
+       "value": "1 modifié",
        "tone": "r"
       }
      ],
-     "say": "…et aussi **le BFF**, qui n'envoyait pas le statut : version 2."
+     "say": "…et **côté serveur**, le BFF, qui n'envoyait pas le statut : version 2."
     },
     {
      "do": "wait",
@@ -1738,7 +1731,7 @@
        "title": "Clavier · 100 € · livrée"
       }
      ],
-     "say": "Le statut s'affiche, après **deux modifications**."
+     "say": "Le statut s'affiche, après **une modification du serveur**."
     },
     {
      "do": "wait",
@@ -1752,13 +1745,6 @@
        "tone": "r",
        "title": "page « Mon compte » v2",
        "sub": "demande product, price, status"
-      }
-     ],
-     "hud": [
-      {
-       "label": "avec GraphQL",
-       "value": "1 modifié",
-       "tone": "r"
       }
      ],
      "say": "Avec GraphQL, on modifie la page : elle demande `status` **en plus**."
@@ -1800,7 +1786,14 @@
        "title": "Clavier · 100 € · livrée"
       }
      ],
-     "say": "Le statut s'affiche, et le **serveur GraphQL n'a pas changé** : `status` était déjà dans son schéma."
+     "hud": [
+      {
+       "label": "serveur GraphQL",
+       "value": "0 modifié",
+       "tone": "b"
+      }
+     ],
+     "say": "Le statut s'affiche, et **côté serveur, rien ne change** : `status` était déjà dans le schéma."
     },
     {
      "do": "wait",

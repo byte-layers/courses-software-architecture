@@ -152,7 +152,7 @@ lesson: assets/account.scene.json
 step: change
 ```
 
-Avec le **BFF**, on modifie deux programmes : la page, qui affiche le statut, et le BFF, qui ne l'envoyait pas. Avec **GraphQL**, on ne modifie que la page : elle ajoute `status` à sa requête et l'affiche. Le serveur GraphQL ne change pas, car `status` est déjà dans son schéma. La ligne modifiée dans la requête :
+Dans les deux cas, la page change : elle affiche le statut. La différence est **côté serveur**. Avec le **BFF**, il faut le modifier, car il n'envoyait pas le statut. Avec **GraphQL**, rien ne change, car `status` est déjà dans le schéma : la page l'ajoute seulement à sa requête.
 
 ```graphql
 orders { product price status }
