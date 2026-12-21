@@ -48,7 +48,7 @@ lesson: assets/roles.scene.json
 step: reverse-proxy
 ```
 
-Le reverse proxy déchiffre les requêtes HTTPS, puis envoie chacune au **bon programme** d'après le chemin demandé : `/api/livres` va à l'API, `/accueil` va au site. On règle ensuite le site et l'API pour qu'ils n'acceptent que ses requêtes : depuis Internet, on ne voit que lui. Il n'y a plus qu'un certificat à renouveler, et si l'API change de machine, le navigateur continue d'appeler la même adresse.
+Le reverse proxy déchiffre les requêtes HTTPS, puis envoie chacune au **bon programme** d'après le chemin demandé : `/api/livres` va à l'API, `/accueil` va au site. On règle ensuite le site et l'API pour qu'ils n'acceptent que ses requêtes : depuis Internet, on ne voit que lui. Les certificats sont tous chez lui, un par nom de domaine s'il en sert plusieurs : le site et l'API n'en gèrent plus. Et si l'API change de machine, le navigateur continue d'appeler la même adresse.
 
 ## Le load balancer : répartir entre des copies
 

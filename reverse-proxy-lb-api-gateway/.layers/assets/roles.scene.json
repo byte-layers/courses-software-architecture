@@ -400,8 +400,8 @@
    ],
    "hud": [
     {
-     "label": "certificats",
-     "value": 2
+     "label": "certificats chez",
+     "value": "site, API"
     }
    ],
    "script": [
@@ -491,8 +491,8 @@
    ],
    "hud": [
     {
-     "label": "certificats",
-     "value": 2
+     "label": "certificats chez",
+     "value": "site, API"
     }
    ],
    "script": [
@@ -531,8 +531,8 @@
      ],
      "hud": [
       {
-       "label": "certificats",
-       "value": 1
+       "label": "certificats chez",
+       "value": "reverse proxy"
       }
      ],
      "say": "Le **reverse proxy** se place devant : c'est la seule adresse visible depuis Internet."
@@ -546,10 +546,10 @@
      "set": [
       {
        "id": "b-rp",
-       "label": "1 certificat"
+       "label": "certificats"
       }
      ],
-     "say": "Il **déchiffre le HTTPS** : un seul certificat à renouveler."
+     "say": "Il **déchiffre le HTTPS** : les certificats sont **tous chez lui**."
     },
     {
      "do": "wait",
