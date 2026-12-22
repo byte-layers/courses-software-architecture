@@ -48,7 +48,7 @@ lesson: assets/roles.scene.json
 step: reverse-proxy
 ```
 
-Le reverse proxy déchiffre les requêtes HTTPS, puis envoie chacune au **bon programme** d'après le chemin demandé : `/api/livres` va à l'API, `/accueil` va au site. On règle ensuite le site et l'API pour qu'ils n'acceptent que ses requêtes : depuis Internet, on ne voit que lui. Les certificats sont tous chez lui, un par nom de domaine s'il en sert plusieurs : le site et l'API n'en gèrent plus. Et si l'API change de machine, le navigateur continue d'appeler la même adresse.
+Le reverse proxy déchiffre les requêtes HTTPS, puis envoie chacune au **bon programme** d'après le chemin demandé : `/api/livres` va à l'API, `/accueil` va au site. On règle ensuite le site et l'API pour qu'ils n'acceptent que ses requêtes : depuis Internet, on ne voit que lui. Les certificats sont tous chez lui, qu'il serve un nom de domaine ou plusieurs : le site et l'API n'en gèrent plus. Et si l'API change de machine, le navigateur continue d'appeler la même adresse.
 
 ## Le load balancer : répartir entre des copies
 
@@ -85,11 +85,11 @@ Ce tableau compare quatre logiciels répandus : nginx, HAProxy, Traefik et Kong.
 
 | Logiciel | Reverse proxy | Load balancer | API gateway |
 |---|---|---|---|
-| **nginx**, **HAProxy** | oui | oui | en partie : limite le débit (requêtes par seconde ou par minute), mais la vérification des clés est à configurer soi-même |
+| **nginx**, **HAProxy** | oui | oui | en partie : limite le débit (nombre de requêtes sur une durée), mais la vérification des clés est à configurer soi-même |
 | **Traefik** | oui | oui | en partie : limite le débit ; les clés se vérifient avec une extension, un programme à soi, ou l'édition commerciale de Traefik |
 | **Kong** | oui | oui | oui, c'est son rôle principal ; vérifiez ce que couvre la version gratuite |
 
-La répartition peut donc se faire ailleurs que dans un load balancer à part : dans la gateway ou le reverse proxy, ou en demandant l'adresse d'une copie à un **annuaire de services** (*service registry*), qui tient la liste des copies en marche.
+La répartition peut aussi se faire dans la gateway ou le reverse proxy. Ou bien le programme appelant choisit lui-même une copie, dans la liste que tient un **annuaire de services** (*service registry*).
 
 On peut donc commencer avec un seul programme, et n'en ajouter un second que le jour où un rôle manque.
 

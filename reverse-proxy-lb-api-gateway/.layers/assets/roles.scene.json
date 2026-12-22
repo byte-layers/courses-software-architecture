@@ -575,12 +575,6 @@
        "to": "b-api"
       }
      ],
-     "hud": [
-      {
-       "label": "certificats chez",
-       "value": "reverse proxy"
-      }
-     ],
      "say": "Le **reverse proxy** se place devant : c'est la seule adresse visible depuis Internet."
     },
     {
@@ -593,6 +587,12 @@
       {
        "id": "b-rp",
        "label": "certificats"
+      }
+     ],
+     "hud": [
+      {
+       "label": "certificats chez",
+       "value": "reverse proxy"
       }
      ],
      "say": "Il **déchiffre le HTTPS** : les certificats sont **tous chez lui**."
@@ -900,8 +900,8 @@
      "value": "98 / 100"
     },
     {
-     "label": "reçus par l'API",
-     "value": 0
+     "label": "dernier appel",
+     "value": "—"
     }
    ],
    "script": [
@@ -953,14 +953,29 @@
      "do": "scene",
      "hud": [
       {
-       "label": "reçus par l'API",
-       "value": 1
+       "label": "dernier appel",
+       "value": "accepté",
+       "tone": "n"
       }
      ]
     },
     {
      "do": "wait",
-     "ms": 700
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-inc",
+       "label": "sans clé"
+      }
+     ],
+     "say": "Un programme inconnu appelle **sans clé**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
     },
     {
      "do": "send",
@@ -979,11 +994,18 @@
        "label": "refusé : 401"
       }
      ],
-     "say": "Un programme sans clé est refusé : **401**. L'API ne reçoit rien."
+     "hud": [
+      {
+       "label": "dernier appel",
+       "value": "refusé : 401",
+       "tone": "r"
+      }
+     ],
+     "say": "La gateway le refuse : **401**. L'API ne reçoit rien."
     },
     {
      "do": "wait",
-     "ms": 900
+     "ms": 1300
     },
     {
      "do": "scene",
@@ -1030,10 +1052,25 @@
      "do": "scene",
      "hud": [
       {
-       "label": "reçus par l'API",
-       "value": 2
+       "label": "dernier appel",
+       "value": "accepté",
+       "tone": "n"
       }
      ]
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-cmp",
+       "label": "101e appel"
+      }
+     ],
+     "say": "Il appelle une **101e** fois."
     },
     {
      "do": "wait",
@@ -1056,7 +1093,14 @@
        "label": "refusé : 429"
       }
      ],
-     "say": "Au 101e appel, il dépasse son **quota** : la gateway répond **429**, et l'API ne reçoit rien."
+     "hud": [
+      {
+       "label": "dernier appel",
+       "value": "refusé : 429",
+       "tone": "r"
+      }
+     ],
+     "say": "Son **quota** est dépassé : la gateway répond **429**, et l'API ne reçoit rien."
     },
     {
      "do": "wait",
@@ -1091,12 +1135,12 @@
    ],
    "hud": [
     {
-     "label": "programmes",
-     "value": 1
+     "label": "programme",
+     "value": "Kong"
     },
     {
-     "label": "décide",
-     "value": "où, laquelle, si"
+     "label": "rôles tenus",
+     "value": "3"
     }
    ],
    "script": [
@@ -1153,11 +1197,15 @@
      ],
      "hud": [
       {
-       "label": "décide",
-       "value": "où, laquelle, si partiel"
+       "label": "programme",
+       "value": "nginx"
+      },
+      {
+       "label": "rôles tenus",
+       "value": "2 et une partie"
       }
      ],
-     "say": "**nginx** en tient deux. Côté API gateway, il limite le nombre de requêtes, mais la vérification des clés est à configurer soi-même."
+     "say": "**nginx** en tient deux. Côté API gateway, il limite le débit ; les clés restent à configurer."
     },
     {
      "do": "wait",

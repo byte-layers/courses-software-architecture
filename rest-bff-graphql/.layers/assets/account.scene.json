@@ -507,7 +507,7 @@
    "tone": "b",
    "title": "exécution",
    "sub": "appelle les resolvers",
-   "detail": "La partie du serveur qui suit la requête : elle appelle les resolvers un par un et garde leurs résultats."
+   "detail": "La partie du serveur qui suit la requête : elle appelle les resolvers des champs demandés et garde leurs résultats."
   },
   {
    "id": "e-ru",
@@ -963,7 +963,7 @@
      "set": [
       {
        "id": "c-bff",
-       "label": "2 appels"
+       "label": "appel 1 sur 2"
       }
      ],
      "say": "C'est le **BFF** qui appelle le service utilisateurs et le service commandes."
@@ -1000,6 +1000,20 @@
     {
      "do": "wait",
      "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-bff",
+       "label": "appel 2 sur 2"
+      }
+     ],
+     "say": "Le BFF demande ensuite **les commandes**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
     },
     {
      "do": "send",
@@ -1184,7 +1198,7 @@
      "set": [
       {
        "id": "d-gql",
-       "label": "2 appels"
+       "label": "appel 1 sur 2"
       }
      ],
      "say": "Le serveur GraphQL interroge le service utilisateurs et le service commandes."
@@ -1221,6 +1235,20 @@
     {
      "do": "wait",
      "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-gql",
+       "label": "appel 2 sur 2"
+      }
+     ],
+     "say": "Le serveur demande ensuite **les commandes**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
     },
     {
      "do": "send",

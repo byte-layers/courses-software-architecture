@@ -78,7 +78,7 @@ lesson: assets/account.scene.json
 step: bff
 ```
 
-La page fait **une seule requête**. Le BFF appelle le service utilisateurs et le service commandes, qui envoient aussi des champs inutiles pour cette page, comme l'adresse ou le statut. Sur les huit champs reçus, il en **garde trois** et **assemble** la réponse :
+La page fait **une seule requête**. Le BFF appelle le service utilisateurs et le service commandes, qui envoient aussi des champs inutiles pour cette page, comme l'adresse ou le statut. Sur huit champs différents (quatre par utilisateur, quatre par commande), il en **garde trois** et **assemble** la réponse :
 
 ```text
 GET /account/123
@@ -117,7 +117,7 @@ La réponse a **la même forme que la requête**, avec ces champs et rien d'autr
 
 ## Derrière la requête GraphQL : un schéma et des resolvers
 
-Avec GraphQL, on ne crée pas un endpoint pour chaque page du site. Mais l'équipe du serveur doit écrire ce qu'on peut lui demander, et comment il trouve les données.
+Avec GraphQL, on ne crée pas un endpoint pour chaque page du site. Mais l'équipe du serveur doit écrire ce qu'on peut demander au serveur, et comment le serveur trouve les données.
 
 ```scene
 lesson: assets/account.scene.json
@@ -145,7 +145,7 @@ Le nom, le produit ou le prix n'ont pas de resolver écrit : le serveur les lit 
 
 ## La page change : qui doit modifier quoi ?
 
-La boutique veut afficher le **statut** de chaque commande, « livrée » ou « expédiée », sur la page « Mon compte ». Le service commandes l'envoie déjà, mais avec un BFF ou GraphQL, la page ne le reçoit pas encore.
+La boutique veut afficher le **statut** de chaque commande, « livrée » ou « expédiée », sur la page « Mon compte ». Le service commandes l'envoie déjà. En REST, la page le reçoit donc ; avec un BFF ou GraphQL, pas encore.
 
 ```scene
 lesson: assets/account.scene.json
