@@ -1,0 +1,1230 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "reverse-proxy-lb-api-gateway",
+ "title": "Reverse proxy, load balancer, API gateway",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "n",
+   "label": "appelant"
+  },
+  {
+   "tone": "g",
+   "label": "site, API"
+  },
+  {
+   "tone": "r",
+   "label": "problème, refus"
+  }
+ ],
+ "entities": [
+  {
+   "id": "a-nav",
+   "kind": "node",
+   "at": [
+    -9,
+    0
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "n",
+   "title": "navigateur",
+   "detail": "Le **navigateur** d'une lectrice, n'importe où sur Internet."
+  },
+  {
+   "id": "a-site",
+   "kind": "node",
+   "at": [
+    8,
+    -3.5
+   ],
+   "size": [
+    8.4,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "site",
+   "sub": "www.librairie.example",
+   "detail": "Le **site** envoie les pages."
+  },
+  {
+   "id": "a-api",
+   "kind": "node",
+   "at": [
+    8,
+    3.5
+   ],
+   "size": [
+    8.4,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "API",
+   "sub": "api.librairie.example",
+   "detail": "L'**API** donne les livres et leurs prix."
+  },
+  {
+   "id": "b-nav",
+   "kind": "node",
+   "at": [
+    -13,
+    0
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "n",
+   "title": "navigateur",
+   "detail": "Le **navigateur** d'une lectrice, n'importe où sur Internet."
+  },
+  {
+   "id": "b-rp",
+   "kind": "node",
+   "at": [
+    -1,
+    0
+   ],
+   "size": [
+    8.4,
+    4.2,
+    1
+   ],
+   "tone": "y",
+   "title": "reverse proxy",
+   "sub": "librairie.example",
+   "detail": "Le **reverse proxy** reçoit les requêtes à la place du site et de l'API."
+  },
+  {
+   "id": "b-site",
+   "kind": "node",
+   "at": [
+    11,
+    -3.5
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "site"
+  },
+  {
+   "id": "b-api",
+   "kind": "node",
+   "at": [
+    11,
+    3.5
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "API"
+  },
+  {
+   "id": "c-rp",
+   "kind": "node",
+   "at": [
+    -13,
+    0
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "y",
+   "title": "reverse proxy",
+   "detail": "Le **reverse proxy** lui envoie les requêtes destinées à l'API."
+  },
+  {
+   "id": "c-lb",
+   "kind": "node",
+   "at": [
+    -1,
+    0
+   ],
+   "size": [
+    7.6,
+    4.2,
+    1
+   ],
+   "tone": "b",
+   "title": "load balancer",
+   "detail": "Le **load balancer** choisit une copie pour chaque requête."
+  },
+  {
+   "id": "c-1",
+   "kind": "node",
+   "at": [
+    11,
+    -5
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "API",
+   "sub": "copie 1"
+  },
+  {
+   "id": "c-2",
+   "kind": "node",
+   "at": [
+    11,
+    0
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "API",
+   "detail": "Trois **copies identiques** : n'importe laquelle peut répondre."
+  },
+  {
+   "id": "c-3",
+   "kind": "node",
+   "at": [
+    11,
+    5
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "API",
+   "sub": "copie 3"
+  },
+  {
+   "id": "d-cmp",
+   "kind": "node",
+   "at": [
+    -17.5,
+    -3.5
+   ],
+   "size": [
+    7.6,
+    2.8,
+    1
+   ],
+   "tone": "n",
+   "title": "comparateur de prix",
+   "detail": "Un **partenaire** : son programme appelle l'API de la librairie."
+  },
+  {
+   "id": "d-inc",
+   "kind": "node",
+   "at": [
+    -17.5,
+    3.5
+   ],
+   "size": [
+    7.6,
+    2.8,
+    1
+   ],
+   "tone": "n",
+   "title": "programme inconnu"
+  },
+  {
+   "id": "d-gw",
+   "kind": "node",
+   "at": [
+    -7.5,
+    0
+   ],
+   "size": [
+    7,
+    4.2,
+    1
+   ],
+   "tone": "v",
+   "title": "API gateway",
+   "detail": "L'**API gateway** vérifie la clé et le quota de chaque appel."
+  },
+  {
+   "id": "d-lb",
+   "kind": "node",
+   "at": [
+    2.5,
+    0
+   ],
+   "size": [
+    7,
+    4.2,
+    1
+   ],
+   "tone": "b",
+   "title": "load balancer",
+   "detail": "Le **load balancer** choisit une copie pour chaque appel accepté."
+  },
+  {
+   "id": "d-1",
+   "kind": "node",
+   "at": [
+    12.5,
+    -5
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "API",
+   "detail": "Trois **copies identiques** de l'API."
+  },
+  {
+   "id": "d-2",
+   "kind": "node",
+   "at": [
+    12.5,
+    0
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "API"
+  },
+  {
+   "id": "d-3",
+   "kind": "node",
+   "at": [
+    12.5,
+    5
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "API"
+  },
+  {
+   "id": "e-cli",
+   "kind": "node",
+   "at": [
+    -14,
+    0
+   ],
+   "size": [
+    6,
+    2.8,
+    1
+   ],
+   "tone": "n",
+   "title": "appelants",
+   "detail": "Des navigateurs et des programmes partenaires."
+  },
+  {
+   "id": "e-box",
+   "kind": "layer",
+   "at": [
+    0,
+    0
+   ],
+   "size": [
+    10.4,
+    14.5,
+    1
+   ],
+   "tone": "n",
+   "title": "Kong",
+   "detail": "**Un seul programme** à installer, qui tient plusieurs rôles."
+  },
+  {
+   "id": "e-rp",
+   "kind": "node",
+   "at": [
+    0,
+    -3.9
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "y",
+   "title": "reverse proxy",
+   "detail": "Reçoit, déchiffre le HTTPS, aiguille.",
+   "in": "e-box"
+  },
+  {
+   "id": "e-gw",
+   "kind": "node",
+   "at": [
+    0,
+    0.3
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "v",
+   "title": "API gateway",
+   "detail": "Vérifie les clés et les quotas.",
+   "in": "e-box"
+  },
+  {
+   "id": "e-lb",
+   "kind": "node",
+   "at": [
+    0,
+    4.5
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "b",
+   "title": "load balancer",
+   "detail": "Répartit entre les copies.",
+   "in": "e-box"
+  },
+  {
+   "id": "e-api",
+   "kind": "node",
+   "at": [
+    14,
+    0
+   ],
+   "size": [
+    6,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "API",
+   "sub": "3 copies"
+  }
+ ],
+ "steps": [
+  {
+   "id": "sans-rien",
+   "label": "Sans rien devant",
+   "title": "Une librairie en ligne, sans rien devant",
+   "body": [
+    "Le navigateur appelle directement le site, puis l'API."
+   ],
+   "show": [
+    "a-nav",
+    "a-site",
+    "a-api"
+   ],
+   "links": [
+    {
+     "from": "a-nav",
+     "to": "a-site"
+    },
+    {
+     "from": "a-nav",
+     "to": "a-api"
+    }
+   ],
+   "hud": [
+    {
+     "label": "certificats chez",
+     "value": "site, API"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "send",
+     "path": [
+      "a-nav",
+      "a-site"
+     ],
+     "label": "la page",
+     "reply": "page"
+    },
+    {
+     "do": "send",
+     "path": [
+      "a-nav",
+      "a-api"
+     ],
+     "label": "les livres",
+     "reply": "livres"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-site",
+       "label": "certificat 1"
+      },
+      {
+       "id": "a-api",
+       "label": "certificat 2"
+      }
+     ],
+     "say": "Le site et l'API ont chacun leur adresse publique et leur **certificat HTTPS**."
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-site",
+       "tone": "r",
+       "label": "exposé"
+      },
+      {
+       "id": "a-api",
+       "tone": "r",
+       "label": "exposée"
+      }
+     ],
+     "say": "Le site et l'API sont **exposés** : chacun reçoit directement les attaques qui viennent d'Internet."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "reverse-proxy",
+   "label": "Reverse proxy",
+   "title": "Le reverse proxy : une seule adresse",
+   "body": [
+    "Un serveur reçoit les requêtes à la place du site et de l'API."
+   ],
+   "show": [
+    "b-nav",
+    "b-site",
+    "b-api"
+   ],
+   "links": [
+    {
+     "from": "b-nav",
+     "to": "b-site"
+    },
+    {
+     "from": "b-nav",
+     "to": "b-api"
+    }
+   ],
+   "hud": [
+    {
+     "label": "certificats chez",
+     "value": "site, API"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "show": [
+      "b-rp"
+     ],
+     "unlink": [
+      {
+       "from": "b-nav",
+       "to": "b-site"
+      },
+      {
+       "from": "b-nav",
+       "to": "b-api"
+      }
+     ],
+     "link": [
+      {
+       "from": "b-nav",
+       "to": "b-rp"
+      },
+      {
+       "from": "b-rp",
+       "to": "b-site"
+      },
+      {
+       "from": "b-rp",
+       "to": "b-api"
+      }
+     ],
+     "say": "Le **reverse proxy** se place devant : c'est la seule adresse visible depuis Internet."
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-rp",
+       "label": "certificats"
+      }
+     ],
+     "hud": [
+      {
+       "label": "certificats chez",
+       "value": "reverse proxy"
+      }
+     ],
+     "say": "Il **déchiffre le HTTPS** : les certificats sont **tous chez lui**."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-api",
+       "label": "/api/…"
+      }
+     ],
+     "say": "Un chemin qui commence par `/api` part vers **l'API**…"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-nav",
+      "b-rp",
+      "b-api"
+     ],
+     "label": "/api/livres"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-site",
+       "label": "le reste"
+      }
+     ],
+     "say": "…et le reste part vers **le site**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-nav",
+      "b-rp",
+      "b-site"
+     ],
+     "label": "/accueil"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ]
+  },
+  {
+   "id": "load-balancer",
+   "label": "Load balancer",
+   "title": "Le load balancer : répartir entre des copies",
+   "body": [
+    "Trop de requêtes pour un seul programme."
+   ],
+   "show": [
+    "c-rp",
+    "c-2"
+   ],
+   "links": [
+    {
+     "from": "c-rp",
+     "to": "c-2"
+    }
+   ],
+   "hud": [
+    {
+     "label": "copies actives",
+     "value": 1
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-rp",
+      "c-2"
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-rp",
+      "c-2"
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-2",
+       "tone": "r",
+       "label": "débordée"
+      }
+     ],
+     "say": "Une seule API ne suffit plus : les requêtes attendent."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-2",
+       "tone": "g",
+       "label": null,
+       "sub": "copie 2"
+      }
+     ],
+     "show": [
+      "c-lb",
+      "c-1",
+      "c-3"
+     ],
+     "unlink": [
+      {
+       "from": "c-rp",
+       "to": "c-2"
+      }
+     ],
+     "link": [
+      {
+       "from": "c-rp",
+       "to": "c-lb"
+      },
+      {
+       "from": "c-lb",
+       "to": "c-1"
+      },
+      {
+       "from": "c-lb",
+       "to": "c-2"
+      },
+      {
+       "from": "c-lb",
+       "to": "c-3"
+      }
+     ],
+     "hud": [
+      {
+       "label": "copies actives",
+       "value": 3
+      }
+     ],
+     "say": "On lance **trois copies** identiques, et un **load balancer** devant elles."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-lb",
+       "label": "à tour de rôle"
+      }
+     ],
+     "say": "Il distribue les requêtes, ici **à tour de rôle**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-rp",
+      "c-lb",
+      "c-1"
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-rp",
+      "c-lb",
+      "c-2"
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-rp",
+      "c-lb",
+      "c-3"
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-2",
+       "tone": "r",
+       "label": "ne répond plus"
+      }
+     ],
+     "unlink": [
+      {
+       "from": "c-lb",
+       "to": "c-2"
+      }
+     ],
+     "hud": [
+      {
+       "label": "copies actives",
+       "value": 2
+      }
+     ],
+     "say": "La copie 2 ne répond plus : le load balancer **la laisse de côté**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-rp",
+      "c-lb",
+      "c-1"
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-rp",
+      "c-lb",
+      "c-3"
+     ]
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ]
+  },
+  {
+   "id": "api-gateway",
+   "label": "API gateway",
+   "title": "L'API gateway : des règles sur les appels d'API",
+   "body": [
+    "Des programmes partenaires appellent l'API de la librairie."
+   ],
+   "show": [
+    "d-cmp",
+    "d-inc",
+    "d-gw",
+    "d-lb",
+    "d-1",
+    "d-2",
+    "d-3"
+   ],
+   "links": [
+    {
+     "from": "d-cmp",
+     "to": "d-gw"
+    },
+    {
+     "from": "d-inc",
+     "to": "d-gw"
+    },
+    {
+     "from": "d-gw",
+     "to": "d-lb"
+    },
+    {
+     "from": "d-lb",
+     "to": "d-1"
+    },
+    {
+     "from": "d-lb",
+     "to": "d-2"
+    },
+    {
+     "from": "d-lb",
+     "to": "d-3"
+    }
+   ],
+   "hud": [
+    {
+     "label": "copies API",
+     "value": 3
+    },
+    {
+     "label": "quota",
+     "value": "98 / 100"
+    },
+    {
+     "label": "dernier appel",
+     "value": "—"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-cmp",
+       "label": "avec sa clé"
+      }
+     ],
+     "say": "Le comparateur de prix joint **sa clé** : la gateway le reconnaît et compte son appel."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-cmp",
+      "d-gw"
+     ],
+     "label": "prix d'un livre"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "quota",
+       "value": "99 / 100"
+      }
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-gw",
+      "d-lb",
+      "d-1"
+     ],
+     "label": "prix d'un livre"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "dernier appel",
+       "value": "accepté",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-inc",
+       "label": "sans clé"
+      }
+     ],
+     "say": "Un programme inconnu appelle **sans clé**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-inc",
+      "d-gw"
+     ],
+     "label": "sans clé"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-inc",
+       "tone": "r",
+       "label": "refusé : 401"
+      }
+     ],
+     "hud": [
+      {
+       "label": "dernier appel",
+       "value": "refusé : 401",
+       "tone": "r"
+      }
+     ],
+     "say": "La gateway le refuse : **401**. L'API ne reçoit rien."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-cmp",
+       "label": "100e appel"
+      }
+     ],
+     "say": "Le comparateur utilise son dernier appel autorisé, le **100e**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-cmp",
+      "d-gw"
+     ],
+     "label": "prix d'un livre"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "quota",
+       "value": "100 / 100",
+       "tone": "r"
+      }
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-gw",
+      "d-lb",
+      "d-2"
+     ],
+     "label": "prix d'un livre"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "dernier appel",
+       "value": "accepté",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-cmp",
+       "label": "101e appel"
+      }
+     ],
+     "say": "Il appelle une **101e** fois."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-cmp",
+      "d-gw"
+     ],
+     "label": "prix d'un livre"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-cmp",
+       "tone": "r",
+       "label": "refusé : 429"
+      }
+     ],
+     "hud": [
+      {
+       "label": "dernier appel",
+       "value": "refusé : 429",
+       "tone": "r"
+      }
+     ],
+     "say": "Son **quota** est dépassé : la gateway répond **429**, et l'API ne reçoit rien."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "cumul",
+   "label": "Un outil, des rôles",
+   "title": "Trois rôles, pas forcément trois machines",
+   "body": [
+    "Un seul logiciel peut remplir plusieurs rôles."
+   ],
+   "show": [
+    "e-cli",
+    "e-box",
+    "e-rp",
+    "e-gw",
+    "e-lb",
+    "e-api"
+   ],
+   "links": [
+    {
+     "from": "e-cli",
+     "to": "e-box"
+    },
+    {
+     "from": "e-box",
+     "to": "e-api"
+    }
+   ],
+   "hud": [
+    {
+     "label": "programme",
+     "value": "Kong"
+    },
+    {
+     "label": "rôles tenus",
+     "value": "3"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-rp",
+       "label": "oui"
+      },
+      {
+       "id": "e-gw",
+       "label": "oui"
+      },
+      {
+       "id": "e-lb",
+       "label": "oui"
+      }
+     ],
+     "say": "**Kong** tient les trois rôles, dans un seul programme."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-cli",
+      "e-box",
+      "e-api"
+     ],
+     "label": "requête"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-box",
+       "title": "nginx"
+      },
+      {
+       "id": "e-gw",
+       "label": "en partie"
+      }
+     ],
+     "hud": [
+      {
+       "label": "programme",
+       "value": "nginx"
+      },
+      {
+       "label": "rôles tenus",
+       "value": "2 et une partie"
+      }
+     ],
+     "say": "**nginx** en tient deux. Côté API gateway, il limite le débit ; les clés restent à configurer."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-cli",
+      "e-box",
+      "e-api"
+     ],
+     "label": "requête"
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}

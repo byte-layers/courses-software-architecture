@@ -12,16 +12,18 @@ Les contenus byte_layers sur l'architecture logicielle et le system design, pour
 | `edge-gateway-bff-graphql/` | À l'entrée des micro-services : passerelle, BFF et GraphQL | bit |
 | `sync-async-communication/` | Synchrone ou asynchrone : attendre la réponse, ou non | bit, playground |
 | `communication-protocols/` | Les protocoles entre programmes : de TCP à gRPC | bit |
+| `rest-bff-graphql/` | REST, BFF, GraphQL : une page, combien de requêtes ? | bit |
 | `queues-and-event-logs/` | Files de messages et journaux d'événements | bit, playground |
 | `event-driven-cqrs/` | Architecture orientée événements et CQRS | bit |
 | `scaling-load-balancing/` | Tenir la charge : vertical, horizontal, répartiteur et services sans état | bit, playground |
+| `reverse-proxy-lb-api-gateway/` | Reverse proxy, load balancer, API gateway : qui fait quoi ? | bit |
 | `cache-and-cdn/` | Répondre plus vite : cache et CDN | bit |
 | `replication-sharding-cap/` | Réplication, partitionnement et théorème CAP | bit |
 | `high-availability/` | Rester en service : SPOF, redondance, bascule | bit |
 | `architecture-case-studies/` | Six organisations, six architectures | bit |
 | `ride-hailing-design-challenge/` | Découper une application de VTC | challenge |
 
-Quatre familles, lisibles dans cet ordre : organiser le code (les deux premiers), découper en services (les trois suivants), faire communiquer les programmes (quatre), tenir la charge et rester en service (quatre), puis les cas d'organisations et le challenge de découpage. Chaque contenu a son tag, de la forme `<dossier>/vN`. Les bits avec un playground demandent l'extension 0.11.0 (`scaling-load-balancing`) ou 0.12.0 (`sync-async-communication`, `queues-and-event-logs`) ; les autres, 0.8.0.
+Quatre familles, lisibles dans cet ordre : organiser le code (les deux premiers), découper en services (les trois suivants), faire communiquer les programmes (cinq), tenir la charge et rester en service (cinq), puis les cas d'organisations et le challenge de découpage. Chaque contenu a son tag, de la forme `<dossier>/vN`. Les bits avec un playground demandent l'extension 0.11.0 (`scaling-load-balancing`) ou 0.12.0 (`sync-async-communication`, `queues-and-event-logs`) ; les autres, 0.8.0.
 
 ## Régénérer un schéma animé
 

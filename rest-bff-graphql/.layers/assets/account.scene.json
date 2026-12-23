@@ -1,0 +1,1833 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "rest-bff-graphql",
+ "title": "REST, BFF, GraphQL",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "page"
+  },
+  {
+   "tone": "g",
+   "label": "utilisateurs"
+  },
+  {
+   "tone": "y",
+   "label": "commandes"
+  },
+  {
+   "tone": "b",
+   "label": "BFF, GraphQL"
+  },
+  {
+   "tone": "r",
+   "label": "v2"
+  }
+ ],
+ "entities": [
+  {
+   "id": "a-page",
+   "kind": "layer",
+   "at": [
+    -6,
+    0
+   ],
+   "size": [
+    9.6,
+    12.5,
+    1
+   ],
+   "tone": "v",
+   "title": "page « Mon compte »",
+   "detail": "La page que Bob a ouverte dans son **navigateur**."
+  },
+  {
+   "id": "a-nom",
+   "kind": "node",
+   "at": [
+    0,
+    -2.6
+   ],
+   "size": [
+    7.6,
+    2.2,
+    1
+   ],
+   "tone": "g",
+   "title": "Bonjour Bob",
+   "in": "a-page"
+  },
+  {
+   "id": "a-c1",
+   "kind": "node",
+   "at": [
+    0,
+    0.9
+   ],
+   "size": [
+    7.6,
+    2.2,
+    1
+   ],
+   "tone": "y",
+   "title": "Clavier · 100 €",
+   "in": "a-page"
+  },
+  {
+   "id": "a-c2",
+   "kind": "node",
+   "at": [
+    0,
+    4.0
+   ],
+   "size": [
+    7.6,
+    2.2,
+    1
+   ],
+   "tone": "y",
+   "title": "Souris · 25 €",
+   "in": "a-page"
+  },
+  {
+   "id": "a-usr",
+   "kind": "node",
+   "at": [
+    7,
+    -3.8
+   ],
+   "size": [
+    8,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "service utilisateurs",
+   "detail": "Il connaît le nom, l'e-mail et l'adresse des utilisateurs de la boutique.",
+   "sub": "le nom de Bob"
+  },
+  {
+   "id": "a-ord",
+   "kind": "node",
+   "at": [
+    7,
+    3.8
+   ],
+   "size": [
+    8,
+    2.8,
+    1
+   ],
+   "tone": "y",
+   "title": "service commandes",
+   "detail": "Il connaît les commandes : produit, prix, statut.",
+   "sub": "ses commandes"
+  },
+  {
+   "id": "b-page",
+   "kind": "layer",
+   "at": [
+    -9,
+    0
+   ],
+   "size": [
+    9.6,
+    12.5,
+    1
+   ],
+   "tone": "v",
+   "title": "page « Mon compte »",
+   "detail": "La page que Bob a ouverte dans son **navigateur**."
+  },
+  {
+   "id": "b-nom",
+   "kind": "node",
+   "at": [
+    0,
+    -2.6
+   ],
+   "size": [
+    7.6,
+    2.2,
+    1
+   ],
+   "tone": "n",
+   "title": "Bonjour …",
+   "in": "b-page"
+  },
+  {
+   "id": "b-c1",
+   "kind": "node",
+   "at": [
+    0,
+    0.9
+   ],
+   "size": [
+    7.6,
+    2.2,
+    1
+   ],
+   "tone": "n",
+   "title": "commande …",
+   "in": "b-page"
+  },
+  {
+   "id": "b-c2",
+   "kind": "node",
+   "at": [
+    0,
+    4.0
+   ],
+   "size": [
+    7.6,
+    2.2,
+    1
+   ],
+   "tone": "n",
+   "title": "commande …",
+   "in": "b-page"
+  },
+  {
+   "id": "b-usr",
+   "kind": "node",
+   "at": [
+    10,
+    -3.8
+   ],
+   "size": [
+    8,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "service utilisateurs",
+   "detail": "Il connaît le nom, l'e-mail et l'adresse des utilisateurs de la boutique."
+  },
+  {
+   "id": "b-ord",
+   "kind": "node",
+   "at": [
+    10,
+    3.8
+   ],
+   "size": [
+    8,
+    2.8,
+    1
+   ],
+   "tone": "y",
+   "title": "service commandes",
+   "detail": "Il connaît les commandes : produit, prix, statut."
+  },
+  {
+   "id": "c-page",
+   "kind": "layer",
+   "at": [
+    -10.8,
+    0
+   ],
+   "size": [
+    9.6,
+    12.5,
+    1
+   ],
+   "tone": "v",
+   "title": "page « Mon compte »",
+   "detail": "La page que Bob a ouverte dans son **navigateur**."
+  },
+  {
+   "id": "c-nom",
+   "kind": "node",
+   "at": [
+    0,
+    -2.6
+   ],
+   "size": [
+    7.6,
+    2.2,
+    1
+   ],
+   "tone": "n",
+   "title": "Bonjour …",
+   "in": "c-page"
+  },
+  {
+   "id": "c-c1",
+   "kind": "node",
+   "at": [
+    0,
+    0.9
+   ],
+   "size": [
+    7.6,
+    2.2,
+    1
+   ],
+   "tone": "n",
+   "title": "commande …",
+   "in": "c-page"
+  },
+  {
+   "id": "c-c2",
+   "kind": "node",
+   "at": [
+    0,
+    4.0
+   ],
+   "size": [
+    7.6,
+    2.2,
+    1
+   ],
+   "tone": "n",
+   "title": "commande …",
+   "in": "c-page"
+  },
+  {
+   "id": "c-bff",
+   "kind": "node",
+   "at": [
+    1,
+    0
+   ],
+   "size": [
+    7,
+    4.2,
+    1
+   ],
+   "tone": "b",
+   "title": "BFF du site",
+   "detail": "Un **BFF** : un serveur écrit pour le site de la boutique."
+  },
+  {
+   "id": "c-usr",
+   "kind": "node",
+   "at": [
+    12,
+    -3.8
+   ],
+   "size": [
+    8,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "service utilisateurs",
+   "detail": "Il connaît le nom, l'e-mail et l'adresse des utilisateurs de la boutique."
+  },
+  {
+   "id": "c-ord",
+   "kind": "node",
+   "at": [
+    12,
+    3.8
+   ],
+   "size": [
+    8,
+    2.8,
+    1
+   ],
+   "tone": "y",
+   "title": "service commandes",
+   "detail": "Il connaît les commandes : produit, prix, statut."
+  },
+  {
+   "id": "d-page",
+   "kind": "layer",
+   "at": [
+    -10.8,
+    0
+   ],
+   "size": [
+    9.6,
+    12.5,
+    1
+   ],
+   "tone": "v",
+   "title": "page « Mon compte »",
+   "detail": "La page que Bob a ouverte dans son **navigateur**."
+  },
+  {
+   "id": "d-nom",
+   "kind": "node",
+   "at": [
+    0,
+    -2.6
+   ],
+   "size": [
+    7.6,
+    2.2,
+    1
+   ],
+   "tone": "n",
+   "title": "Bonjour …",
+   "in": "d-page"
+  },
+  {
+   "id": "d-c1",
+   "kind": "node",
+   "at": [
+    0,
+    0.9
+   ],
+   "size": [
+    7.6,
+    2.2,
+    1
+   ],
+   "tone": "n",
+   "title": "commande …",
+   "in": "d-page"
+  },
+  {
+   "id": "d-c2",
+   "kind": "node",
+   "at": [
+    0,
+    4.0
+   ],
+   "size": [
+    7.6,
+    2.2,
+    1
+   ],
+   "tone": "n",
+   "title": "commande …",
+   "in": "d-page"
+  },
+  {
+   "id": "d-gql",
+   "kind": "node",
+   "at": [
+    1,
+    0
+   ],
+   "size": [
+    7,
+    4.2,
+    1
+   ],
+   "tone": "b",
+   "title": "serveur GraphQL",
+   "detail": "Un **serveur GraphQL** : une seule adresse, en général `/graphql`."
+  },
+  {
+   "id": "d-usr",
+   "kind": "node",
+   "at": [
+    12,
+    -3.8
+   ],
+   "size": [
+    8,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "service utilisateurs",
+   "detail": "Il connaît le nom, l'e-mail et l'adresse des utilisateurs de la boutique."
+  },
+  {
+   "id": "d-ord",
+   "kind": "node",
+   "at": [
+    12,
+    3.8
+   ],
+   "size": [
+    8,
+    2.8,
+    1
+   ],
+   "tone": "y",
+   "title": "service commandes",
+   "detail": "Il connaît les commandes : produit, prix, statut."
+  },
+  {
+   "id": "e-page",
+   "kind": "node",
+   "at": [
+    -13.6,
+    0
+   ],
+   "size": [
+    6.6,
+    2.8,
+    1
+   ],
+   "tone": "v",
+   "title": "page",
+   "detail": "La page « Mon compte » envoie sa requête GraphQL."
+  },
+  {
+   "id": "e-zone",
+   "kind": "zone",
+   "at": [
+    0,
+    0
+   ],
+   "size": [
+    16.4,
+    13
+   ],
+   "tone": "b",
+   "label": "serveur GraphQL"
+  },
+  {
+   "id": "e-sch",
+   "kind": "node",
+   "at": [
+    -4.4,
+    -4
+   ],
+   "size": [
+    6.4,
+    2.6,
+    1
+   ],
+   "tone": "b",
+   "title": "schéma",
+   "sub": "ce qu'on peut demander",
+   "detail": "Le **schéma** : les champs et leurs types."
+  },
+  {
+   "id": "e-exe",
+   "kind": "node",
+   "at": [
+    -4.4,
+    0.4
+   ],
+   "size": [
+    6.4,
+    3,
+    1
+   ],
+   "tone": "b",
+   "title": "exécution",
+   "sub": "appelle les resolvers",
+   "detail": "La partie du serveur qui exécute la requête : elle appelle les resolvers des champs demandés et garde leurs résultats."
+  },
+  {
+   "id": "e-ru",
+   "kind": "node",
+   "at": [
+    4,
+    -3.8
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "b",
+   "title": "resolver user",
+   "detail": "Un **resolver** : une fonction qui va chercher une donnée."
+  },
+  {
+   "id": "e-ro",
+   "kind": "node",
+   "at": [
+    4,
+    3.8
+   ],
+   "size": [
+    6.8,
+    2.8,
+    1
+   ],
+   "tone": "b",
+   "title": "resolver orders"
+  },
+  {
+   "id": "e-usr",
+   "kind": "node",
+   "at": [
+    14.6,
+    -3.8
+   ],
+   "size": [
+    8,
+    2.8,
+    1
+   ],
+   "tone": "g",
+   "title": "service utilisateurs",
+   "detail": "Il connaît le nom, l'e-mail et l'adresse des utilisateurs de la boutique."
+  },
+  {
+   "id": "e-ord",
+   "kind": "node",
+   "at": [
+    14.6,
+    3.8
+   ],
+   "size": [
+    8,
+    2.8,
+    1
+   ],
+   "tone": "y",
+   "title": "service commandes",
+   "detail": "Il connaît les commandes : produit, prix, statut."
+  },
+  {
+   "id": "f-page",
+   "kind": "layer",
+   "at": [
+    -11,
+    -3.8
+   ],
+   "size": [
+    10,
+    6,
+    1
+   ],
+   "tone": "v",
+   "title": "page « Mon compte » v1"
+  },
+  {
+   "id": "f-c1",
+   "kind": "node",
+   "at": [
+    0,
+    1.1
+   ],
+   "size": [
+    8.6,
+    2.4,
+    1
+   ],
+   "tone": "y",
+   "title": "Clavier · 100 €",
+   "in": "f-page"
+  },
+  {
+   "id": "f-srv",
+   "kind": "node",
+   "at": [
+    1,
+    -3.8
+   ],
+   "size": [
+    9,
+    3.6,
+    1
+   ],
+   "tone": "b",
+   "title": "BFF du site v1",
+   "sub": "envoie product, price",
+   "detail": "Son code choisit les champs qu'il envoie."
+  },
+  {
+   "id": "f-ord",
+   "kind": "node",
+   "at": [
+    12,
+    -3.8
+   ],
+   "size": [
+    8,
+    2.8,
+    1
+   ],
+   "tone": "y",
+   "title": "service commandes",
+   "sub": "product, price, status"
+  },
+  {
+   "id": "g-page",
+   "kind": "layer",
+   "at": [
+    -11,
+    3.8
+   ],
+   "size": [
+    10,
+    6,
+    1
+   ],
+   "tone": "v",
+   "title": "page « Mon compte » v1",
+   "sub": "demande product, price"
+  },
+  {
+   "id": "g-c1",
+   "kind": "node",
+   "at": [
+    0,
+    1.1
+   ],
+   "size": [
+    8.6,
+    2.4,
+    1
+   ],
+   "tone": "y",
+   "title": "Clavier · 100 €",
+   "in": "g-page"
+  },
+  {
+   "id": "g-srv",
+   "kind": "node",
+   "at": [
+    1,
+    3.8
+   ],
+   "size": [
+    9,
+    3.6,
+    1
+   ],
+   "tone": "b",
+   "title": "serveur GraphQL v1",
+   "sub": "schéma avec status",
+   "detail": "Son **schéma** contient déjà le champ `status`."
+  },
+  {
+   "id": "g-ord",
+   "kind": "node",
+   "at": [
+    12,
+    3.8
+   ],
+   "size": [
+    8,
+    2.8,
+    1
+   ],
+   "tone": "y",
+   "title": "service commandes",
+   "sub": "product, price, status"
+  }
+ ],
+ "steps": [
+  {
+   "id": "page",
+   "label": "La page",
+   "title": "La page « Mon compte » de Bob",
+   "body": [
+    "Une page, deux services : les flèches disent d'où vient chaque donnée."
+   ],
+   "show": [
+    "a-page",
+    "a-nom",
+    "a-c1",
+    "a-c2",
+    "a-usr",
+    "a-ord"
+   ],
+   "links": [
+    {
+     "from": "a-usr",
+     "to": "a-nom"
+    },
+    {
+     "from": "a-ord",
+     "to": "a-c1"
+    },
+    {
+     "from": "a-ord",
+     "to": "a-c2"
+    }
+   ]
+  },
+  {
+   "id": "rest",
+   "label": "REST",
+   "title": "En REST : une requête par ressource",
+   "body": [
+    "Le navigateur appelle lui-même le service utilisateurs et le service commandes."
+   ],
+   "show": [
+    "b-page",
+    "b-nom",
+    "b-c1",
+    "b-c2",
+    "b-usr",
+    "b-ord"
+   ],
+   "links": [
+    {
+     "from": "b-page",
+     "to": "b-usr"
+    },
+    {
+     "from": "b-page",
+     "to": "b-ord"
+    }
+   ],
+   "hud": [
+    {
+     "label": "requêtes",
+     "value": 0
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": 1
+      }
+     ],
+     "say": "Première requête : **Bob**, au service utilisateurs."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-page",
+      "b-usr"
+     ],
+     "label": "GET /users/123"
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-usr",
+      "b-page"
+     ],
+     "label": "Bob"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-nom",
+       "tone": "g",
+       "title": "Bonjour Bob"
+      },
+      {
+       "id": "b-c1",
+       "title": "commande ?"
+      },
+      {
+       "id": "b-c2",
+       "title": "commande ?"
+      }
+     ],
+     "say": "La page a le nom, mais **pas encore les commandes**."
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": 2
+      }
+     ],
+     "say": "Deuxième requête : **ses commandes**, au service commandes."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-page",
+      "b-ord"
+     ],
+     "label": "GET /users/123/orders"
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-ord",
+      "b-page"
+     ],
+     "label": "2 commandes"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-c1",
+       "tone": "y",
+       "title": "Clavier · 100 €"
+      },
+      {
+       "id": "b-c2",
+       "tone": "y",
+       "title": "Souris · 25 €"
+      }
+     ]
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-page",
+       "label": "2 requêtes"
+      }
+     ],
+     "say": "Une page, **deux requêtes**. Et si elle avait besoin de cinq services ?"
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "bff",
+   "label": "BFF",
+   "title": "Avec un BFF : une seule requête",
+   "body": [
+    "Un serveur écrit pour le site se place entre la page et les services."
+   ],
+   "show": [
+    "c-page",
+    "c-nom",
+    "c-c1",
+    "c-c2",
+    "c-bff",
+    "c-usr",
+    "c-ord"
+   ],
+   "links": [
+    {
+     "from": "c-page",
+     "to": "c-bff"
+    },
+    {
+     "from": "c-bff",
+     "to": "c-usr"
+    },
+    {
+     "from": "c-bff",
+     "to": "c-ord"
+    }
+   ],
+   "hud": [
+    {
+     "label": "requêtes",
+     "value": 0
+    },
+    {
+     "label": "champs récupérés",
+     "value": 0
+    },
+    {
+     "label": "champs gardés",
+     "value": 0
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": 1
+      }
+     ],
+     "say": "La page fait **une seule requête**, au BFF."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-page",
+      "c-bff"
+     ],
+     "label": "GET /account/123"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-bff",
+       "label": "appel 1 sur 2"
+      }
+     ],
+     "say": "C'est le **BFF** qui appelle le service utilisateurs et le service commandes."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-bff",
+      "c-usr"
+     ],
+     "label": "Bob ?",
+     "reply": "4 champs"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-usr",
+       "sub": "id, name, email, address"
+      }
+     ],
+     "hud": [
+      {
+       "label": "champs récupérés",
+       "value": 4
+      }
+     ],
+     "say": "Le service utilisateurs envoie **4 champs**, dont l'e-mail et l'adresse."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-bff",
+       "label": "appel 2 sur 2"
+      }
+     ],
+     "say": "Le BFF demande ensuite **les commandes**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-bff",
+      "c-ord"
+     ],
+     "label": "commandes ?",
+     "reply": "4 champs"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-ord",
+       "sub": "id, product, price, status"
+      }
+     ],
+     "hud": [
+      {
+       "label": "champs récupérés",
+       "value": 8
+      }
+     ],
+     "say": "Le service commandes envoie **4 champs** par commande, dont le statut."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-bff",
+       "sub": "name, product, price",
+       "label": "trie, assemble"
+      }
+     ],
+     "hud": [
+      {
+       "label": "champs gardés",
+       "value": 3
+      }
+     ],
+     "say": "Le BFF **trie** : il garde les 3 champs que la page affiche, et **assemble** une réponse."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-bff",
+      "c-page"
+     ],
+     "label": "3 champs"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-nom",
+       "tone": "g",
+       "title": "Bonjour Bob"
+      },
+      {
+       "id": "c-c1",
+       "tone": "y",
+       "title": "Clavier · 100 €"
+      },
+      {
+       "id": "c-c2",
+       "tone": "y",
+       "title": "Souris · 25 €"
+      }
+     ],
+     "say": "La page a tout ce qu'elle affiche, en **une réponse**."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "graphql",
+   "label": "GraphQL",
+   "title": "En GraphQL : la page écrit les champs qu'elle veut",
+   "body": [
+    "La page envoie une liste de champs au serveur GraphQL."
+   ],
+   "show": [
+    "d-page",
+    "d-nom",
+    "d-c1",
+    "d-c2",
+    "d-gql",
+    "d-usr",
+    "d-ord"
+   ],
+   "links": [
+    {
+     "from": "d-page",
+     "to": "d-gql"
+    },
+    {
+     "from": "d-gql",
+     "to": "d-usr"
+    },
+    {
+     "from": "d-gql",
+     "to": "d-ord"
+    }
+   ],
+   "hud": [
+    {
+     "label": "requêtes",
+     "value": 0
+    },
+    {
+     "label": "champs récupérés",
+     "value": 0
+    },
+    {
+     "label": "champs gardés",
+     "value": 0
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-nom",
+       "title": "name ?"
+      },
+      {
+       "id": "d-c1",
+       "title": "product, price ?"
+      },
+      {
+       "id": "d-c2",
+       "title": "product, price ?"
+      }
+     ],
+     "say": "La page écrit **les champs qu'elle veut** : le nom, le produit, le prix."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "requêtes",
+       "value": 1
+      }
+     ],
+     "say": "Elle les envoie en **une seule requête**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-page",
+      "d-gql"
+     ],
+     "label": "POST /graphql"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-gql",
+       "label": "appel 1 sur 2"
+      }
+     ],
+     "say": "Le serveur GraphQL interroge le service utilisateurs et le service commandes."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-gql",
+      "d-usr"
+     ],
+     "label": "Bob ?",
+     "reply": "4 champs"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-usr",
+       "sub": "id, name, email, address"
+      }
+     ],
+     "hud": [
+      {
+       "label": "champs récupérés",
+       "value": 4
+      }
+     ],
+     "say": "Le service utilisateurs envoie ses **4 champs**, comme avec le BFF."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-gql",
+       "label": "appel 2 sur 2"
+      }
+     ],
+     "say": "Le serveur demande ensuite **les commandes**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-gql",
+      "d-ord"
+     ],
+     "label": "commandes ?",
+     "reply": "4 champs"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-ord",
+       "sub": "id, product, price, status"
+      }
+     ],
+     "hud": [
+      {
+       "label": "champs récupérés",
+       "value": 8
+      }
+     ],
+     "say": "Le service commandes aussi : **4 champs** par commande."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-gql",
+       "sub": "name, product, price",
+       "label": "suit la requête"
+      }
+     ],
+     "hud": [
+      {
+       "label": "champs gardés",
+       "value": 3
+      }
+     ],
+     "say": "Le serveur garde les 3 champs écrits **dans la requête de la page**."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-gql",
+      "d-page"
+     ],
+     "label": "3 champs"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-nom",
+       "tone": "g",
+       "title": "Bonjour Bob"
+      },
+      {
+       "id": "d-c1",
+       "tone": "y",
+       "title": "Clavier · 100 €"
+      },
+      {
+       "id": "d-c2",
+       "tone": "y",
+       "title": "Souris · 25 €"
+      }
+     ],
+     "say": "La page reçoit **ces champs**, et rien d'autre."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "resolvers",
+   "label": "Schéma, resolvers",
+   "title": "Derrière la requête : un schéma et des resolvers",
+   "body": [
+    "Dans le serveur GraphQL : un schéma, et des fonctions qui vont chercher les données."
+   ],
+   "show": [
+    "e-page",
+    "e-zone",
+    "e-sch",
+    "e-exe",
+    "e-ru",
+    "e-ro",
+    "e-usr",
+    "e-ord"
+   ],
+   "links": [
+    {
+     "from": "e-page",
+     "to": "e-exe"
+    },
+    {
+     "from": "e-exe",
+     "to": "e-sch"
+    },
+    {
+     "from": "e-exe",
+     "to": "e-ru"
+    },
+    {
+     "from": "e-exe",
+     "to": "e-ro"
+    },
+    {
+     "from": "e-ru",
+     "to": "e-usr"
+    },
+    {
+     "from": "e-ro",
+     "to": "e-ord"
+    }
+   ],
+   "hud": [
+    {
+     "label": "page demande",
+     "value": "name, orders"
+    },
+    {
+     "label": "services appelés",
+     "value": 0
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-page",
+      "e-exe"
+     ],
+     "label": "name, orders"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-exe",
+       "label": "vérifie"
+      }
+     ],
+     "say": "Le serveur vérifie d'abord dans le **schéma** que les champs demandés existent."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-exe",
+      "e-sch"
+     ],
+     "label": "name, orders ?",
+     "reply": "ils existent"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-exe",
+       "label": "appelle user"
+      },
+      {
+       "id": "e-ru",
+       "label": "/users/123"
+      }
+     ],
+     "say": "Le serveur appelle le **resolver** `user`, qui va chercher Bob et **le rend au serveur**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-exe",
+      "e-ru",
+      "e-usr"
+     ],
+     "label": "user 123"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "services appelés",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-usr",
+      "e-ru",
+      "e-exe"
+     ],
+     "label": "Bob"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-exe",
+       "label": "appelle orders"
+      },
+      {
+       "id": "e-ro",
+       "label": "/users/123/orders"
+      }
+     ],
+     "say": "Il appelle ensuite le **resolver** `orders`, **en lui donnant Bob**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-exe",
+      "e-ro"
+     ],
+     "label": "Bob"
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-ro",
+      "e-ord"
+     ],
+     "label": "/users/123/orders"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "services appelés",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-ord",
+      "e-ro",
+      "e-exe"
+     ],
+     "label": "2 commandes"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-exe",
+       "label": null
+      },
+      {
+       "id": "e-ru",
+       "label": null
+      },
+      {
+       "id": "e-ro",
+       "label": null
+      }
+     ],
+     "hud": [
+      {
+       "label": "page demande",
+       "value": "name"
+      },
+      {
+       "label": "services appelés",
+       "value": 0
+      }
+     ],
+     "say": "Une autre page ne demande que **le nom**."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-page",
+      "e-exe"
+     ],
+     "label": "name"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-exe",
+       "label": "appelle user"
+      },
+      {
+       "id": "e-ru",
+       "label": "/users/123"
+      },
+      {
+       "id": "e-ro",
+       "dim": true
+      },
+      {
+       "id": "e-ord",
+       "dim": true
+      }
+     ],
+     "say": "Le serveur n'appelle que `user` : le service commandes n'est **pas** appelé."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-exe",
+      "e-ru",
+      "e-usr"
+     ],
+     "label": "user 123"
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "services appelés",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-usr",
+      "e-ru",
+      "e-exe"
+     ],
+     "label": "Bob"
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "change",
+   "label": "La page change",
+   "title": "La page change : qui doit modifier quoi ?",
+   "body": [
+    "En haut avec un BFF, en bas avec GraphQL."
+   ],
+   "show": [
+    "f-page",
+    "f-c1",
+    "f-srv",
+    "f-ord",
+    "g-page",
+    "g-c1",
+    "g-srv",
+    "g-ord"
+   ],
+   "links": [
+    {
+     "from": "f-page",
+     "to": "f-srv"
+    },
+    {
+     "from": "f-srv",
+     "to": "f-ord"
+    },
+    {
+     "from": "g-page",
+     "to": "g-srv"
+    },
+    {
+     "from": "g-srv",
+     "to": "g-ord"
+    }
+   ],
+   "hud": [
+    {
+     "label": "page voulue",
+     "value": "v1"
+    },
+    {
+     "label": "BFF",
+     "value": "0 modifié"
+    },
+    {
+     "label": "serveur GraphQL",
+     "value": "0 modifié"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "f-c1",
+       "title": "Clavier · 100 € · statut ?"
+      },
+      {
+       "id": "g-c1",
+       "title": "Clavier · 100 € · statut ?"
+      }
+     ],
+     "hud": [
+      {
+       "label": "page voulue",
+       "value": "v2 : + statut",
+       "tone": "r"
+      }
+     ],
+     "say": "La boutique veut afficher le **statut** de chaque commande : le service commandes l'a **déjà**."
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "f-page",
+       "tone": "r",
+       "title": "page « Mon compte » v2"
+      }
+     ],
+     "say": "Avec le BFF, on modifie la page : **version 2**…"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "f-srv",
+       "tone": "r",
+       "title": "BFF du site v2",
+       "sub": "envoie product, price, status"
+      }
+     ],
+     "hud": [
+      {
+       "label": "BFF",
+       "value": "1 modifié",
+       "tone": "r"
+      }
+     ],
+     "say": "…et **côté serveur**, le BFF, qui n'envoyait pas le statut : version 2."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "send",
+     "path": [
+      "f-page",
+      "f-srv",
+      "f-ord"
+     ],
+     "label": "commandes ?",
+     "reply": "avec status"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "f-c1",
+       "title": "Clavier · 100 € · livrée"
+      }
+     ],
+     "say": "Le statut s'affiche, après **une modification du serveur**."
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "g-page",
+       "tone": "r",
+       "title": "page « Mon compte » v2",
+       "sub": "demande product, price, status"
+      }
+     ],
+     "say": "Avec GraphQL, on modifie la page : elle demande `status` **en plus**."
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    },
+    {
+     "do": "send",
+     "path": [
+      "g-page",
+      "g-srv"
+     ],
+     "label": "+ status"
+    },
+    {
+     "do": "send",
+     "path": [
+      "g-srv",
+      "g-ord"
+     ],
+     "label": "commandes ?",
+     "reply": "avec status"
+    },
+    {
+     "do": "send",
+     "path": [
+      "g-srv",
+      "g-page"
+     ],
+     "label": "avec status"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "g-c1",
+       "title": "Clavier · 100 € · livrée"
+      }
+     ],
+     "hud": [
+      {
+       "label": "serveur GraphQL",
+       "value": "0 modifié",
+       "tone": "b"
+      }
+     ],
+     "say": "Le statut s'affiche, et **côté serveur, rien ne change** : `status` était déjà dans le schéma."
+    },
+    {
+     "do": "wait",
+     "ms": 3500
+    }
+   ]
+  }
+ ]
+}
