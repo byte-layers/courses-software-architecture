@@ -70,7 +70,7 @@ lesson: assets/roles.scene.json
 step: api-gateway
 ```
 
-Chaque partenaire reçoit une **clé**, qu'il joint à ses requêtes, et un **quota**, un nombre d'appels à ne pas dépasser, par exemple 100 par jour. L'API gateway vérifie la clé et le quota **avant** de laisser passer la requête. Sans clé valable, elle répond `401` (appelant non reconnu) ; quota dépassé, elle répond `429` (trop de requêtes). Dans les deux cas, l'API n'est pas appelée. Une requête acceptée continue vers le load balancer, qui choisit une copie de l'API. Ces règles sont écrites une fois, dans la gateway, et pas dans le code de l'API.
+Chaque partenaire reçoit une **clé**, qu'il joint à ses requêtes, et un **quota**, un nombre d'appels à ne pas dépasser, par exemple 100 par jour. L'API gateway vérifie la clé et le quota **avant** de laisser passer la requête. Sans clé valable, elle répond `401` (appelant non reconnu) ; quota dépassé, elle répond `429` (trop de requêtes). Dans les deux cas, l'API n'est pas appelée. Pour les partenaires, la gateway prend la place du reverse proxy : une requête acceptée va au load balancer, qui choisit une copie de l'API. Ces règles sont écrites une fois, dans la gateway, et pas dans le code de l'API.
 
 ## Trois rôles, pas forcément trois machines
 
@@ -85,15 +85,15 @@ Ce tableau compare quatre logiciels répandus : nginx, HAProxy, Traefik et Kong.
 
 | Logiciel | Reverse proxy | Load balancer | API gateway |
 |---|---|---|---|
-| **nginx**, **HAProxy** | oui | oui | en partie : limite le débit (nombre de requêtes sur une durée), mais la vérification des clés est à configurer soi-même |
+| **nginx**, **HAProxy** | oui | oui | en partie : limite le débit ; le quota par jour et la vérification des clés sont à ajouter soi-même |
 | **Traefik** | oui | oui | en partie : limite le débit ; les clés se vérifient avec une extension, un programme à soi, ou l'édition commerciale de Traefik |
 | **Kong** | oui | oui | oui, c'est son rôle principal ; vérifiez ce que couvre la version gratuite |
 
-La répartition peut aussi se faire dans la gateway ou le reverse proxy. Ou bien le programme appelant choisit lui-même une copie, dans la liste que tient un **annuaire de services** (*service registry*).
+La répartition peut aussi se faire dans la gateway ou le reverse proxy. Entre micro-services, un service qui en appelle un autre peut choisir lui-même une copie, dans la liste que tient un **annuaire de services** (*service registry*).
 
 On peut donc commencer avec un seul programme, et n'en ajouter un second que le jour où un rôle manque.
 
-> ⚠️ **Si ce programme tombe, plus rien n'est joignable** : toutes les requêtes passent par lui. En production, on le fait donc tourner en plusieurs exemplaires ([Rester en service](https://byte-layers.com/fr/bits/high-availability)).
+> ⚠️ **Si le programme placé devant les serveurs tombe, plus rien n'est joignable** : toutes les requêtes passent par lui. En production, on le fait donc tourner en plusieurs exemplaires ([Rester en service](https://byte-layers.com/fr/bits/high-availability)).
 
 ## Quel rôle pour quelle situation ?
 
@@ -173,7 +173,7 @@ questions:
 - L'**API gateway** (passerelle d'API) décide **si** l'appel passe : qui appelle, avec quelle clé, dans quel quota.
 - Ce sont des **rôles**, qu'on reconnaît à ce qu'ils décident : un même outil peut en tenir plusieurs, et on n'ajoute que ceux dont on a besoin.
 
-> 📖 [Répartition de charge HTTP (nginx, en anglais)](https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/) · [Middlewares de Traefik (en anglais)](https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/overview/) · [Clés d'API avec Kong (en anglais)](https://developer.konghq.com/plugins/key-auth/) · [Le code 429 (MDN)](https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status/429)
+> 📖 [Répartition de charge HTTP (nginx, en anglais)](https://docs.f5.com/nginx/admin-guide/load-balancer/http-load-balancer/) · [Middlewares de Traefik (en anglais)](https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/overview/) · [Clés d'API avec Kong (en anglais)](https://developer.konghq.com/plugins/key-auth/) · [Le code 429 (MDN)](https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status/429)
 
 Pour aller plus loin : les copies et ce qu'elles ne doivent pas garder en mémoire, avec un répartiteur à piloter, dans [Tenir la charge](https://byte-layers.com/fr/bits/scaling-load-balancing) ; l'API gateway devant des micro-services dans [À l'entrée des micro-services](https://byte-layers.com/fr/bits/edge-gateway-bff-graphql).
 

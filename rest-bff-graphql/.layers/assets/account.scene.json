@@ -507,7 +507,7 @@
    "tone": "b",
    "title": "exécution",
    "sub": "appelle les resolvers",
-   "detail": "La partie du serveur qui suit la requête : elle appelle les resolvers des champs demandés et garde leurs résultats."
+   "detail": "La partie du serveur qui exécute la requête : elle appelle les resolvers des champs demandés et garde leurs résultats."
   },
   {
    "id": "e-ru",
@@ -1436,7 +1436,7 @@
        "label": "/users/123"
       }
      ],
-     "say": "Il appelle le **resolver** `user`, qui va chercher Bob et **le lui rend**."
+     "say": "Le serveur appelle le **resolver** `user`, qui va chercher Bob et **le rend au serveur**."
     },
     {
      "do": "wait",

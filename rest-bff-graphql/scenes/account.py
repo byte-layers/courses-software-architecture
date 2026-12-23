@@ -145,7 +145,7 @@ e = [
     ent("e-page", (-13.6, 0), (6.6, 2.8), "v", "page", detail="La page « Mon compte » envoie sa requête GraphQL."),
     {"id": "e-zone", "kind": "zone", "at": [0, 0], "size": [16.4, 13], "tone": "b", "label": "serveur GraphQL"},
     ent("e-sch", (-4.4, -4), (6.4, 2.6), "b", "schéma", sub="ce qu'on peut demander", detail="Le **schéma** : les champs et leurs types."),
-    ent("e-exe", (-4.4, 0.4), (6.4, 3), "b", "exécution", sub="appelle les resolvers", detail="La partie du serveur qui suit la requête : elle appelle les resolvers des champs demandés et garde leurs résultats."),
+    ent("e-exe", (-4.4, 0.4), (6.4, 3), "b", "exécution", sub="appelle les resolvers", detail="La partie du serveur qui exécute la requête : elle appelle les resolvers des champs demandés et garde leurs résultats."),
     ent("e-ru", (4, -3.8), (6.8, 2.8), "b", "resolver user", detail="Un **resolver** : une fonction qui va chercher une donnée."),
     ent("e-ro", (4, 3.8), (6.8, 2.8), "b", "resolver orders"),
 ] + services("e", 14.6)
@@ -160,7 +160,7 @@ step_e = {
         send(["e-page", "e-exe"], label="name, orders"),
         scene(say="Le serveur vérifie d'abord dans le **schéma** que les champs demandés existent.", set=[{"id": "e-exe", "label": "vérifie"}]),
         send(["e-exe", "e-sch"], label="name, orders ?", reply="ils existent"),
-        scene(say="Il appelle le **resolver** `user`, qui va chercher Bob et **le lui rend**.",
+        scene(say="Le serveur appelle le **resolver** `user`, qui va chercher Bob et **le rend au serveur**.",
               set=[{"id": "e-exe", "label": "appelle user"}, {"id": "e-ru", "label": "/users/123"}]),
         send(["e-exe", "e-ru", "e-usr"], label="user 123"),
         scene(hud=[hud("services appelés", 1)]),

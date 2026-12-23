@@ -108,7 +108,7 @@ query {
 }
 ```
 
-La réponse a **la même forme que la requête**, avec ces champs et rien d'autre :
+Sous la clé `data`, la réponse a **la même forme que la requête**, avec ces champs et rien d'autre :
 
 ```json
 { "data": { "user": { "name": "Bob",
@@ -132,7 +132,7 @@ type User  { id: ID!  name: String!  orders: [Order!]! }
 type Order { product: String!  price: Float!  status: String! }
 ```
 
-Les **resolvers** sont les fonctions qui vont chercher les données. Ici, en JavaScript, un pour l'utilisateur et un pour ses commandes. Ils ne s'appellent pas entre eux : le serveur appelle `user`, puis passe l'utilisateur trouvé à `orders`. `getJson` appelle un service et lit sa réponse :
+Les **resolvers** sont les fonctions qui vont chercher les données. Ici, en JavaScript, un pour l'utilisateur et un pour ses commandes. Ils ne s'appellent pas entre eux : le serveur appelle `user`, puis passe l'utilisateur trouvé à `orders`. `args` contient les valeurs écrites dans la requête, ici `id`, et `getJson` appelle un service et lit sa réponse :
 
 ```js
 const resolvers = {
@@ -170,7 +170,7 @@ Pour choisir entre REST, un BFF et GraphQL, on regarde combien de données une p
 | **Champs reçus** | tous ceux de la ressource | ceux choisis par le BFF | ceux demandés par la page |
 | **À écrire côté serveur** | rien de plus que les services | un serveur, et un endpoint par besoin | un serveur, un schéma et des resolvers |
 | **Si la page veut un champ de plus** | on modifie la page, si la ressource contient le champ | on modifie la page, et le BFF s'il n'envoie pas le champ | on modifie la page, si le champ est dans le schéma |
-| **Cache HTTP** | simple : une adresse par ressource | simple : une adresse par endpoint | plus difficile : une seule adresse, en général en `POST` |
+| **Garder une réponse en cache** (la réutiliser sans refaire la requête) | simple : une adresse par ressource | simple : une adresse par endpoint | plus difficile : une seule adresse, en général en `POST` |
 | **À surveiller** | le nombre de requêtes | un serveur de plus par application | les requêtes trop lourdes, à limiter |
 | **Quand le choisir** | quelques pages simples | des pages qui assemblent beaucoup, pour une ou deux applications | plusieurs applications qui veulent chacune des champs différents |
 
@@ -246,7 +246,7 @@ questions:
 ## Récap
 
 - En **REST**, une requête par ressource : simple, mais parfois plusieurs requêtes (*under-fetching*) et des champs inutiles (*over-fetching*).
-- Un **BFF** assemble côté serveur : une requête pour la page, un endpoint à écrire et à entretenir.
+- Un **BFF** assemble côté serveur : une requête pour la page, un serveur et ses endpoints à écrire et à entretenir.
 - En **GraphQL**, la page écrit les **champs** qu'elle veut et reçoit une réponse de la même forme. Un champ de plus, déjà dans le schéma : on ne modifie que la page.
 - GraphQL évite un endpoint par page, pas le travail côté serveur : il faut un **schéma** et des **resolvers**.
 
